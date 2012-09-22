@@ -1,4 +1,4 @@
-**All ACRA bug reports should be filed in the [Issues Tracker](https://github.com/KevinGaudin/acra/issues). You can also post your questions or suggestions to the [Discussion Group](http://groups.google.com/group/acra-discuss).** 
+**All ACRA bug reports should be filed in the [Issues Tracker](https://github.com/ACRA/acra/issues). You can also post your questions or suggestions to the [Discussion Group](http://groups.google.com/group/acra-discuss).** 
 
 ACRA allows your Android application to send Crash Reports to various destinations:
 
