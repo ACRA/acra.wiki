@@ -37,7 +37,7 @@ _**Since: 1.0 - Default: Yes**_
 
   Base path of the application's private file folder.
   
-  See  [`Context.getFilesDir()`](http://developer.android.com/reference/android/content/Context.html#getFilesDir())
+  See  [`Context.getFilesDir()`](http://developer.android.com/reference/android/content/Context.html#getFilesDir%28%29)
 
 ### PHONE_MODEL <a name="PHONE_MODEL" href="#PHONE_MODEL">#</a>
 _**Since: 1.0 - Default: Yes**_
@@ -192,7 +192,7 @@ _**Since: 3.0 - Default: Yes**_
 
   Device display specifications.
   
-  See [`WindowManager.getDefaultDisplay()`](http://developer.android.com/reference/android/view/WindowManager.html#getDefaultDisplay())
+  See [`WindowManager.getDefaultDisplay()`](http://developer.android.com/reference/android/view/WindowManager.html#getDefaultDisplay%28%29)
   
   Example:
 
@@ -475,7 +475,7 @@ _**Requires READ_PHONE_STATE permission.**_
   
   If you need to know if reports come from single or multiple users without using the READ_PHONE_STATE permission, you should use [#INSTALLATION_ID] instead.
   
-  See [`TelephonyManager.getDeviceId()`](http://developer.android.com/reference/android/telephony/TelephonyManager.html#getDeviceId())
+  See [`TelephonyManager.getDeviceId()`](http://developer.android.com/reference/android/telephony/TelephonyManager.html#getDeviceId%28%29)
 
 ### INSTALLATION_ID <a name="INSTALLATION_ID" href="#INSTALLATION_ID">#</a>
 _**Since: 4.0 - Default: Yes**_
