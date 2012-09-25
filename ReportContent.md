@@ -37,7 +37,7 @@ _**Since: 1.0 - Default: Yes**_
 
   Base path of the application's private file folder.
   
-  See http://developer.android.com/reference/android/content/Context.html#getFilesDir() Context.getFilesDir()].
+  See  [`Context.getFilesDir()`](http://developer.android.com/reference/android/content/Context.html#getFilesDir())
 
 ### PHONE_MODEL <a name="PHONE_MODEL" href="#PHONE_MODEL">#</a>
 _**Since: 1.0 - Default: Yes**_
