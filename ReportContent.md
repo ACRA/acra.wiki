@@ -232,7 +232,7 @@ _**Requires DUMP permission for device running Android 4.0 (ICS) and later.**_
   
 Example (taken from android 2.3.3, content may vary with android versions):
 
-```
+```none
 Applications Memory Usage (kB):
 Uptime: 75158991 Realtime: 192859224
 
@@ -262,9 +262,8 @@ Death Recipients:        1
     zip:/data/app/org.acra.sampleapp-1.apk:/resources.arsc: 5K
 ```
 
-    Analysis of these data require a high knowledge of internal system
-    memory handling. You can get some clues in
-    [this StackOverflow answer from Dianne Hackborn](http://stackoverflow.com/questions/2298208/how-to-discover-memory-usage-of-my-application-in-android/2299813#2299813).
+Analysis of these data require a high knowledge of internal system
+memory handling. You can get some clues in [this StackOverflow answer from Dianne Hackborn](http://stackoverflow.com/questions/2298208/how-to-discover-memory-usage-of-my-application-in-android/2299813#2299813).**_
 
 ### DROPBOX <a name="DROPBOX" href="#DROPBOX">#</a>
 _**Since: 4.0 - Default: No**_
