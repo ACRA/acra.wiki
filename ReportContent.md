@@ -263,7 +263,7 @@ Death Recipients:        1
 ```
 
 Analysis of these data require a high knowledge of internal system
-memory handling. You can get some clues in [this StackOverflow answer from Dianne Hackborn](http://stackoverflow.com/questions/2298208/how-to-discover-memory-usage-of-my-application-in-android/2299813#2299813).**_
+memory handling. You can get some clues in [this StackOverflow answer from Dianne Hackborn](http://stackoverflow.com/questions/2298208/how-to-discover-memory-usage-of-my-application-in-android/2299813#2299813).
 
 ### DROPBOX <a name="DROPBOX" href="#DROPBOX">#</a>
 _**Since: 4.0 - Default: No**_
