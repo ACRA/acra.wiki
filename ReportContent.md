@@ -1,13 +1,11 @@
-## Report Content <a name="Report_Content" href="#Report_Content">#</a>
-
 Here is a description of all fields contained in ACRA's reports. Most of them are always filled, some might require extra configuration or system permissions.
 
-### REPORT_ID <a name="REPORT_ID" href="#REPORT_ID">#</a>
+## REPORT_ID <a name="REPORT_ID" href="#REPORT_ID">#</a>
 _**Since: 4.0 - Default: Yes**_
 
 A unique identifier for this report. If you receive 2 reports with the same ID then ACRA sent the same report twice. Most of the time this happens on poor network conditions.
 
-### APP_VERSION_CODE <a name="APP_VERSION_CODE" href="#APP_VERSION_CODE">#</a>
+## APP_VERSION_CODE <a name="APP_VERSION_CODE" href="#APP_VERSION_CODE">#</a>
 _**Since: 1.0 - Default: Yes**_
 
 Application version code. This is the incremental integer version code
@@ -15,14 +13,14 @@ used to differentiate versions on the android market.
   
 See [`PackageInfo.versionCode`](http://developer.android.com/reference/android/content/pm/PackageInfo.html#versionCode).
 
-### APP_VERSION_NAME <a name="APP_VERSION_NAME " href="#APP_VERSION_NAME ">#</a>
+## APP_VERSION_NAME <a name="APP_VERSION_NAME " href="#APP_VERSION_NAME ">#</a>
 _**Since: 1.0 - Default: **Yes_
   
 Application version name.
   
 See [`PackageInfo.versionName`](http://developer.android.com/reference/android/content/pm/PackageInfo.html#versionName).
   
-### PACKAGE_NAME <a name="PACKAGE_NAME " href="#PACKAGE_NAME ">#</a>
+## PACKAGE_NAME <a name="PACKAGE_NAME " href="#PACKAGE_NAME ">#</a>
 _**Since: 1.0 - Default: Yes**_
 
 Application package name.
@@ -32,42 +30,42 @@ See [`Context.getPackageName()`](http://developer.android.com/reference/android/
 
 
 
-### FILE_PATH <a name="FILE_PATH" href="#FILE_PATH">#</a>
+## FILE_PATH <a name="FILE_PATH" href="#FILE_PATH">#</a>
 _**Since: 1.0 - Default: Yes**_
 
   Base path of the application's private file folder.
   
   See  [`Context.getFilesDir()`](http://developer.android.com/reference/android/content/Context.html#getFilesDir%28%29)
 
-### PHONE_MODEL <a name="PHONE_MODEL" href="#PHONE_MODEL">#</a>
+## PHONE_MODEL <a name="PHONE_MODEL" href="#PHONE_MODEL">#</a>
 _**Since: 1.0 - Default: Yes**_
 
   Device model name.
   
   See [`Build.MODEL`](http://developer.android.com/reference/android/os/Build.html#MODEL).
 
-### BRAND <a name="BRAND" href="#BRAND">#</a>
+## BRAND <a name="BRAND" href="#BRAND">#</a>
 _**Since: 1.0 - Default: Yes**_
 
   Device brand (manufacturer or carrier).
   
   See [`Build.BRAND`](http://developer.android.com/reference/android/os/Build.html#BRAND).
 
-### PRODUCT <a name="PRODUCT" href="#PRODUCT">#</a>
+## PRODUCT <a name="PRODUCT" href="#PRODUCT">#</a>
 _**Since: 1.0 - Default: Yes**_
 
   Device overall product code.
   
   See [`Build.PRODUCT`](http://developer.android.com/reference/android/os/Build.html#PRODUCT).
 
-### ANDROID_VERSION <a name="ANDROID_VERSION" href="#ANDROID_VERSION">#</a>
+## ANDROID_VERSION <a name="ANDROID_VERSION" href="#ANDROID_VERSION">#</a>
 _**Since: 1.0 - Default: Yes**_
 
   Device android version name. 
   
   See [`Build.VERSION.RELEASE`](http://developer.android.com/reference/android/os/Build.VERSION.html#RELEASE)
 
-### BUILD <a name="BUILD" href="#BUILD">#</a>
+## BUILD <a name="BUILD" href="#BUILD">#</a>
 _**Since: 4.0 - Default: Yes**_
 
   Android build details. Here is an example for the NexusOne with official Android 2.3.3: 
@@ -98,28 +96,28 @@ USER=android-build
   
   See [`Build`](http://developer.android.com/reference/android/os/Build.html).
 
-### TOTAL_MEM_SIZE <a name="TOTAL_MEM_SIZE" href="#TOTAL_MEM_SIZE">#</a>
+## TOTAL_MEM_SIZE <a name="TOTAL_MEM_SIZE" href="#TOTAL_MEM_SIZE">#</a>
 _**Since: 1.0 - Default: Yes**_
 
   Estimation of the total device memory size based on filesystem stats.
 
-### AVAILABLE_MEM_SIZE <a name="AVAILABLE_MEM_SIZE" href="#AVAILABLE_MEM_SIZE">#</a>
+## AVAILABLE_MEM_SIZE <a name="AVAILABLE_MEM_SIZE" href="#AVAILABLE_MEM_SIZE">#</a>
 _**Since: 1.0 - Default: Yes**_
 
   Estimation of the available device memory size based on filesystem stats.
 
-### CUSTOM_DATA <a name="CUSTOM_DATA" href="#CUSTOM_DATA">#</a>
+## CUSTOM_DATA <a name="CUSTOM_DATA" href="#CUSTOM_DATA">#</a>
 _**Since: 1.0 - Default: Yes**_
 
   Contains key = value pairs defined by the application developer during
   the application execution.
 
-### STACK_TRACE <a name="STACK_TRACE" href="#STACK_TRACE">#</a>
+## STACK_TRACE <a name="STACK_TRACE" href="#STACK_TRACE">#</a>
 _**Since: 1.0 - Default: Yes**_
 
   The Holy Stack Trace. Details of the exception that caused the application to crash.
 
-### INITIAL_CONFIGURATION <a name="INITIAL_CONFIGURATION" href="#INITIAL_CONFIGURATION">#</a>
+## INITIAL_CONFIGURATION <a name="INITIAL_CONFIGURATION" href="#INITIAL_CONFIGURATION">#</a>
 _**Since: 3.0 - Default: Yes**_
 
   [`Configuration`](http://developer.android.com/intl/fr/reference/android/content/res/Configuration.html) fields state on the application start.
@@ -144,7 +142,7 @@ uiMode=UI_MODE_TYPE_NORMAL+UI_MODE_NIGHT_NO
 userSetLocale=false
 ```
 
-### CRASH_CONFIGURATION <a name="CRASH_CONFIGURATION" href="#CRASH_CONFIGURATION">#</a>
+## CRASH_CONFIGURATION <a name="CRASH_CONFIGURATION" href="#CRASH_CONFIGURATION">#</a>
 _**Since: 3.0 - Default: Yes**_
 
   [`Configuration`](http://developer.android.com/intl/fr/reference/android/content/res/Configuration.html) fields state on the application crash.
@@ -187,7 +185,7 @@ userSetLocale=false
   All the configuration changes that happened in between introduce a
   change in the seq value.  
 
-### DISPLAY <a name="DISPLAY" href="#DISPLAY">#</a>
+## DISPLAY <a name="DISPLAY" href="#DISPLAY">#</a>
 _**Since: 3.0 - Default: Yes**_
 
   Device display specifications.
@@ -209,22 +207,22 @@ metrics.xdpi=254.0
 metrics.ydpi=254.0
 ```
 
-### USER_COMMENT <a name="USER_COMMENT" href="#USER_COMMENT">#</a>
+## USER_COMMENT <a name="USER_COMMENT" href="#USER_COMMENT">#</a>
 _**Since: 3.0 - Default: Yes**_
 
   Comment added by the user in the dialog displayed in NOTIFICATION mode.
 
-### USER_APP_START_DATE <a name="USER_APP_START_DATE" href="#USER_APP_START_DATE">#</a>
+## USER_APP_START_DATE <a name="USER_APP_START_DATE" href="#USER_APP_START_DATE">#</a>
 _**Since: 4.0 - Default: Yes**_
 
   User date on application start.
 
-### USER_CRASH_DATE <a name="USER_CRASH_DATE" href="#USER_CRASH_DATE">#</a>
+## USER_CRASH_DATE <a name="USER_CRASH_DATE" href="#USER_CRASH_DATE">#</a>
 _**Since: 3.0 - Default: Yes**_
 
   User date immediately after the crash occurred.
 
-### DUMPSYS_MEMINFO <a name="DUMPSYS_MEMINFO" href="#DUMPSYS_MEMINFO">#</a>
+## DUMPSYS_MEMINFO <a name="DUMPSYS_MEMINFO" href="#DUMPSYS_MEMINFO">#</a>
 _**Since: 4.0 - Default: Yes (?)**_
 _**Requires DUMP permission for device running Android 4.0 (ICS) and later.**_
 
@@ -265,7 +263,7 @@ Death Recipients:        1
 Analysis of these data require a high knowledge of internal system
 memory handling. You can get some clues in [this StackOverflow answer from Dianne Hackborn](http://stackoverflow.com/questions/2298208/how-to-discover-memory-usage-of-my-application-in-android/2299813#2299813).
 
-### DROPBOX <a name="DROPBOX" href="#DROPBOX">#</a>
+## DROPBOX <a name="DROPBOX" href="#DROPBOX">#</a>
 _**Since: 4.0 - Default: No**_
 
 _**Requires READ_LOGS permission.**_
@@ -338,7 +336,7 @@ Nothing.
 
     
 
-### LOGCAT <a name="LOGCAT" href="#LOGCAT">#</a>
+## LOGCAT <a name="LOGCAT" href="#LOGCAT">#</a>
 _**Since: 4.0 - Default: Yes**_
 
 _**Requires READ_LOGS permission.**_
@@ -352,7 +350,7 @@ _**Requires READ_LOGS permission.**_
   
   See [configuration details](AdvancedUsage#wiki-Adding_logcat,_eventlog_or_radiolog_extracts_to_reports).
 
-### EVENTSLOG <a name="EVENTSLOG" href="#EVENTSLOG">#</a>
+## EVENTSLOG <a name="EVENTSLOG" href="#EVENTSLOG">#</a>
 _**Since: 4.0 - Default: No**_
 
 _**Requires READ_LOGS permission.**_
@@ -406,7 +404,7 @@ _**Requires READ_LOGS permission.**_
 03-27 16:37:48.100 I/dvm_gc_info(  559): [8314046716718417551,-9042798587623495631,-3999331673328351193,8525718]
 ```
 
-### RADIOLOG <a name="RADIOLOG" href="#RADIOLOG">#</a>
+## RADIOLOG <a name="RADIOLOG" href="#RADIOLOG">#</a>
 _**Since: 4.0 - Default: No**_
 
 _**Requires READ_LOGS permission.**_
@@ -460,12 +458,12 @@ _**Requires READ_LOGS permission.**_
 03-27 16:37:44.150 D/RILJ    (  195): [0104]< SIGNAL_STRENGTH {4, 99, -1, -1, -1, -1, 0}
 ```
 
-### IS_SILENT <a name="IS_SILENT" href="#IS_SILENT">#</a>
+## IS_SILENT <a name="IS_SILENT" href="#IS_SILENT">#</a>
 _**Since: 4.0 - Default: Yes**_
 
 True if the report has been explicitly sent silently by the developer.
 
-### DEVICE_ID <a name="DEVICE_ID" href="#DEVICE_ID">#</a>
+## DEVICE_ID <a name="DEVICE_ID" href="#DEVICE_ID">#</a>
 _**Since: 4.0 - Default: No**_
 
 _**Requires READ_PHONE_STATE permission.**_
@@ -476,19 +474,19 @@ _**Requires READ_PHONE_STATE permission.**_
   
   See [`TelephonyManager.getDeviceId()`](http://developer.android.com/reference/android/telephony/TelephonyManager.html#getDeviceId%28%29)
 
-### INSTALLATION_ID <a name="INSTALLATION_ID" href="#INSTALLATION_ID">#</a>
+## INSTALLATION_ID <a name="INSTALLATION_ID" href="#INSTALLATION_ID">#</a>
 _**Since: 4.0 - Default: Yes**_
 
   Installation unique ID. This identifier allow you to track a specific
   user application installation without using any personal data.
   Implemented following the guidelines from the [Android Developers Blog](http://android-developers.blogspot.com/2011/03/identifying-app-installations.html).
 
-### USER_EMAIL <a name="USER_EMAIL" href="#USER_EMAIL">#</a>
+## USER_EMAIL <a name="USER_EMAIL" href="#USER_EMAIL">#</a>
 _**Since: 4.0 - Default: Yes**_
 
   User email address. Can be provided by the user in the `acra.user.email` SharedPreference field.
 
-### DEVICE_FEATURES <a name="DEVICE_FEATURES" href="#DEVICE_FEATURES">#</a>
+## DEVICE_FEATURES <a name="DEVICE_FEATURES" href="#DEVICE_FEATURES">#</a>
 _**Since: 4.0 - Default: Yes**_
 
   Features declared as available on this device by the system.
@@ -522,7 +520,7 @@ android.hardware.camera.flash
 glEsVersion = 2.0
 ```
 
-### ENVIRONMENT <a name="ENVIRONMENT" href="#ENVIRONMENT">#</a>
+## ENVIRONMENT <a name="ENVIRONMENT" href="#ENVIRONMENT">#</a>
 _**Since: 4.0 - Default: Yes**_
 
   External storage state and standard directories.
@@ -542,14 +540,14 @@ isEncryptedFilesystemEnabled=false
 isExternalStorageRemovable=true
 ```
 
-### SHARED_PREFERENCES <a name="SHARED_PREFERENCES" href="#SHARED_PREFERENCES">#</a>
+## SHARED_PREFERENCES <a name="SHARED_PREFERENCES" href="#SHARED_PREFERENCES">#</a>
 _**Since: 4.2 - Default: Yes**_
 
   Collects your applications SharedPreferences settings. "empty" often means that the user did not change anything so all values are default.
   
   You can add your onw SharedPreferences names to be collected with `@ReportsCrashes(additionalSharedPreferences={"my.own.prefs","a.second.prefs"})`.
 
-### SETTINGS_SYSTEM <a name="SETTINGS_SYSTEM" href="#SETTINGS_SYSTEM">#</a>
+## SETTINGS_SYSTEM <a name="SETTINGS_SYSTEM" href="#SETTINGS_SYSTEM">#</a>
 _**Since: 4.0 - Default: Yes**_
 
   System settings.
@@ -609,7 +607,7 @@ WIFI_USE_STATIC_IP=0
 WINDOW_ANIMATION_SCALE=1.0
 ```
 
-### SETTINGS_SECURE <a name="SETTINGS_SECURE" href="#SETTINGS_SECURE">#</a>
+## SETTINGS_SECURE <a name="SETTINGS_SECURE" href="#SETTINGS_SECURE">#</a>
 _**Since: 4.0 - Default: Yes**_
 
   Secure settings, applications can't modify them, only the user.
@@ -662,7 +660,7 @@ WIFI_SAVED_STATE=0
 WIFI_WATCHDOG_WATCH_LIST=GoogleGuest
 ```
 
-### APPLICATION_LOG <a name="APPLICATION_LOG" href="#APPLICATION_LOG">#</a>
+## APPLICATION_LOG <a name="APPLICATION_LOG" href="#APPLICATION_LOG">#</a>
 _**Since: 4.3 - Default: No**_
 
   Content of your own application log file. To be configured with
@@ -670,7 +668,7 @@ _**Since: 4.3 - Default: No**_
   the log file and `@ReportsCrashes.applicationLogFileLines(150)` to set
   the number of latest lines you want to be retrieved (default is 100).
   
-### MEDIA_CODEC_LIST <a name="MEDIA_CODEC_LIST" href="#MEDIA_CODEC_LIST">#</a>
+## MEDIA_CODEC_LIST <a name="MEDIA_CODEC_LIST" href="#MEDIA_CODEC_LIST">#</a>
 _**Since: 4.3 - Default: No**_
   
   Since Android API Level 16 (Android 4.1 - Jelly Beans), retrieve the list of supported Media codecs and their capabilities (color format, profile and level).
@@ -753,7 +751,7 @@ isEncoder: false
 Supported types: [audio/raw]
 ```
 
-### THREAD_DETAILS <a name="THREAD_DETAILS" href="#THREAD_DETAILS">#</a>
+## THREAD_DETAILS <a name="THREAD_DETAILS" href="#THREAD_DETAILS">#</a>
 _**Since: 4.3 - Default: No**_
   
   Retrieves details of the failing thread (id, name, group name).
