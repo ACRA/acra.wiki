@@ -362,7 +362,7 @@ _**Requires READ_LOGS permission.**_
     
   The eventslog is a lower level logging buffer. Its content looks like this:
   
-```
+```none
 03-27 16:37:45.230 I/content_update_sample(  428): [content://gmail-downloads/download,delete,_id IN (),2328,,100]
 03-27 16:37:45.550 I/dvm_gc_info(  203): [7017575181485061379,-9057997136484935626,-3939377503288981465,9365717]
 03-27 16:37:45.560 I/am_create_task(  103): 4
