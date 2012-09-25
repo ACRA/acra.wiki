@@ -284,7 +284,7 @@ _**Requires READ_LOGS permission.**_
     
   If [properly configured to retrieve system tags](AdvancedUsage#wiki-Adding_DropBoxManager_events_to_your_reports), here is the kind of content you can retrieve after a fresh boot on a Nexus One (with android 2.3.3):
 
-```
+```none
 Tag: system_app_anr
 Nothing.
 Tag: system_app_wtf
