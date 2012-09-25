@@ -27,7 +27,7 @@ _**Since: 1.0 - Default: Yes**_
 
 Application package name.
   
-See [`Context.getPackageName()`](http://developer.android.com/reference/android/content/Context.html#getPackageName()).
+See [`Context.getPackageName()`](http://developer.android.com/reference/android/content/Context.html#getPackageName%28%29).
 
 
 
