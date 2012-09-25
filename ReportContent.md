@@ -464,7 +464,7 @@ _**Requires READ_LOGS permission.**_
 ### IS_SILENT <a name="IS_SILENT" href="#IS_SILENT">#</a>
 _**Since: 4.0 - Default: Yes**_
 
-    True if the report has been explicitly sent silently by the developer.
+True if the report has been explicitly sent silently by the developer.
 
 ### DEVICE_ID <a name="DEVICE_ID" href="#DEVICE_ID">#</a>
 _**Since: 4.0 - Default: No**_
