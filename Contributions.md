@@ -46,7 +46,7 @@ without reaching the limits.
 BE CAREFUL AND CHANGE THE SCRIPT FOR YOUR NEEDS AS IT WILL DELETE ROWS
 FROM YOUR SPREADSHEET!
 
-‘‘‘
+```
 function acraCleanup() {
   var rowsToKeep = 5000; //CHANGE TO YOUR DESIRED NUMBER OF ROWS TO
 KEEP.
@@ -54,4 +54,4 @@ KEEP.
   var numToDelete = rows - rowsToKeep  -1;
   if (numToDelete > 0) SpreadsheetApp.getActiveSheet().deleteRows(2, numToDelete);
 }
-‘‘‘
+```
