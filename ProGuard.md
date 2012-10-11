@@ -76,19 +76,24 @@ Add the following to your `proguard.cfg` file (each entry is commented):
 
 # keep this around for some enums that ACRA needs
 -keep class org.acra.ReportingInteractionMode {
-   *;
+    *;
+}
+-keepnames class org.acra.ReportField {
+    *;
 }
 
 # keep this otherwise it is removed by ProGuard
 -keep public class org.acra.ErrorReporter
 {
-public void addCustomData(java.lang.String,java.lang.String);
+    public void addCustomData(java.lang.String,java.lang.String);
+    public void putCustomData(java.lang.String,java.lang.String);
+    public void removeCustomData(java.lang.String);
 }
 
 # keep this otherwise it is removed by ProGuard
 -keep public class org.acra.ErrorReporter
 {
-public org.acra.ErrorReporter$ReportsSenderWorker handleSilentException(java.lang.Throwable);
+    public void handleSilentException(java.lang.Throwable);
 }
 ```
 
