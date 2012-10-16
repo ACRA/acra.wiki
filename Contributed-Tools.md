@@ -1,4 +1,3 @@
-
 # Contributions
 
 Here are contributions developed by ACRA users. If you want to submit your own work, you can introduce it to the [http://groups.google.com/group/acra-discuss acra-discuss group].
@@ -32,7 +31,7 @@ Some people are working on tools to help you sort, filter, clean, analyze your r
 
 This is an area where lots of contribution could be made but unfortunately there are few people writing google apps scripts.
 
-=== Delete oldest rows automatically ===
+### Delete oldest rows automatically
 by Ronen
 
 As google spreadsheets are limited to 400K cells, it's a good idea to
