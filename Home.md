@@ -4,3 +4,4 @@ Welcome to the acra wiki!
 * [All features](wiki/AdvancedUsage)
 * [Reports fields description](wiki/ReportContent)
 * [ProGuard configuration](wiki/ProGuard)
+* [Change log](wiki/ChangeLog)
