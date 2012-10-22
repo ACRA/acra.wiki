@@ -210,6 +210,8 @@ The formUri can be over HTTPS (even with self signed certificates) and can requi
 
 Your script will receive report fields as POST parameters named like the [`ReportField`](http://code.google.com/p/acra/source/browse/trunk/CrashReport/src/org/acra/ReportField.java) enum values.
 
+Since ACRA v4.4.0, if you are sending reports over SSL using a self-signed certificate, you need to set `ReportsCrashes.disableSSLCertValidation` to `true`.
+
 ### Sending reports by email <a name="Sending_reports_by_email" href="#Sending_reports_by_email">#</a>
 
 For some applications, sending reports to a Google Docs Form is not or other Http based solutions is not an option. The problem is that they require the `INTERNET` permission.
