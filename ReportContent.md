@@ -14,7 +14,7 @@ used to differentiate versions on the android market.
 See [`PackageInfo.versionCode`](http://developer.android.com/reference/android/content/pm/PackageInfo.html#versionCode).
 
 ## APP_VERSION_NAME <a name="APP_VERSION_NAME " href="#APP_VERSION_NAME ">#</a>
-_**Since: 1.0 - Default: **Yes_
+_**Since: 1.0 - Default: Yes**_
   
 Application version name.
   
