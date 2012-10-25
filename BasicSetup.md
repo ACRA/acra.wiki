@@ -21,7 +21,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 ## Setting-up your project <a name="Setting-up_your_project" href="#Setting-up_your_project">#</a>
 
 Step by step installation of the ACRA library in an existing application project, with the simplest settings:
-  * Get http://acra.googlecode.com/files/acra-4.4.0.zip and open the archive 
+  * Get https://github.com/downloads/ACRA/acra/acra-4.4.0.zip and open the archive 
   * Login to your Google Docs account
   * Import the `CrashReports-template.csv` contained in the archive (acra-4.X.Y/doc), with conversion enabled
   * Open the imported document
