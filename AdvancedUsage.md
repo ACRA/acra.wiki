@@ -13,6 +13,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
   * [Dialog](#Dialog)
 * [Reports destination](#Reports_destination)
   * [Sending reports to your own self-hosted script](#Sending_reports_to_your_own_self-hosted_script)
+  * [Adjusting the socket timeout](#Adjusting_the_socket_timeout)
   * [Sending reports by email](#Sending_reports_by_email)
   * [Implementing your own sender](#Implementing_your_own_sender)
 * [Reports Content](#Reports_Content)
@@ -211,6 +212,10 @@ The formUri can be over HTTPS (even with self signed certificates) and can requi
 Your script will receive report fields as POST parameters named like the [`ReportField`](http://code.google.com/p/acra/source/browse/trunk/CrashReport/src/org/acra/ReportField.java) enum values.
 
 Since ACRA v4.4.0, if you are sending reports over SSL using a self-signed certificate, you need to set `ReportsCrashes.disableSSLCertValidation` to `true`.
+
+### Adjusting the socket timeout <a name="Adjusting_the_socket_timeout" href="#Adjusting_the_socket_timeout">#</a>
+
+If you are experiencing timeouts when sending reports, you can adjust the socket timeout with the `socketTimeout` option (time in milliseconds).
 
 ### Sending reports by email <a name="Sending_reports_by_email" href="#Sending_reports_by_email">#</a>
 
