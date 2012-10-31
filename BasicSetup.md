@@ -79,7 +79,7 @@ Spreadsheet default cells alignment is bottom left... select all cells and choos
 
 ## Is that all? <a name="Is_that_all" href="#Is_that_all">#</a>
 
-First of all, you should read ReportContent for an explanation of the data collected by ACRA.
+First of all, you should read [Reports content](AdvancedUsage#wiki-Reports_Content) for an explanation of the data collected by ACRA.
 
 ACRA is designed to work with the simplest possible setup. But there are lots of configurable items, all described in the [Advanced Usage Guide](AdvancedUsage):
 
