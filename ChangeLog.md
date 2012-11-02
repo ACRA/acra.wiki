@@ -1,9 +1,11 @@
 Work-inProgress:
   * `HttpPostSender` has been replaced with a `HttpSender`, more versatile:
     * new option httpMethod: to allow to send via PUT or POST method. When using PUT, the report UUID is appened at the end of the formURI.
-    * new option reportType: can be set to FORM or JSON to encode report data in either one of these formats. 
+    * new option reportType: can be set to FORM or JSON to encode report data in either one of these formats.
+
 ACRA-4.4.0:
   * Sending reports over HTTPS is now more secure with SSL certificates validation. If you need to post to a server with a self-signed certificate, set the option `disableSSLCertValidation` to true
+
 ACRA-4.3.1:
   * Issue 11: put `ErrorReporter.checkReportsOnApplicationStart()` back in the public API
   * Issue 147: handle back button like a Cancel on the crash dialog
