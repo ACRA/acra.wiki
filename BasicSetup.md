@@ -52,9 +52,10 @@ Step by step installation of the ACRA library in an existing application project
 ```java
     @Override
     public void onCreate() {
+        super.onCreate();
+
         // The following line triggers the initialization of ACRA
         ACRA.init(this);
-        super.onCreate();
     }
 ```
   * Open the android manifest editor (`AndroidManifest.xml`)
