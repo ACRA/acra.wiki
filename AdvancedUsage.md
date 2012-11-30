@@ -509,7 +509,7 @@ Add to your preferences xml file a CheckBoxPreference (checking it disables ACRA
 Or if you prefer the opposite (checking it to enable ACRA):
 ```xml
 <CheckBoxPreference android:key="acra.enable"
-    android:title="@string/pref_disable_acra"
+    android:title="@string/pref_enable_acra"
     android:summaryOn="@string/pref_acra_enabled"
     android:summaryOff="@string/pref_acra_disabled"
     android:defaultValue="true"/>
