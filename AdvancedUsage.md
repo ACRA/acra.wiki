@@ -291,7 +291,7 @@ Once your sender created, you have to declare it to ACRA. This is done in your `
     public void onCreate() {
         ACRA.init(this);
         YourOwnSender yourSender = new YourOwnSender(whatever, parameters, needed);
-        ErrorReporter.getInstance().setReportSender(yourSender);
+        ACRA.getErrorReporter().setReportSender(yourSender);
         super.onCreate();
     }
 ```
@@ -314,7 +314,7 @@ To help you track some specific issue, you can add custom data to reports.
 Simply use the following method in key places in your code :
 
 ```java
-ErrorReporter.getInstance().putCustomData("myVariable", myVariable);
+ACRA.getErrorReporter().putCustomData("myVariable", myVariable);
 ```
 
 All your custom data (only latest value for each one) will be added in the column `CUSTOM` just before the stack trace, one key = value pair per line.
