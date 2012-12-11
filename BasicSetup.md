@@ -2,7 +2,7 @@
 
 ACRA allows your Android application to send Crash Reports to various destinations:
 
-  * a Google Docs spreadsheet (default and original behavior)
+  * a Google Docs spreadsheet (default and original behavior) - [please read this notice beforehand](Notice-on-Google-Form-Spreadsheet-usage)
   * an email
   * your own server-side HTTP POST script
   * any other possible destination by implementing your own report sender
@@ -19,6 +19,8 @@ This tutorial will guide you through installing ACRA in your application project
 If you have any question or comment regarding ACRA, post a message on the [Discussion Group](http://groups.google.com/group/acra-discuss).
 
 ## Setting-up your project <a name="Setting-up_your_project" href="#Setting-up_your_project">#</a>
+
+> These instructions make you use a GoogleDocs Spreadsheet as the storage for your reports. Be aware that there are some limitations to this usage and [read this notice carefully](Notice-on-Google-Form-Spreadsheet-usage).
 
 Step by step installation of the ACRA library in an existing application project, with the simplest settings:
   * Get https://github.com/downloads/ACRA/acra/acra-4.4.0.zip and open the archive 
