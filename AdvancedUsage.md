@@ -188,7 +188,11 @@ The default destination for reports is a Google Docs Form, storing data in a Goo
 * You can share the spreadsheet with your whole dev team, with people setting their own notification preferences
 * You can easily compile stats using Google APIs. See http://zegoggl.es/2011/01/analysing-android-error-reports-using-the-google-visualisation-api.html for an example.
 
-The only known limitation is that a Google Spreadsheet can't contain more than 400 000 cells. With ACRA 4.0 it lets you receive 11 428 crash reports in one spreadsheet... but you are allowed to delete old reports at any time! (and you should do it as the spreadsheet becomes laggy with a large amount of data).
+There is a limitation on using Google Spreadsheets as they can't contain more than 400 000 cells. With ACRA 4.0 it lets you receive 11 428 crash reports in one spreadsheet... but you are allowed to delete old reports at any time (and you should do it as the spreadsheet becomes laggy with a large amount of data).
+
+[Please read the following notice for a better understanding](Notice-on-Google-Form-Spreadsheet-usage).
+
+Due to these limitations, using a Spreadsheet should be considered as a starter solution, switching to a more robust service should be considered as your user base grows.
 
 The following sections details the other possible destinations for your crash reports: custom script, email, or any other destination you can imagine (if you implement the sender). And you can even send reports to multiple destinations.
 
