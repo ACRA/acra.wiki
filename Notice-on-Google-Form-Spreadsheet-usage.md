@@ -2,7 +2,7 @@
 
 The initial configuration of ACRA offers to send reports to a Google Docs (Drive) Form which stores reports data in a Google Docs spreadsheet.
 
-This comes really handy when you start developing an app and can't afford spending time and/or money on hosting a reports storage engine yourself.
+This comes really handy when you start developing an app and can't afford spending time and/or money on hosting a reports storage engine yourself. It is free and you can rely on Google's infrastructure.
 
 There are some limitations to the usage of Google Documents though, detailed here: http://support.google.com/drive/bin/answer.py?hl=en&answer=37603
 
