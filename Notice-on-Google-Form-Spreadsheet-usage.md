@@ -21,3 +21,10 @@ As a consequence, using Google Drive spreadsheets should really be considered as
 * subscribe to a plan on a third-party service like [Bugsense](http://www.bugsense.com/docs/android#acra), [Zubhium](https://www.zubhium.com/docs/crashreporting/) or [HockeyApp](http://support.hockeyapp.net/kb/client-integration-android/how-to-use-acra-with-hockeyapp) which provide instructions to let ACRA send them its reports. You'll get insightful analysis tools on top of a robust reports storage engine.
 
 We are aware that all these solutions have some inconvenience, requiring you to either develop and/or host a new server-side component or to send your crash reports to a third-party service that may charge you or use your data to sell global app quality stats. We are currently working on the implementation of a backend that would be open source, easy to use and deploy, and hostable on some free hosting services... It's still in an early development state and can't be opened right now but be sure that we'll let you know when a first version is ready.
+
+For apps with a small user base, a careful management of your reports spreadsheet can help overcome their limitations:
+* create a new spreadsheet every few app versions
+* get rid of old reports
+  * from older app versions
+  * depending on the timestamp
+  * or keeping only the N latest reports - there's a sample implementation of an app script on the [Contibutions](Contributions) page.
