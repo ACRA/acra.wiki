@@ -26,6 +26,7 @@ Some people are working on tools to help you sort, filter, clean, analyze your r
   * [Hockeyapp](http://support.hockeyapp.net/kb/client-integration-android/how-to-use-acra-with-hockeyapp) OSX, iOS and Android beta distribution platform and crash reports collection.
   * [Zubhium](http://www.zubhium.com) , platform dedicated to Android applications beta distribution, crash analytics and users support.
   * https://github.com/BicouQ/crashreportsviewer/blob/master/README.md basic opensource PHP backend by Benoit Duffez
+  * [Crash Report Dashboard](https://github.com/Leandros/CrashReportDashboard) A open source PHP backend for ACRA.
 
 ## Scripting GDocs spreadsheet 
 
