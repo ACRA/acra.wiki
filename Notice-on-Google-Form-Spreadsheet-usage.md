@@ -28,3 +28,6 @@ For apps with a small user base, a careful management of your reports spreadshee
   * from older app versions
   * depending on the timestamp
   * or keeping only the N latest reports - there's a sample implementation of an app script on the [Contibutions](Contributions) page.
+
+**"Lost columns issue"**
+If you later edit your report table manually, it may happen that some columns are no longer populated. This may happen because the column numbering of the document does not longer match the numbering assumed by ACRA. In the spreadsheet menu, go to "Form -> Go to live form" and view the HTML source of the presented form. You must observe entry.1.single, entry.2.single and so on in a sequence. If some entries do not follow this order (say entry.1.single is followed by entry.5.single), ACRA most likely will not populate fields correctly, even if it has all required information. To restore the expected sequence, you need to delete and then to re-create the form.
