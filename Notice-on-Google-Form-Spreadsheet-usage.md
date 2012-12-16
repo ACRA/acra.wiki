@@ -4,7 +4,7 @@ In its initial configuration, ACRA offers to send reports to a Google Docs (Driv
 
 This was coming really handy when you start developing an app and can't afford spending time and/or money on hosting a reports storage engine yourself. It is free and you could rely on Google's infrastructure.
 
-*Unfortunately this usage of Google Forms has gone beyond the limits of what is acceptable for Google. They shared with us their concern about it and kindly asked us to stop using Google Forms for automatic reporting storage.*
+**Unfortunately this usage of Google Forms has gone beyond the limits of what is acceptable for Google. They shared with us their concern about it and kindly asked us to stop using Google Forms for automatic reporting storage.**
 
 There are some limitations to the usage of Google Documents anyway, detailed here: http://support.google.com/drive/bin/answer.py?hl=en&answer=37603
 
