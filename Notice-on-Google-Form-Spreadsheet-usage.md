@@ -24,5 +24,4 @@ As a consequence, **using Google Drive Forms as the ACRA reporting endpoint will
 
 We are aware that all these solutions have some inconvenience, requiring you to either develop and/or host a new server-side component or to send your crash reports to a third-party service that may charge you or use your data to sell global app quality stats. **We are currently working on the implementation of a backend that would be open source, easy to use and deploy, scalable and hostable on some free hosting services... It's still in an early development state and can't be opened right now but be sure that we'll let you know when a first version is ready**.
 
-## Lost columns issue
-If you later edit your report table manually, it may happen that some columns are no longer populated. This may happen because the column numbering of the document does not longer match the numbering assumed by ACRA. In the spreadsheet menu, go to "Form -> Go to live form" and view the HTML source of the presented form. You must observe entry.1.single, entry.2.single and so on in a sequence. If some entries do not follow this order (say entry.1.single is followed by entry.5.single), ACRA most likely will not populate fields correctly, even if it has all required information. To restore the expected sequence, you need to delete and then to re-create the form.
+
