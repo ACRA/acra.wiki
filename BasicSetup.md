@@ -28,7 +28,7 @@ Step by step installation of the ACRA library in an existing application project
   * Import the `CrashReports-template.csv` contained in the archive (acra-4.X.Y/doc), with conversion enabled
   * Open the imported document
   * Rename it as you like
-  * In the Google Docs menu, click on Tools / Create a form
+  * In the Google Docs menu, click on Tools / Create a legacy form
   * Add anything in the form description just to enable the *Save* button
     * If you are using a private Google Apps domain, make sure to *uncheck* the option "Require yourdomain.com sign-in to view this form."
   * Save the form
