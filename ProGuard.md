@@ -78,6 +78,11 @@ Add the following to your `proguard.cfg` file (each entry is commented):
 -keep class org.acra.ReportingInteractionMode {
     *;
 }
+
+-keepnames class org.acra.sender.HttpSender$** {
+    *;
+}
+
 -keepnames class org.acra.ReportField {
     *;
 }
