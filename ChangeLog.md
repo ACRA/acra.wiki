@@ -1,8 +1,17 @@
-Work-inProgress:
+ACRA-4.5.0-SNAPSHOT:
+  * Fixed Issue #38: delete reports when notification is cancelled.
+  * Fixed Issue #37: now use `AlertDialog.Builder` to create a dialog with button ordered according to the platform UI guidelines. We can also remove the theme from the manifest for the `CrashReportDialog` activity so the platform uses its preferred theme.
+  * Fixed Issue #60: HTTP 409 return codes (conflict) are not considered as errors anymore. Report is considered as already received and is discarded.
+  * Fixed Issue #66 and acra/acralyzer#23 - Escape special characters to prevent new lines in values from being interpreted as new keys in CUSTOM_DATA.
+  * Fixed issue #42 (infinite-acra-crash) by explicitly finishing the l… …
+…ast Activity
+  * Fixed Issue #3 - do not throw an exception when init is called more than once. Just issue a warning log and don't do anything else.
   * `HttpPostSender` has been replaced with a `HttpSender`, more versatile:
-    * new option httpMethod: to allow to send via PUT or POST method. When using PUT, the report UUID is appened at the end of the formURI.
-    * new option reportType: can be set to FORM or JSON to encode report data in either one of these formats.
-
+    * new option `httpMethod`: to allow to send via `PUT` or `POST` method. When using `PUT`, the report UUID is appended at the end of the `formURI`.
+    * new option `reportType`: can be set to `FORM` or `JSON` to encode report data in either one of these formats.
+  * Creation of a `DisplayManagerCollector` which is able to collect display(s) data with or without the new `DisplayManager` introduced with Android 4.2
+  * Addition of a new configuration item `excludeMatchingSettingsKeys` to allow filtering out sensitive data from `Settings.System`, `Settings.Secure` and `Settings.Global`.
+  * Addition of a new field `SETTINGS_GLOBAL` which collects data from the new `android.provider.Settings.Global` introduced in Android 4.2 to handle multiple user accounts with common settings.
 ACRA-4.4.0:
   * Sending reports over HTTPS is now more secure with SSL certificates validation. If you need to post to a server with a self-signed certificate, set the option `disableSSLCertValidation` to true
 
