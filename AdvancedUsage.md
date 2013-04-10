@@ -253,7 +253,7 @@ You can override the report fields list using the `customReportContent` option i
 ```java
 @ReportsCrashes(formKey = "", // will not be used
                 mailTo = "reports@yourdomain.com",
-                customReportContent = { ReportField.APP_VERSION, ReportField.ANDROID_VERSION, ReportField.PHONE_MODEL, ReportField.CUSTOM_DATA, ReportField.STACK_TRACE, ReportField.LOGCAT },                
+                customReportContent = { ReportField.APP_VERSION_CODE, ReportField.APP_VERSION_NAME, ReportField.ANDROID_VERSION, ReportField.PHONE_MODEL, ReportField.CUSTOM_DATA, ReportField.STACK_TRACE, ReportField.LOGCAT },                
                 mode = ReportingInteractionMode.TOAST,
                 resToastText = R.string.crash_toast_text)
 public class MyApplication extends Application {
