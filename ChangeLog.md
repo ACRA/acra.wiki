@@ -4,6 +4,7 @@ ACRA-4.5.0RC2:
   * Fixed Issues #73 and #78: `CrashReportDialog` not shown on Android 4.2.2
   * Fixed Issue #77: report building was failing if a Key/null pair was added to `CUSTOM_DATA`
   * Fixed Issue #75: JSON type was hardcoded with PUT method
+
 ACRA-4.5.0RC:
   * Fixed Issue #38: delete reports when notification is cancelled.
   * Fixed Issue #37: now use `AlertDialog.Builder` to create a dialog with button ordered according to the platform UI guidelines. We can also remove the theme from the manifest for the `CrashReportDialog` activity so the platform uses its preferred theme.
