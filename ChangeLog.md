@@ -1,4 +1,7 @@
 ACRA-4.5.0RC2:
+  * Fixed Issue #84: new CrashReportDialog was missing check for empty resource ids.
+
+ACRA-4.5.0RC2:
   * Merged PR #76: add support for defining HTTP Headers.
   * Fixed Issue #59: `customReportContent` could not be set programmatically after `ACRA.init()`.
   * Fixed Issues #73 and #78: `CrashReportDialog` not shown on Android 4.2.2
