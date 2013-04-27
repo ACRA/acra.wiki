@@ -1,5 +1,5 @@
-ACRA-4.5.0RC2:
-  * Fixed Issue #84: new CrashReportDialog was missing check for empty resource ids.
+ACRA-4.5.0RC3:
+  * Fixed Issue #84: new `CrashReportDialog` was missing check for empty resource ids.
 
 ACRA-4.5.0RC2:
   * Merged PR #76: add support for defining HTTP Headers.
