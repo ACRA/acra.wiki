@@ -26,7 +26,7 @@ a large portion of them can quickly lead to an overloaded spreadsheet.
 As a consequence, **using Google Drive Forms as the ACRA reporting endpoint will not be supported anymore with the next
 releases**. You have to consider one of these solutions:
 * implement and host your own reports storage engine. Even a simple script writing reports to a text file or in a
-  database table can be enough. [Instructions are provided](https://github.com/ACRA/acra/wiki/AdvancedUsage#implementing-your-own-sender)
+  database table can be enough. [Instructions are provided](AdvancedUsage#reports-destination)
   to let you configure ACRA to send its data the way you want to receive it.
   A possible solution can be as simple as this [minimalistic PHP script](https://gist.github.com/KevinGaudin/5560305):
 ```php
