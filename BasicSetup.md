@@ -42,9 +42,7 @@ Step by step installation of the ACRA library in an existing application project
     public class MyApplication extends Application {
     }
 ```
-
     * In the `MyApplication` class, override the `onCreate()` method to add the ACRA init statement
-
 ```java
     import org.acra.*;
     import org.acra.annotation.*;
