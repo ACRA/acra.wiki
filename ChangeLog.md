@@ -1,3 +1,6 @@
+ACRA-4.5.0:
+  * When receiving 403 errors from server, discard report.
+
 ACRA-4.5.0RC3:
   * Fixed Issue #84: new `CrashReportDialog` was missing check for empty resource ids.
 

@@ -4,7 +4,7 @@ Here are contributions developed by ACRA users. If you want to submit your own w
 
 ## ReportSender implementations
 
-With ACRA v4 you can create [your own ReportSender](AdvancedUsage#wiki-Implementing_your_own_sender) implementations.
+Since ACRA v4.0 you can create [your own ReportSender](AdvancedUsage#implementing-your-own-sender) implementations.
 
 Here is a list of contributed ReportSenders:
 
@@ -18,17 +18,25 @@ Some people are working on tools to help you sort, filter, clean, analyze your r
   * [LogTracker](https://github.com/MegaDevs/ACRA_LogTracker) : a Java desktop app for reports filtering by [MegaDevs](http://www.megadevs.com/megadevs/)
   * [Code sample to filter/delete/colorize spreadsheet's entries](https://groups.google.com/d/msg/acra-discuss/6FxV1TuC0F4/Nb_lc9dU__cJ) by mot12 on [acra-discuss](http://groups.google.com/group/acra-discuss)
 
+## Official  backend
+
+  * [Acralyzer](http://github.com/ACRA/acralyzer) is the new open source backend created by the author of ACRA. Still in
+    early development stage but already more usable than the GoogleDocs spreadsheet solution.
+
 ## Alternative backends
 
+Lots of third-party developers are using or supporting ACRA reports:
+
+  * [acra-reporter](https://code.google.com/p/acra-reporter/) - open source AppEngine backend
   * [Bugsense](http://www.bugsense.com) Android, iOS, AppEngine and Windows Phone bug analysis platform
-  * [ACRA-Catchr](https://github.com/sghael/ACRA-Catcher) a Rails report catcher, developed by [the Ravid team](http://www.getravid.com/)
   * [LogEntries](http://www.vaudaux-ruth.com/android-log-collecting-with-acra-and-logentries), log management service
   * [Hockeyapp](http://support.hockeyapp.net/kb/client-integration-android/how-to-use-acra-with-hockeyapp) OSX, iOS and Android beta distribution platform and crash reports collection.
   * [Zubhium](http://www.zubhium.com) , platform dedicated to Android applications beta distribution, crash analytics and users support.
   * [CrashReportsViewer](https://github.com/BenoitDuffez/crashreportsviewer) basic opensource PHP backend by Benoit Duffez
   * [Crash Report Dashboard](https://github.com/Leandros/CrashReportDashboard) A open source PHP backend for ACRA.
+  * [Bugify](http://www.bugify.com) - commercial PHP bug and issue tracker [published an ACRA sender](https://gist.github.com/mateberlin/5540392)
 
-## Scripting GDocs spreadsheet 
+## Scripting GDocs spreadsheet
 
 This is an area where lots of contribution could be made but unfortunately there are few people writing google apps scripts.
 

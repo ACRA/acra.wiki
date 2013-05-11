@@ -1,6 +1,6 @@
 # Using ACRA with ProGuard
 
-## Introduction <a name="Introduction" href="#Introduction">#</a>
+## Introduction
 
 This Wiki will show you how to use ACRA with ProGuard enabled.  It does not try to explain all the details of using ProGuard as there are many other good resources for that including:
 
@@ -12,7 +12,7 @@ http://android-developers.blogspot.com/2010/09/proguard-android-and-licensing-se
 
 It also assumes you have ACRA installed in your project and setup correctly.  If you don't have ACRA setup please read the [how to](BasicSetup) first.
 
-## Details <a name="Details" href="#Details">#</a>
+## Details
 
 ProGuard is a tool that shrinks, optimizes and obfuscates your code and is included when you create a new Android project in Eclipse.  In order to use ProGuard with ACRA you will need to enable ProGuard by making a change to your `default.properties` file and by making a few small changes to your ProGuard configuration file (`proguard.cfg`).
 
@@ -102,7 +102,7 @@ Add the following to your `proguard.cfg` file (each entry is commented):
 }
 ```
 
-## Testing ACRA with ProGuard <a name="Testing_ACRA_with_ProGuard" href="#Testing_ACRA_with_ProGuard">#</a>
+## Testing ACRA with ProGuard
 
 ProGuard is only enabled in release builds of an Android Project.  'Release builds' are created when you create a .APK file using `File / Export / Export Android Application / ...` in Eclipse.  So, in order to test if ProGuard and ACRA are working correctly you will need to make a release build and install it on either an Android emulator or an Android device.  Also note, ACRA may not be able to reach the Internet on an emulator so you may need to test on a real device to see the captured crash information in your Google document.
 

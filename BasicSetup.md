@@ -18,7 +18,7 @@ This tutorial will guide you through installing ACRA in your application project
 
 If you have any question or comment regarding ACRA, post a message on the [Discussion Group](http://groups.google.com/group/acra-discuss).
 
-## Setting-up your project <a name="Setting-up_your_project" href="#Setting-up_your_project">#</a>
+## Setting-up your project
 
 > These instructions make you use a GoogleDocs Spreadsheet as the storage for your reports. Be aware that there are some limitations to this usage and [read this notice carefully](Notice-on-Google-Form-Spreadsheet-usage).
 
@@ -80,36 +80,36 @@ Step by step installation of the ACRA library in an existing application project
 Spreadsheet default cells alignment is bottom left... select all cells and choose top left alignment:
 [[files/captures/acra-cells-align.png]]
 
-## Is that all? <a name="Is_that_all" href="#Is_that_all">#</a>
+## Is that all?
 
-First of all, you should read [Reports content](AdvancedUsage#wiki-Reports_Content) for an explanation of the data collected by ACRA.
+First of all, you should read [Reports content](AdvancedUsage#reports-rontent) for an explanation of the data collected by ACRA.
 
 ACRA is designed to work with the simplest possible setup. But there are lots of configurable items, all described in the [Advanced Usage Guide](AdvancedUsage):
 
-  * **[User interaction mode](AdvancedUsage#wiki-User_Interaction)**: 
+  * **[User interaction mode](AdvancedUsage#user-interaction)**:
     * **SILENT (default)**: with the basic setup, ACRA sends reports silently, without warning your users, and lets the system display the native Force Close dialog (which may include Android Market Send Report button on android 2.1+ devices... if your app has been downloaded from the market).
-    * **[TOAST](AdvancedUsage#wiki-Toast_Notification)**: displays a [Toast](http://developer.android.com/intl/fr/reference/android/widget/Toast.html) with the text of your choice when the app crashes but doesn't allow your user to prevent reports from being sent (but you can setup a SharedPreference item).
-    * **[NOTIFICATION](AdvancedUsage#wiki-Status_bar_notification )**: displays a Toast when the app crashes, then a notification in the status bar asking your user to send a report. When the notification is selected, a Dialog asks for authorization + optional user comment.
-    * **[DIALOG](AdvancedUsage#wiki-Dialog )**: displays a Toast when the app crashes, then displays a Dialog on application restart asking for authorization + optional user comment.
+    * **[TOAST](AdvancedUsage#toast-notification)**: displays a [Toast](http://developer.android.com/intl/fr/reference/android/widget/Toast.html) with the text of your choice when the app crashes but doesn't allow your user to prevent reports from being sent (but you can setup a SharedPreference item).
+    * **[NOTIFICATION](AdvancedUsage#status-bar-notification )**: displays a Toast when the app crashes, then a notification in the status bar asking your user to send a report. When the notification is selected, a Dialog asks for authorization + optional user comment.
+    * **[DIALOG](AdvancedUsage#dialog )**: displays a Toast when the app crashes, then displays a Dialog on application restart asking for authorization + optional user comment.
 
-  * **[Reports destination](AdvancedUsage#wiki-Reports_destination)**:
+  * **[Reports destination](AdvancedUsage#reports-destination)**:
     * **GoogleDocs Form (default)**: the most used (and default) destination for crash reports with ACRA is a GoogleDocs Form. The data is stored in a GoogleDocs spreadsheet. This allows you to setup crash reporting without having to care about implementing a server-side script and find good quality (cheap) hosting. You use Google's infrastructure, for free.
-    * **[Custom server script](AdvancedUsage#wiki-Sending_reports_to_your_own_self-hosted_script)**: if you want to have better control over the reports, you can implement your own server-side script to handle reports and host it somewhere else. Then you can configure ACRA to send reports to this script.
-    * **[E-mail](AdvancedUsage#wiki-Sending_reports_by_email)**: if your application does not require internet permission and you don't want to add it only for crash reporting, you can configure ACRA to send reports by e-mail. This means that when a crash occurs, the user has to choose the e-mail app he prefers before reviewing the crash report and sending it.
-    * **[Any destination you can imagine](AdvancedUsage#wiki-Implementing_your_own_sender)**: there is a simple Interface you can implement to provide your own report sender to ACRA. ACRA gives your class the report data, you do whatever you want with it.
+    * **[Custom server script](AdvancedUsage#sending-reports_to_your_own_self-hosted_script)**: if you want to have better control over the reports, you can implement your own server-side script to handle reports and host it somewhere else. Then you can configure ACRA to send reports to this script.
+    * **[E-mail](AdvancedUsage#sending-reports-by-email)**: if your application does not require internet permission and you don't want to add it only for crash reporting, you can configure ACRA to send reports by e-mail. This means that when a crash occurs, the user has to choose the e-mail app he prefers before reviewing the crash report and sending it.
+    * **[Any destination you can imagine](AdvancedUsage#implementing-your-own-sender)**: there is a simple Interface you can implement to provide your own report sender to ACRA. ACRA gives your class the report data, you do whatever you want with it.
 
-  * **[Reports content](AdvancedUsage#wiki-Reports_Content)**: ACRA provides extensive device information and state data in default reports. In addition, you can:
-    * [Add custom variable states or traces](AdvancedUsage#wiki-Adding_your_own_variables_content_or_traces_in_crash_reports)
-    * [Add logcat, eventlog or radiolog extracts](AdvancedUsage#wiki-Adding_logcat,_eventlog_or_radiolog_extracts_to_reports)
-    * [Add DropBoxManager events](AdvancedUsage#wiki-Adding_DropBoxManager_events_to_your_reports)
-    * [Add Device unique ID](AdvancedUsage#wiki-Adding_the_Device_Unique_ID_to_your_reports)
-    * [ Choosing which fields to be included in reports](AdvancedUsage#wiki-Choosing_which_fields_to_be_included_in_reports)
+  * **[Reports content](AdvancedUsage#reports-content)**: ACRA provides extensive device information and state data in default reports. In addition, you can:
+    * [Add custom variable states or traces](AdvancedUsage#adding-your-own-variables-content-or-traces-in-crash-reports)
+    * [Add logcat, eventlog or radiolog extracts](AdvancedUsage#adding-logcat-eventlog-or-radiolog-extracts-to-reports)
+    * [Add DropBoxManager events](AdvancedUsage#adding-dropboxmanager-events-to-your-reports)
+    * [Add Device unique ID](AdvancedUsage#adding-the-device-unique-id-to-your-reports)
+    * [Choosing which fields to be included in reports](AdvancedUsage#choosing-which-fields-to-be-included-in-reports)
 
-  * **[User preferences](AdvancedUsage#wiki-Letting_your_users_control_ACRA)**: you can add to your app preferences screen some items to let users control ACRA's behavior and reports content:
-    * [Enable/disable sending reports](AdvancedUsage#wiki-Enable/disable_ACRA)
-    * [Enable/disable sending system logs](AdvancedUsage#wiki-Enable/disable_system_logs)
-    * [Enable/disable sending device unique id](AdvancedUsage#wiki-Enable/disable_including_DeviceID)
-    * [Add an e-mail address to allow the developer to contact the user](AdvancedUsage#wiki-Set_an_email_address_to_be_added_to_reports)
-    * [Always accept sending reports](AdvancedUsage#wiki-Enable/disable_auto_accept_reports) (for `NOTIFICATION` mode)
+  * **[User preferences](AdvancedUsage#letting-your-users-control-acra)**: you can add to your app preferences screen some items to let users control ACRA's behavior and reports content:
+    * [Enable/disable sending reports](AdvancedUsage#enable-disable-acra)
+    * [Enable/disable sending system logs](AdvancedUsage#enable/disable-system-logs)
+    * [Enable/disable sending device unique id](AdvancedUsage#enable/disable-including-deviceid)
+    * [Add an e-mail address to allow the developer to contact the user](AdvancedUsage#set-an-email-address-to-be-added-to-reports)
+    * [Always accept sending reports](AdvancedUsage#enable/disable-auto-accept-reports) (for `NOTIFICATION` mode)
 
-  * **[Dynamic Configuration](AdvancedUsage#wiki-Dynamic_Configuration)**
+  * **[Dynamic Configuration](AdvancedUsage#dynamic-configuration)**

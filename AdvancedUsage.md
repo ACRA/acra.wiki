@@ -1,54 +1,63 @@
-## Introduction <a name="Introduction" href="#Introduction">#</a>
+## Introduction
 
-This is ACRA's Advanced Usage Guide. You need to [set up your project](BasicSetup) before using all the features described here.
+This is ACRA's Advanced Usage Guide. You need to [set up your project](BasicSetup) before using all the features
+described here.
 
 If you have any question or comment regarding ACRA, post a message on the [Discussion Group](http://groups.google.com/group/acra-discuss).
 
-## Contents <a name="Contents" href="#Contents">#</a>
+## Contents
 
-* [Introduction](#Introduction)
-* [User Interaction](#User_Interaction)
-  * [Toast notification](#Toast_Notification)
-  * [Status bar notification](#Status_bar_notification)
-  * [Dialog](#Dialog)
-* [Reports destination](#Reports_destination)
-  * [Sending reports to your own self-hosted script](#Sending_reports_to_your_own_self-hosted_script)
-  * [Adjusting the socket timeout](#Adjusting_the_socket_timeout)
-  * [Sending reports by email](#Sending_reports_by_email)
-  * [Implementing your own sender](#Implementing_your_own_sender)
-* [Reports Content](#Reports_Content)
-  * [Adding your own variables content or traces in crash reports](#Adding_your_own_variables_content_or_traces_in_crash_reports)
-  * [Adding logcat, eventlog or radiolog extracts to reports](#Adding_logcat,_eventlog_or_radiolog_extracts_to_reports)
-  * [Adding your own log file extracts to reports](#Adding_your_own_log_file_extracts_to_reports)
-  * [Adding DropBoxManager events to your reports](#Adding_DropBoxManager_events_to_your_reports)
-  * [Adding the Device Unique ID to your reports](#Adding_the_Device_Unique_ID_to_your_reports)
-  * [Choosing which fields to be included in reports](#Choosing_which_fields_to_be_included_in_reports)
-  * [Adding custom SharedPreferences names](#Adding_custom_SharedPreferences_names)
-  * [Exclude SharedPreferences keys](#Exclude_SharedPreferences_keys)
-* [Letting your users control ACRA](#Letting_your_users_control_ACRA)
-  * [Enable/disable ACRA](#Enable/disable_ACRA)
-  * [Enable/disable system logs](#Enable/disable_system_logs)
-  * [Enable/disable including DeviceID](#Enable/disable_including_DeviceID)
-  * [Set an email address to be added to reports](#Set_an_email_address_to_be_added_to_reports)
-  * [Enable/disable auto accept reports](#Enable/disable_auto_accept_reports)
-* [Sending reports for caught exceptions or for unexpected application state without any exception](#Sending_reports_for_caught_exceptions)
-* [Dynamic Configuration](#Dynamic_Configuration)
+- [Introduction](#introduction)
+- [Contents](#contents)
+- [User Interaction](#user-interaction)
+	- [Toast notification](#toast-notification)
+	- [Status bar notification](#status-bar-notification)
+	- [Dialog](#dialog)
+- [Reports destination](#reports-destination)
+	- [Sending reports to your own self-hosted script](#sending-reports-to-your-own-self-hosted-script)
+		- [POST/PUT request](#post/put-request)
+		- [Data encoding (FORM/JSON)](#data-encoding-form/json)
+	- [Adjusting the socket timeout](#adjusting-the-socket-timeout)
+	- [Sending reports by email](#sending-reports-by-email)
+	- [Implementing your own sender](#implementing-your-own-sender)
+- [Reports Content](#reports-content)
+	- [Adding your own variables content or traces in crash reports](#adding-your-own-variables-content-or-traces-in-crash-reports)
+	- [Adding logcat, eventlog or radiolog extracts to reports](#adding-logcat-eventlog-or-radiolog-extracts-to-reports)
+	- [Adding your own log file extracts to reports](#adding-your-own-log-file-extracts-to-reports)
+	- [Adding DropBoxManager events to your reports](#adding-dropboxmanager-events-to-your-reports)
+	- [Adding the Device Unique ID to your reports](#adding-the-device-unique-id-to-your-reports)
+	- [Choosing which fields to be included in reports](#choosing-which-fields-to-be-included-in-reports)
+	- [Adding custom SharedPreferences names](#adding-custom-sharedpreferences-names)
+	- [Exclude SharedPreferences keys](#exclude-sharedpreferences-keys)
+- [Letting your users control ACRA](#letting-your-users-control-acra)
+	- [Enable/disable ACRA](#enable/disable-acra)
+	- [Enable/disable system logs](#enable/disable-system-logs)
+	- [Enable/disable including DeviceID](#enable/disable-including-deviceid)
+	- [Set an email address to be added to reports](#set-an-email-address-to-be-added-to-reports)
+	- [Enable/disable auto accept reports](#enable/disable-auto-accept-reports)
+- [Sending reports for caught exceptions or for unexpected application state without any exception](#sending-reports-for-caught-exceptions-or-for-unexpected-application-state-without-any-exception)
+- [Dynamic Configuration](#dynamic-configuration)
 
-## User Interaction <a name="User_Interaction" href="#User_Interaction">#</a>
+## User Interaction
 
-The default behavior of ACRA is to send crash reports silently. From the application user point of view, the app has crashed with the usual "Force Close" dialog, and that's all. Though, a report has been sent without the user being aware of it.
+The default behavior of ACRA is to send crash reports silently. From the application user point of view, the app has
+crashed with the usual "Force Close" dialog, and that's all. Though, a report has been sent without the user being
+aware of it.
 
-Depending on the state of your application and your concern of your users data plan usage and private data handling, you might prefer notifying them that a crash report has been sent, or even ask him the authorization to send one... and why not ask him to describe what he was doing during the crash.
+Depending on the state of your application and your concern of your users data plan usage and private data handling,
+you might prefer notifying them that a crash report has been sent, or even ask him the authorization to send one...
+and why not ask him to describe what he was doing during the crash.
 
 ACRA offers all these options, and allows you to customize your application crash reporting notifications.
 
-3 notification modes are available:
+In addition to a silent mode, 3 notification modes are available:
 
 * display a simple Toast with the text of your choice:
 
 ![Toast Notification](files/captures/notif_toast.png)
 
-* display a status bar notification, then offering the user a dialog asking him to send the report or not, with an optional comment field:
+* display a status bar notification, then offering the user a dialog asking him to send the report or not, with an
+optional comment field:
 
 <img width="300" alt="Status bar ticker" src="files/captures/notif_ticker.png"/>
 <img width="300" alt="Status bar notification" src="files/captures/notif.png"/>
@@ -56,9 +65,10 @@ ACRA offers all these options, and allows you to customize your application cras
 
 * **since 4.3.0b1** - display the same dialog on application restart, without requiring a notification
 
-Enabling user notification only requires you to add parameters to the `@ReportsCrashes` annotation and some string values to your resources.
+Enabling user notification only requires you to add parameters to the `@ReportsCrashes` annotation and some string
+values to your resources.
 
-### Toast notification <a name="Toast_Notification" href="#Toast_Notification">#</a>
+### Toast notification
 
 ```java
 @ReportsCrashes(formKey="dGVacG0ydVHnaNHjRjVTUTEtb3FPWGc6MQ",
@@ -74,10 +84,12 @@ In your `strings.xml` :
 <string name="crash_toast_text">Ooooops ! I crashed, but a report has been sent to my developer to help fix the issue !</string>
 ```
 
-The `forceCloseDialogAfterToast` option allows you to choose to display the Android native Force Close Dialog. Default is false to avoid warning users twice about a single issue, but your opinion about this may differ so the choice is yours.
+The `forceCloseDialogAfterToast` option allows you to choose to display the Android native Force Close Dialog. Default
+is false to avoid warning users twice about a single issue, but your opinion about this may differ so the choice is
+yours.
 
 
-### Status bar notification <a name="Status_bar_notification" href="#Status_bar_notification">#</a>
+### Status bar notification
 
 ```java
 @ReportsCrashes(formKey="dGVacG0ydVHnaNHjRjVTUTEtb3FPWGc6MQ",
@@ -131,10 +143,11 @@ In your `AndroidManifest.xml`:
 </application>
 ```
 
-### Dialog <a name="Dialog" href="#Dialog">#</a>
+### Dialog
 **Since 4.3.0b1**
 
-The `DIALOG` mode is introduced in ACRA 4.3 as an experimental feature, aiming at replacing the `NOTIFICATION` mode as it is more user friendly. Please let us know if you have any issue with it.
+The `DIALOG` mode is introduced in ACRA 4.3 as an experimental feature, aiming at replacing the `NOTIFICATION` mode as
+it is more user friendly. Please let us know if you have any issue with it.
 
 ```java
 @ReportsCrashes(formKey="dGVacG0ydVHnaNHjRjVTUTEtb3FPWGc6MQ",
@@ -181,22 +194,29 @@ In your `AndroidManifest.xml`:
 </application>
 ```
 
-## Reports destination <a name="Reports_destination" href="#Reports_destination">#</a>
+## Reports destination
 
-The default destination for reports is a Google Docs Form, storing data in a Google Docs Spreadsheet. This storage has some great advantages:
+The default destination for reports is (was) a Google Docs Form, storing data in a Google Docs Spreadsheet. This storage
+had some great advantages:
 * Use Google infrastructure: can you get a faster, more reliable free hosting anywhere else ?
 * You can share the spreadsheet with your whole dev team, with people setting their own notification preferences
 * You can easily compile stats using Google APIs. See http://zegoggl.es/2011/01/analysing-android-error-reports-using-the-google-visualisation-api.html for an example.
 
-There is a limitation on using Google Spreadsheets as they can't contain more than 400 000 cells. With ACRA 4.0 it lets you receive 11 428 crash reports in one spreadsheet... but you are allowed to delete old reports at any time (and you should do it as the spreadsheet becomes laggy with a large amount of data).
+Unfortunately, we have been asked by Google to stop making our users automatically post data to Google Forms just before
+the 'refresh' of this great tool published a few months ago. The current `GoogleFormSender` is working only on 'Legacy
+Forms'which can't be created anymore in Google Drive.
 
-[Please read the following notice for a better understanding](Notice-on-Google-Form-Spreadsheet-usage).
+[Please read the following notice for more details.](Notice-on-Google-Form-Spreadsheet-usage).
 
-Due to these limitations, using a Spreadsheet should be considered as a starter solution, switching to a more robust service should be considered as your user base grows.
 
-The following sections details the other possible destinations for your crash reports: custom script, email, or any other destination you can imagine (if you implement the sender). And you can even send reports to multiple destinations.
+We are still providing the `GoogleFormSender` in ACRA 4.5.x but please note that this will be the last release including
+this reports storage solution. We won't provide any other sender for the 'refreshed' Google Forms either.
 
-### Sending reports to your own self-hosted script <a name="Sending_reports_to_your_own_self-hosted_script" href="#Sending_reports_to_your_own_self-hosted_script">#</a>
+The following sections details the other possible destinations for your crash reports: custom script, email, third-party
+backend, or any other destination you can imagine (if you implement the sender). And you can even send reports to
+multiple destinations.
+
+### Sending reports to your own self-hosted script
 
 Just use the `formUri` parameter of the `@ReportsCrashes` annotation in your `Application` class :
 
@@ -211,21 +231,62 @@ public class MyApplication extends Application {
 ...
 ```
 
-The formUri can be over HTTPS (even with self signed certificates) and can require a BASIC HTTP authentication (pass your login and password with `formUriBasicAuthLogin` and `formUriBasicAuthPassword`).
+The formUri can be over HTTPS (even with self signed certificates) and can require a BASIC HTTP authentication (pass
+your login and password with `formUriBasicAuthLogin` and `formUriBasicAuthPassword`).
 
-Your script will receive report fields as POST parameters named like the [`ReportField`](http://code.google.com/p/acra/source/browse/trunk/CrashReport/src/org/acra/ReportField.java) enum values.
+With the default configuration, your script will receive a POST request with report fields as POST parameters named like the
+[`ReportField`](https://github.com/ACRA/acra/blob/master/src/main/java/org/acra/ReportField.java#L28) enum
+values.
 
-Since ACRA v4.4.0, if you are sending reports over SSL using a self-signed certificate, you need to set `ReportsCrashes.disableSSLCertValidation` to `true`.
+Since ACRA v4.4.0, if you are sending reports over SSL using a self-signed certificate, you need to set the option
+`ReportsCrashes.disableSSLCertValidation` to `true`.
 
-### Adjusting the socket timeout <a name="Adjusting_the_socket_timeout" href="#Adjusting_the_socket_timeout">#</a>
+#### POST/PUT request
 
-If you are experiencing timeouts when sending reports, you can adjust the socket timeout with the `socketTimeout` option (time in milliseconds).
+Since ACRA v4.5.0, you can choose to send reports via an HTTP PUT request rather than an HTTP POST request.
 
-### Sending reports by email <a name="Sending_reports_by_email" href="#Sending_reports_by_email">#</a>
+Switching to PUT is done by setting the `httpMethod` option to  `org.acra.sender.HttpSender.Method.PUT`.
 
-For some applications, sending reports to a Google Docs Form is not or other Http based solutions is not an option. The problem is that they require the `INTERNET` permission.
+When using a PUT request, ACRA adds automatically the Report ID at the end of the `formUri`. For example, with the
+following ACRA configuration:
 
-For pure offline applications, users might even be frightened to grant this permission and can be suspicious about the real goal of the app or the developer.
+```java
+@ReportsCrashes(formKey = "", // will not be used
+                formUri = "http://yourserver.com/yourscript",
+                formUriBasicAuthLogin = "yourlogin", // optional
+                formUriBasicAuthPassword = "y0uRpa$$w0rd", // optional
+                httpMethod = org.acra.sender.HttpSender.Method.PUT,
+                mode = ReportingInteractionMode.TOAST,
+                resToastText = R.string.crash_toast_text)
+public class MyApplication extends Application {
+...
+```
+
+a new report is sent to `http://yourserver.com/yourscript/fe24835f-8117-4639-bfea-f57c77205771`.
+`fe24835f-8117-4639-bfea-f57c77205771` is a unique report identifier generated by ACRA (REPORT_ID field).
+
+#### Data encoding (FORM/JSON)
+
+The defaults settings encode reports data key/value pairs as a
+[[form-urlencoded|http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4]] string.
+
+Since ACRA v4.5.0, you have the option to send reports data encoded as a detailed JSON tree structure.
+You can [[see here 2 examples|https://gist.github.com/KevinGaudin/5557961]] of the data generated with the default set of ReportFields.
+
+Switching to JSON is done by setting the configuration option `reportType` to `org.acra.sender.HttpSender.Type.JSON`.
+
+### Adjusting the socket timeout
+
+If you are experiencing timeouts when sending reports, you can adjust the socket timeout with the `socketTimeout` option
+(time in milliseconds).
+
+### Sending reports by email
+
+For some applications, sending reports to a Google Docs Form is not or other Http based solutions is not an option. The
+problem is that they require the `INTERNET` permission.
+
+For pure offline applications, users might even be frightened to grant this permission and can be suspicious about the
+real goal of the app or the developer.
 
 To get crash reports without granting `INTERNET` permission, you can use the `mailTo` setting from `@ReportsCrashes`:
 
@@ -260,11 +321,12 @@ public class MyApplication extends Application {
 ...
 ```
 
-Emails are sent with an `ACTION_SEND` intent. This means that the following steps are required for the application user before any report is sent:
+Emails are sent with an `ACTION_SEND` intent. This means that the following steps are required for the application user
+before any report is sent:
 * pick preferred email client (if no default app set)
 * review & actually send the email
 
-### Implementing your own sender <a name="Implementing_your_own_sender" href="#Implementing_your_own_sender">#</a>
+### Implementing your own sender
 
 Since ACRA v4.0, you can implement your own report sender:
 
@@ -288,7 +350,8 @@ Three `ReportSender` implementations are already available:
 * [`HttpPostSender`](http://acra.googlecode.com/svn/javadoc/4.3.0/org/acra/sender/HttpPostSender.html): send reports to an HTTP POST server-side component located at a configurable URI.
 * [`EmailIntentSender`](http://acra.googlecode.com/svn/javadoc/4.3.0/org/acra/sender/EmailIntentSender.html): keeps only a selected set of fields and puts them in an Intent to be send by another application. 
 
-Once your sender created, you have to declare it to ACRA. This is done in your `Application` class, in the `onCreate()` method, right after the `ACRA.init()` call:
+Once your sender created, you have to declare it to ACRA. This is done in your `Application` class, in the `onCreate()`
+method, right after the `ACRA.init()` call:
 
 ```java
     @Override
@@ -302,16 +365,18 @@ Once your sender created, you have to declare it to ACRA. This is done in your `
 
 For advanced usage, there is a full set of available methods to manage the list of active ReportSenders:
 * `setReportSender(ReportSender)`: sets a new sender as the single active sender
-* `addReportSender(ReportSender)`: adds a new sender to the list of active senders, without removing all previous active senders
+* `addReportSender(ReportSender)`: adds a new sender to the list of active senders, without removing all previous active
+  senders
 * `removeReportSender(ReportSender)`: removes a specific instance of a sender
 * `removeReportSenders(Class)`: removes all active instances of a specific ReportSender implementation
 * `removeAllReportSenders()`: clears the list of active ReportSenders
 
-## Reports Content <a name="Reports_Content" href="#Reports_Content">#</a>
+## Reports Content
 
-ACRA provides [lots of data about the device and the state of your application](ReportContent). There are some options to let you add even more data to help debugging.
+ACRA provides [lots of data about the device and the state of your application](ReportContent). There are some options
+to let you add even more data to help debugging.
 
-### Adding your own variables content or traces in crash reports <a name="Adding_your_own_variables_content_or_traces_in_crash_reports" href="#Adding_your_own_variables_content_or_traces_in_crash_reports">#</a>
+### Adding your own variables content or traces in crash reports
 
 To help you track some specific issue, you can add custom data to reports.
 
@@ -321,13 +386,16 @@ Simply use the following method in key places in your code :
 ACRA.getErrorReporter().putCustomData("myVariable", myVariable);
 ```
 
-All your custom data (only latest value for each one) will be added in the column `CUSTOM` just before the stack trace, one key = value pair per line.
+All your custom data (only latest value for each one) will be added in the column `CUSTOM` just before the stack trace,
+one key = value pair per line.
 
-You can also use `getCustomData("myVariable")` and `removeCustomData("myVariable")` to get/remove data from the custom data map.
+You can also use `getCustomData("myVariable")` and `removeCustomData("myVariable")` to get/remove data from the custom
+data map.
 
-### Adding logcat, eventlog or radiolog extracts to reports <a name="Adding_logcat,_eventlog_or_radiolog_extracts_to_reports" href="#Adding_logcat,_eventlog_or_radiolog_extracts_to_reports">#</a>
+### Adding logcat, eventlog or radiolog extracts to reports
 
-You can enable adding a [logcat](http://developer.android.com/intl/fr/guide/developing/tools/adb.html#logcat) extract to your reports by simply adding the `READ_LOGS` permission:
+You can enable adding a [logcat](http://developer.android.com/intl/fr/guide/developing/tools/adb.html#logcat) extract to
+your reports by simply adding the `READ_LOGS` permission:
 
 ```xml
 <manifest ...>
@@ -344,7 +412,8 @@ The default behavior is to include the result of the following command:
 
 This results to 200 lines of logcat with date, invocation time, priority/tag, and PID of the originating process.
 
-If this is not what you want, you can change this with your own command line using the `logcatArguments` in the `@ReportsCrashes` annotation. For example, if you prefer using:
+If this is not what you want, you can change this with your own command line using the `logcatArguments` in the
+`@ReportsCrashes` annotation. For example, if you prefer using:
 
 ```shell
     adb logcat -t 100 -v long ActivityManager:I MyApp:D *:S
@@ -357,34 +426,48 @@ then add this to you {@ReportsCrashes} config:
 
 As you can see, you just have to split your command line arguments to a String array on each white space.
 
-Note for experts: even if the `-t XXX` argument is only available since android 2.2, you can use it safely as ACRA emulates it for older devices.
+Note for experts: even if the `-t XXX` argument is only available since android 2.2, you can use it safely as ACRA
+emulates it for older devices.
 
-In addition to the `main` default buffer, ACRA can retrieve the 2 other alternative buffers `event` and `radio`. If these data are of any use for you, you have to activate their collection:
+In addition to the `main` default buffer, ACRA can retrieve the 2 other alternative buffers `event` and `radio`. If
+these data are of any use for you, you have to activate their collection:
 * add `EVENTSLOG` and `RADIOLOG` fields to the CrashReports-Template.csv file before creating your spreadsheet
 * copy the content of your new csv template and paste it in the `@ReportsCrashes.customReportContent` parameter.
 
-> **Note:** *System logs may contain private data logged by other applications like user email address, calendar events, contacts data...
-> You should consider [#Enable/disable_system_logs adding a user preference item to let your user choose to include system logs or not].* 
+> **Note:** *System logs may contain private data logged by other applications like user email address, calendar events,
+> contacts data...
+> You should consider [#Enable/disable_system_logs adding a user preference item to let your user choose to include
+> system logs or not].*
 
 > **Warning:** *collecting long system logs might take quite some time and
 > induce a latency right after your application crash. Include them only
 > if you know how to analyze them and avoid collecting more than 100 lines.*
 
-> **Final note:** *`READ_LOG` permission is not granted to third-party apps anymore since Android 4.1 (JellyBean). Starting with this version, logcat provides only traces from your own app, without requiring a permission. JellyBean logcat logs are retrieved by ACRA starting with version 4.3.0b2*
+> **Final note:** *`READ_LOG` permission is not granted to third-party apps anymore since Android 4.1 (JellyBean).
+> Starting with this version, logcat provides only traces from your own app, without requiring a permission. JellyBean
+> logcat logs are retrieved by ACRA starting with version 4.3.0b2*
 
-### Adding your own log file extracts to reports <a name="Adding_your_own_log_file_extracts_to_reports" href="#Adding_your_own_log_file_extracts_to_reports">#</a>
+### Adding your own log file extracts to reports
 **Since 4.3.0b1**
 
-If you chose to log your debug traces to an independent file (using for example [android-logging-log4j](http://code.google.com/p/android-logging-log4j), [slf4j](http://www.slf4j.org/android/) or [logback-android](http://tony19.github.com/logback-android/)), ACRA can get the latest lines from this file and send them in your reports.
+If you chose to log your debug traces to an independent file (using for example
+[android-logging-log4j](http://code.google.com/p/android-logging-log4j), [slf4j](http://www.slf4j.org/android/) or
+[logback-android](http://tony19.github.com/logback-android/)), ACRA can get the latest lines from this file and send
+them in your reports.
 
 Include the field `APPLICATION_LOG` in your `customReportContent` and spreadsheet template then configure it with:
 
 * `@ReportsCrashes(applicationLogFile = "applog.log")` to define the path/name of the log file
-* `@ReportsCrashes(applicationLogFileLines = 150)` to set the number of latest lines you want to be retrieved (default is 100).
+* `@ReportsCrashes(applicationLogFileLines = 150)` to set the number of latest lines you want to be retrieved (default
+  is 100).
 
-### Adding DropBoxManager events to your reports <a name="Adding_DropBoxManager_events_to_your_reports" href="#Adding_DropBoxManager_events_to_your_reports">#</a>
+### Adding DropBoxManager events to your reports
 
-[DropBoxManager](http://developer.android.com/intl/fr/reference/android/os/DropBoxManager.html) has been introduced in android API level 8 (2.2 - FroYo). This is a new logging system focused on persisting long chunks of text or data for debugging purposes. There is a [Q&A on StackOverflow](http://stackoverflow.com/questions/4434192/dropboxmanager-use-cases) explaining the usage of this system.
+[DropBoxManager](http://developer.android.com/intl/fr/reference/android/os/DropBoxManager.html) has been introduced in
+android API level 8 (2.2 - FroYo). This is a new logging system focused on persisting long chunks of text or data for
+debugging purposes. There is a
+[Q&A on StackOverflow](http://stackoverflow.com/questions/4434192/dropboxmanager-use-cases) explaining the usage of this
+system.
 
 As it is a rarely used feature, you need to enable it by including the field `DROPBOX` in your `customReportContent`.
 
@@ -397,9 +480,13 @@ You need the READ_LOGS permission to collect these data, add it to your manifest
 </manifest>
 ```
 
-> **Note:** *`READ_LOG` permission is not granted to third-party apps anymore since Android 4.1 (JellyBean). Starting with this version, logcat provides only traces from your own app, without requiring a permission. JellyBean logcat logs are retrieved by ACRA starting with version 4.3.0b2*
+> **Note:** *`READ_LOG` permission is not granted to third-party apps anymore since Android 4.1 (JellyBean). Starting
+> with this version, logcat provides only traces from your own app, without requiring a permission. JellyBean logcat
+> logs are retrieved by ACRA starting with version 4.3.0b2*
 
-A list of DropBox tags has been built by searching for `DropBoxManager` usage in android source code. All these system tagged events can be retrieved if you set `@ReportsCrashes.includeDropBoxSystemTags` to `true` on your `Application` class:
+A list of DropBox tags has been built by searching for `DropBoxManager` usage in android source code. All these system
+tagged events can be retrieved if you set `@ReportsCrashes.includeDropBoxSystemTags` to `true` on your `Application`
+class:
 * `system_app_anr`
 * `system_app_wtf`
 * `system_app_crash`
@@ -416,7 +503,8 @@ A list of DropBox tags has been built by searching for `DropBoxManager` usage in
 * `SYSTEM_TOMBSTONE`
 * `data_app_strictmode`
   
-You can add your own dropbox tags using `@ReportsCrashes.additionalDropBoxTags()`, and set the max age in minutes for events to be retrieved using `@ReportsCrashes.dropboxCollectionMinutes()`. 
+You can add your own dropbox tags using `@ReportsCrashes.additionalDropBoxTags()`, and set the max age in minutes for
+events to be retrieved using `@ReportsCrashes.dropboxCollectionMinutes()`.
 
 ```java
 @ReportsCrashes { formKey="xxxxxxxxxxxx",
@@ -431,9 +519,11 @@ You can add your own dropbox tags using `@ReportsCrashes.additionalDropBoxTags()
   induce a latency right after your application crash.
   Increase the `dropBoxCollectionMinutes` only if you know what you are doing.*
 
-### Adding the Device Unique ID to your reports <a name="Adding_the_Device_Unique_ID_to_your_reports" href="#Adding_the_Device_Unique_ID_to_your_reports">#</a>
+### Adding the Device Unique ID to your reports
 
-In some circumstances, tracking exactly which identified devices throw which report can be necessary. ACRA will include your users Device ID (IMEI for GSM and the MEID or ESN for CDMA phones) if you add the following permission to your application manifest:
+In some circumstances, tracking exactly which identified devices throw which report can be necessary. ACRA will include
+your users Device ID (IMEI for GSM and the MEID or ESN for CDMA phones) if you add the following permission to your
+application manifest:
 
 ```xml
 <manifest ...>
@@ -445,9 +535,10 @@ In some circumstances, tracking exactly which identified devices throw which rep
 > **Note:** *This unique device ID is considered as private data as it could let you track users behaviors...
   You should consider [adding a user preference item to let your user choose to include this device id or not](#Enable/disable_including_DeviceID).*
 
-### Choosing which fields to be included in reports <a name="Choosing_which_fields_to_be_included_in_reports" href="#Choosing_which_fields_to_be_included_in_reports">#</a>
+### Choosing which fields to be included in reports
 
-You can change the default set of fields included in your reports using `@ReportsCrashes(customReportContent = { array of ReportField })`. For example:
+You can change the default set of fields included in your reports using
+`@ReportsCrashes(customReportContent = { array of ReportField })`. For example:
 
 ````java
 import static ReportField.*;
@@ -460,14 +551,19 @@ public class MyApplication extends Application {
 ...
 ```
 
-Your GoogleDoc spreadsheet has to be created with the same columns. One easy way to recreate it is to copy/paste the list of fields (without the array braces) in a new text file with .csv extension and import it in GoogleDocs.
+If using GoogleDoc Forms as a backend, your spreadsheet has to be created with the same columns. One easy way to
+recreate it is to copy/paste the list of fields (without the array braces) in a new text file with .csv extension and
+import it in GoogleDocs.
 
-Limiting your reports to what you really want and really use can help avoiding performance issues when collecting reports data. Only fields which are set in customReportContent are actually processed.
+Limiting your reports to what you really want and really use can help avoiding performance issues when collecting
+reports data. Only fields which are set in customReportContent are actually processed.
 
 
-### Adding custom SharedPreferences names <a name="Adding_custom_SharedPreferences_names" href="#Adding_custom_SharedPreferences_names">#</a>
+### Adding custom SharedPreferences names
 
-Your applications default [SharedPreferences](http://developer.android.com/reference/android/content/SharedPreferences.html) are automatically collected in the `SHARED_PREFERENCES` field.
+Your applications default
+[SharedPreferences](http://developer.android.com/reference/android/content/SharedPreferences.html) are automatically
+collected in the `SHARED_PREFERENCES` field.
 
 You can provide additional `SharedPreferences` names using 
 
@@ -475,10 +571,12 @@ You can provide additional `SharedPreferences` names using
 @ReportsCrashes(additionalSharedPreferences={"my.own.prefs","a.second.prefs"})
 ```
 
-### Exclude SharedPreferences keys <a name="Exclude_SharedPreferences_keys" href="#Exclude_SharedPreferences_keys">#</a>
+### Exclude SharedPreferences keys
 **Since 4.3.0b1**
 
-If your `SharedPreferences` contain private data that you don't want to be transmitted in reports, you can define exclusion rules using [Regular Expressions](http://en.wikipedia.org/wiki/Regular_expression) provided in the `excludeMatchingSharedPreferencesKeys` configuration item.
+If your `SharedPreferences` contain private data that you don't want to be transmitted in reports, you can define
+exclusion rules using [Regular Expressions](http://en.wikipedia.org/wiki/Regular_expression) provided in the
+`excludeMatchingSharedPreferencesKeys` configuration item.
 
 Every key matching any of these regular expressions will be excluded from reports. 
 
@@ -486,7 +584,7 @@ Every key matching any of these regular expressions will be excluded from report
 @ReportsCrashes(excludeMatchingSharedPreferencesKeys={"^user.private","password"})
 ```
 
-## Letting your users control ACRA <a name="Letting_your_users_control_ACRA" href="#Letting_your_users_control_ACRA">#</a>
+## Letting your users control ACRA
 
 Some ACRA behaviors can be configured by your application users through the use of `SharedPreferences` items:
 * enable/disable ACRA
@@ -495,11 +593,13 @@ Some ACRA behaviors can be configured by your application users through the use 
 * set an email address to be added to reports
 * enable/disable auto accept reports
 
-If your `SharedPreferences` are not the application default `SharedPreferences`, you can provide ACRA with your own `SharedPreferences` name using the following `@ReportsCrashes` parameters:
+If your `SharedPreferences` are not the application default `SharedPreferences`, you can provide ACRA with your own
+`SharedPreferences` name using the following `@ReportsCrashes` parameters:
   * `sharedPreferencesName`: Name of the `SharedPreferences` that will host the various `acra.*` preferences.
-  * `sharedPreferencesMode`: The mode that you need for the `SharedPreference` file creation: `Context.MODE_PRIVATE`, `Context.MODE_WORLD_READABLE` or `Context.MODE_WORLD_WRITEABLE`. 
+  * `sharedPreferencesMode`: The mode that you need for the `SharedPreference` file creation: `Context.MODE_PRIVATE`,
+    `Context.MODE_WORLD_READABLE` or `Context.MODE_WORLD_WRITEABLE`.
 
-### Enable/disable ACRA <a name="Enable/disable_ACRA" href="#Enable/disable_ACRA">#</a>
+### Enable/disable ACRA
 
 Add to your preferences xml file a CheckBoxPreference (checking it disables ACRA) :
 ```xml
@@ -521,11 +621,13 @@ Or if you prefer the opposite (checking it to enable ACRA):
 
 Then add to your `strings.xml` files the 3 corresponding string resources.
 
-### Enable/disable system logs <a name="Enable/disable_system_logs" href="#Enable/disable_system_logs">#</a>
+### Enable/disable system logs
 
-Including logcat extracts in reports is a great tool for developers, but it can lead to privacy issues as some other applications might log private data like user account names, opened URLs, calendar events...
+Including logcat extracts in reports is a great tool for developers, but it can lead to privacy issues as some other
+applications might log private data like user account names, opened URLs, calendar events...
 
-Giving your users a way to control the inclusion of logcat data make them understand that you care about their privacy. This can be done with the inclusion of the following `CheckBoxPreference`:
+Giving your users a way to control the inclusion of logcat data make them understand that you care about their privacy.
+This can be done with the inclusion of the following `CheckBoxPreference`:
 
 ```xml
  <CheckBoxPreference android:key="acra.syslog.enable"
@@ -537,7 +639,7 @@ Giving your users a way to control the inclusion of logcat data make them unders
 
 Of course you have to define the matching strings in your `strings.xml` files.
 
-### Enable/disable including DeviceID <a name="Enable/disable_including_DeviceID" href="#Enable/disable_including_DeviceID">#</a>
+### Enable/disable including DeviceID
 
 If you added the `READ_PHONE_STATE` permission to your application but
 want to let your user be able to disable the inclusion of their Device ID in
@@ -553,7 +655,7 @@ crash reports, you can include the following `CheckBoxPreference`:
 
 Don't forget to add the required strings in your `strings.xml` files.
 
-### Set an email address to be added to reports <a name="Set_an_email_address_to_be_added_to_reports" href="#Set_an_email_address_to_be_added_to_reports">#</a>
+### Set an email address to be added to reports
 
 Some users might be willing to help debugging your app. You can ask them
 to input an email address that will be included in every report to allow you
@@ -565,9 +667,10 @@ contact them:
     android:summary="@string/pref_acra_user_email_summary"/>
 ```
 
-### Enable/disable auto accept reports <a name="Enable/disable_auto_accept_reports" href="#Enable/disable_auto_accept_reports">#</a>
+### Enable/disable auto accept reports
 
-While in `NOTIFICATION` or `DIALOG` mode, you can allow your users to choose to auto-accept sending all reports. This is like letting them switch from `NOTIFICATION`/`DIALOG` mode to `TOAST` mode.
+While in `NOTIFICATION` or `DIALOG` mode, you can allow your users to choose to auto-accept sending all reports. This
+is like letting them switch from `NOTIFICATION`/`DIALOG` mode to `TOAST` mode.
 
 ```xml
  <CheckBoxPreference android:key="acra.alwaysaccept"
@@ -577,11 +680,13 @@ While in `NOTIFICATION` or `DIALOG` mode, you can allow your users to choose to 
     android:defaultValue="false"/>
 ```
 
-## Sending reports for caught exceptions or for unexpected application state without any exception <a name="Sending_reports_for_caught_exceptions" href="#Sending_reports_for_caught_exceptions">#</a>
+## Sending reports for caught exceptions or for unexpected application state without any exception
 
-As a good programmer, your code is full of try/catch statements, and sometimes an interesting (unexpected) exception might be caught in one of these.
+As a good programmer, your code is full of try/catch statements, and sometimes an interesting (unexpected) exception
+might be caught in one of these.
 
-You could also want your application to send a report without any Exception thrown, just because you know that your application is in an unexpected state.
+You could also want your application to send a report without any Exception thrown, just because you know that your
+application is in an unexpected state.
 
 Both of these needs can be covered by this :
 
@@ -591,17 +696,23 @@ ACRA.getErrorReporter().handleException(caughtException);
 
 You can provide any caught or custom Exception, or even `null` if you don't have any to provide.
 
-If you need to add silent trace reports whatever notification mode you configured for your application, you can also use:
+If you need to add silent trace reports whatever notification mode you configured for your application, you can also
+use:
 
 ```java
 ACRA.getErrorReporter().handleSilentException(caughtException);
 ```
 
-## Dynamic Configuration <a name="Dynamic_Configuration" href="#Dynamic_Configuration">#</a>
+## Dynamic Configuration
 **Since 4.3.0b1**
 
-Every `@ReportsCrashes` parameter can also be set on runtime. This was needed since ADT 17 where Android Library Projects could not be used with ACRA due to their resources identifiers not being final fields anymore. Some advanced developers also needed to adjust ACRA parameters depending on user choices or when enablig special debug modes.
+Every `@ReportsCrashes` parameter can also be set on runtime. This was needed since ADT 17 where Android Library
+Projects could not be used with ACRA due to their resources identifiers not being final fields anymore. Some advanced
+developers also needed to adjust ACRA parameters depending on user choices or when enablig special debug modes.
 
-The method `ACRA.getConfig()` returns an `ACRAConfiguration` object which provides a setter for each `@ReportsCrashes` configuration item.
+The method `ACRA.getConfig()` returns an `ACRAConfiguration` object which provides a setter for each `@ReportsCrashes`
+configuration item.
 
-You can even use `ACRA.getNewDefaultConfig(Application)` to create a new configuration object initialized with default values + values set in your annotation parameters, modify some values, keep the object in memory for later use, and set it to `ACRA.setConfig(ACRAConfiguration)` when needed.
+You can even use `ACRA.getNewDefaultConfig(Application)` to create a new configuration object initialized with default
+values + values set in your annotation parameters, modify some values, keep the object in memory for later use, and set
+it to `ACRA.setConfig(ACRAConfiguration)` when needed.
