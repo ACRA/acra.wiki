@@ -108,7 +108,7 @@ ACRA is designed to work with the simplest possible setup. But there are lots of
   * **[User preferences](AdvancedUsage#letting-your-users-control-acra)**: you can add to your app preferences screen some items to let users control ACRA's behavior and reports content:
     * [Enable/disable sending reports](AdvancedUsage#enabledisable-acra)
     * [Enable/disable sending system logs](AdvancedUsage#enabledisable-system-logs)
-    * [Enable/disable sending device unique id](AdvancedUsage#enable/disable-including-deviceid)
+    * [Enable/disable sending device unique id](AdvancedUsage#enabledisable-including-deviceid)
     * [Add an e-mail address to allow the developer to contact the user](AdvancedUsage#set-an-email-address-to-be-added-to-reports)
     * [Always accept sending reports](AdvancedUsage#enabledisable-auto-accept-reports) (for `NOTIFICATION` mode)
 

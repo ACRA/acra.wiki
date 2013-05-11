@@ -30,7 +30,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 	- [Adding custom SharedPreferences names](AdvancedUsage#adding-custom-sharedpreferences-names)
 	- [Exclude SharedPreferences keys](AdvancedUsage#exclude-sharedpreferences-keys)
 - [Letting your users control ACRA](AdvancedUsage#letting-your-users-control-acra)
-	- [Enable/disable ACRA](AdvancedUsage#enable/disable-acra)
+	- [Enable/disable ACRA](AdvancedUsage#enabledisable-acra)
 	- [Enable/disable system logs](AdvancedUsage#enabledisable-system-logs)
 	- [Enable/disable including DeviceID](AdvancedUsage#enabledisable-including-deviceid)
 	- [Set an email address to be added to reports](AdvancedUsage#set-an-email-address-to-be-added-to-reports)
