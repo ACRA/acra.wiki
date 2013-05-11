@@ -27,6 +27,7 @@
 - [PRODUCT](ReportContent#product)
 - [RADIOLOG](ReportContent#radiolog)
 - [REPORT_ID](ReportContent#report_id)
+- [SETTINGS_GLOBAL](ReportContent#settings_global)
 - [SETTINGS_SECURE](ReportContent#settings_secure)
 - [SETTINGS_SYSTEM](ReportContent#settings_system)
 - [SHARED_PREFERENCES](ReportContent#shared_preferences)
@@ -698,6 +699,59 @@ WIFI_ON=0
 WIFI_SAVED_STATE=0
 WIFI_WATCHDOG_WATCH_LIST=GoogleGuest
 ```
+
+## SETTINGS_SYSTEM
+_**Since: 4.5 - Default: Yes**_
+
+  Global settings, introduced in Android 4.2.
+
+  Example from 4.2 emulator:
+
+```
+AIRPLANE_MODE_ON=0
+AIRPLANE_MODE_RADIOS=cell,bluetooth,wifi,nfc,wimax
+AIRPLANE_MODE_TOGGLEABLE_RADIOS=bluetooth,wifi,nfc
+ASSISTED_GPS_ENABLED=1
+AUDIO_SAFE_VOLUME_STATE=1
+AUTO_TIME=1
+AUTO_TIME_ZONE=1
+BLUETOOTH_ON=0
+CALL_AUTO_RETRY=0
+CAR_DOCK_SOUND=/system/media/audio/ui/Dock.ogg
+CAR_UNDOCK_SOUND=/system/media/audio/ui/Undock.ogg
+CDMA_CELL_BROADCAST_SMS=1
+DATA_ROAMING=0
+DEFAULT_INSTALL_LOCATION=0
+DESK_DOCK_SOUND=/system/media/audio/ui/Dock.ogg
+DESK_UNDOCK_SOUND=/system/media/audio/ui/Undock.ogg
+DEVICE_PROVISIONED=1
+DOCK_SOUNDS_ENABLED=0
+EMERGENCY_TONE=0
+INSTALL_NON_MARKET_APPS=1
+LOCK_SOUND=/system/media/audio/ui/Lock.ogg
+LOW_BATTERY_SOUND=/system/media/audio/ui/LowBattery.ogg
+MOBILE_DATA=1
+MODE_RINGER=2
+NETSTATS_ENABLED=1
+NETWORK_PREFERENCE=1
+PACKAGE_VERIFIER_ENABLE=1
+POWER_SOUNDS_ENABLED=1
+PREFERRED_NETWORK_MODE=0
+SET_INSTALL_LOCATION=0
+STAY_ON_WHILE_PLUGGED_IN=1
+THROTTLE_RESET_DAY=22
+UNLOCK_SOUND=/system/media/audio/ui/Unlock.ogg
+USB_MASS_STORAGE_ENABLED=1
+WIFI_COUNTRY_CODE=us
+WIFI_DISPLAY_ON=0
+WIFI_MAX_DHCP_RETRY_COUNT=9
+WIFI_NETWORKS_AVAILABLE_NOTIFICATION_ON=1
+WIFI_ON=0
+WIFI_SLEEP_POLICY=2
+WIFI_WATCHDOG_ON=1
+WIRELESS_CHARGING_STARTED_SOUND=/system/media/audio/ui/WirelessChargingStarted.ogg
+```
+
 
 ## APPLICATION_LOG
 _**Since: 4.3 - Default: No**_

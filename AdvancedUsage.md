@@ -29,6 +29,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 	- [Choosing which fields to be included in reports](AdvancedUsage#choosing-which-fields-to-be-included-in-reports)
 	- [Adding custom SharedPreferences names](AdvancedUsage#adding-custom-sharedpreferences-names)
 	- [Exclude SharedPreferences keys](AdvancedUsage#exclude-sharedpreferences-keys)
+	- [Exclude Settings keys](AdvancedUsage#exclude-settings-keys)
 - [Letting your users control ACRA](AdvancedUsage#letting-your-users-control-acra)
 	- [Enable/disable ACRA](AdvancedUsage#enabledisable-acra)
 	- [Enable/disable system logs](AdvancedUsage#enabledisable-system-logs)
@@ -583,6 +584,13 @@ Every key matching any of these regular expressions will be excluded from report
 ```java
 @ReportsCrashes(excludeMatchingSharedPreferencesKeys={"^user.private","password"})
 ```
+
+### Exclude Settings keys
+**Since 4.5.0**
+
+Similarly to SharedPreferences, you may want to exclude some keys from the various settings fields collected by ACRA.
+
+The configuration item to use is `excludeMatchingSettingsKeys`.
 
 ## Letting your users control ACRA
 

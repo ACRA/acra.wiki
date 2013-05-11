@@ -22,6 +22,8 @@ Google AppEngine hosting:
   * [acra-reporter](https://code.google.com/p/acra-reporter/) - open source AppEngine backend by Matthew Winters
 
 PHP Hosting:
+  * The [Simplest PHP ACRA backend](https://gist.github.com/KevinGaudin/5560305) just writes each received report to a
+    single file.
   * [CrashReportsViewer](https://github.com/BenoitDuffez/crashreportsviewer) opensource PHP backend by [Benoit Duffez](https://plus.google.com/108948613775343769413)
   * [Crash Report Dashboard](https://github.com/Leandros/CrashReportDashboard) open source PHP backend for ACRA by [Arvid Gerstmann](https://plus.google.com/107977664598327468897).
   * [X2ON's Android ACRA Server](https://github.com/x2on/android-acra-server) + [sender](https://github.com/x2on/android-acra-json-sender) by [Felix Schulze](https://www.felixschulze.de/) / [X2ON](http://www.x2on.de/)

@@ -1,11 +1,12 @@
-**All ACRA bug reports should be filed in the [Issues Tracker](https://github.com/ACRA/acra/issues). You can also post your questions or suggestions to the [Discussion Group](http://groups.google.com/group/acra-discuss).** 
+**If you found a bug in ACRA, please file an issue in the [Issues Tracker](https://github.com/ACRA/acra/issues). You can also post your questions or suggestions to the [Discussion Group](http://groups.google.com/group/acra-discuss).**
 
 ACRA allows your Android application to send Crash Reports to various destinations:
 
-  * a Google Docs spreadsheet (default and original behavior) - [please read this notice beforehand](Notice-on-Google-Form-Spreadsheet-usage)
-  * an email
+  * **Deprecated** - a Google Docs spreadsheet (default and original behavior) - [please read this notice beforehand](Notice-on-Google-Form-Spreadsheet-usage)
   * your own server-side HTTP POST script
+  * [various existing backends](Backends)
   * any other possible destination by implementing your own report sender
+  * an email
 
 When a crash occurs, you can choose and configure 4 different ways of interacting with the user:
 
@@ -20,46 +21,51 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 
 ## Setting-up your project
 
-> These instructions make you use a GoogleDocs Spreadsheet as the storage for your reports. Be aware that there are some limitations to this usage and [read this notice carefully](Notice-on-Google-Form-Spreadsheet-usage).
-
 Step by step installation of the ACRA library in an existing application project, with the simplest settings:
-  * Get https://github.com/downloads/ACRA/acra/acra-4.4.0.zip and open the archive 
-  * Login to your Google Docs account
-  * Import the `CrashReports-template.csv` contained in the archive (acra-4.X.Y/doc), with conversion enabled
-  * Open the imported document
-  * Rename it as you like
-  * In the Google Docs menu, click on Tools / Create a legacy form
-  * Add anything in the form description just to enable the *Save* button
-    * If you are using a private Google Apps domain, make sure to *uncheck* the option "Require yourdomain.com sign-in to view this form."
-  * Save the form
-  * Copy the `formkey` value displayed in the link at the bottom of the form creation page
-[[files/captures/formkey.png]]
+  * Get https://github.com/downloads/ACRA/acra/acra-4.5.0.zip and open the archive 
   * Open your Eclipse project
   * Create a `libs` folder
   * Add the `acra-4.X.Y.jar` from the archive (acra-4.X.Y/build) in the `libs` folder
   * Right-click on the jar file / add to build path (should be done automatically if your Eclipse and ADT are up to date)
   * Create a new class in your package root _If your app already contains an Application subclass, add ACRA to this class._
     * Give it a name like: `MyApplication`, make it extend `android.app.Application`
-    * Above the declaration of the `MyApplication` class, add the `@ReportsCrashes` annotation with your Google Docs `formKey` as a parameter 
+    * Above the declaration of the `MyApplication` class, add the `@ReportsCrashes` annotation with your backend `formUri` as a parameter
 
 ```java
     import org.acra.*;
     import org.acra.annotation.*;
 
-    @ReportsCrashes(formKey = "dGVacG0ydVHnaNHjRjVTUTEtb3FPWGc6MQ") 
+    @ReportsCrashes(
+        formKey = ""; // This is required for backward compatibility but not used
+        formUri = "http://www.backendofyourchoice.com/reportpath"
+    )
     public class MyApplication extends Application {
     }
 ```
-    * In the `MyApplication` class, override the `onCreate()` method to add the ACRA init statement
-```java
-    @Override
-    public void onCreate() {
-        super.onCreate();
 
-        // The following line triggers the initialization of ACRA
-        ACRA.init(this);
+    * In the `MyApplication` class, override the `onCreate()` method to add the ACRA init statement
+
+```java
+    import org.acra.*;
+    import org.acra.annotation.*;
+
+    @ReportsCrashes(
+        formKey = ""; // This is required for backward compatibility but not used
+        formUri = "http://www.backendofyourchoice.com/reportpath"
+    )
+    public class MyApplication extends Application {
+        @Override
+        public void onCreate() {
+            super.onCreate();
+
+            // The following line triggers the initialization of ACRA
+            ACRA.init(this);
+        }
     }
 ```
+> Please note that depending on the backend you selected, some additional parameters may be required. Please refer to
+> the backend documentation.
+
   * Open the android manifest editor (`AndroidManifest.xml`)
     * In the **Application tab**, click on the **Browse** button next to the **Name** field
     * Select your newly created Application class (`MyApplication`).
@@ -73,18 +79,15 @@ Step by step installation of the ACRA library in an existing application project
 ```xml
 <uses-permission android:name="android.permission.INTERNET"></uses-permission>
 ```
-  * **THE END** - next time your application crashes, it adds a line to your Google Docs spreadsheet :-).
-
-**Bonus :** Google Docs spreadsheet allow to configure notifications on changes. Just set your preferences in  : Share (Top right button) / Set notification rules and get notified by mail when reports are sent !
-
-Spreadsheet default cells alignment is bottom left... select all cells and choose top left alignment:
-[[files/captures/acra-cells-align.png]]
+  * **THE END** - next time your application crashes, it sends a report to your backend.
 
 ## Is that all?
 
-First of all, you should read [Reports content](AdvancedUsage#reports-rontent) for an explanation of the data collected by ACRA.
+First of all, you should read [Reports content](AdvancedUsage#reports-content) for an explanation of the data collected
+by ACRA.
 
-ACRA is designed to work with the simplest possible setup. But there are lots of configurable items, all described in the [Advanced Usage Guide](AdvancedUsage):
+ACRA is designed to work with the simplest possible setup. But there are lots of configurable items, all described in
+the [Advanced Usage Guide](AdvancedUsage). Among them:
 
   * **[User interaction mode](AdvancedUsage#user-interaction)**:
     * **SILENT (default)**: with the basic setup, ACRA sends reports silently, without warning your users, and lets the system display the native Force Close dialog (which may include Android Market Send Report button on android 2.1+ devices... if your app has been downloaded from the market).
