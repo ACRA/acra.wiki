@@ -346,9 +346,9 @@ public class YourOwnSender implements ReportSender {
 ```
 
 Three `ReportSender` implementations are already available:
-* [`GoogleFormSender`](http://acra.googlecode.com/svn/javadoc/4.3.0/org/acra/sender/GoogleFormSender.html): (ACRA's default) send reports to a Google Form through HTTP POST requests with specific parameters naming.
-* [`HttpPostSender`](http://acra.googlecode.com/svn/javadoc/4.3.0/org/acra/sender/HttpPostSender.html): send reports to an HTTP POST server-side component located at a configurable URI.
-* [`EmailIntentSender`](http://acra.googlecode.com/svn/javadoc/4.3.0/org/acra/sender/EmailIntentSender.html): keeps only a selected set of fields and puts them in an Intent to be send by another application. 
+* `GoogleFormSender`: (ACRA's default when `formKey`) send reports to a Google Form through HTTP POST requests with specific parameters naming.
+* `HttpSender`: (default when `formUri` is set) send reports to a server-side component located at a configurable URI via `formUri`. Reports can be sent via PUT or POST request and as FORM or JSON encoded data.
+* `EmailIntentSender`: keeps only a selected set of fields and puts them in an Intent to be send by another application.
 
 Once your sender created, you have to declare it to ACRA. This is done in your `Application` class, in the `onCreate()`
 method, right after the `ACRA.init()` call:
