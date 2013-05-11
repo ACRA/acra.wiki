@@ -30,7 +30,6 @@ Step by step installation of the ACRA library in an existing application project
   * Create a new class in your package root _If your app already contains an Application subclass, add ACRA to this class._
     * Give it a name like: `MyApplication`, make it extend `android.app.Application`
     * Above the declaration of the `MyApplication` class, add the `@ReportsCrashes` annotation with your backend `formUri` as a parameter
-
 ```java
     import org.acra.*;
     import org.acra.annotation.*;
@@ -42,7 +41,7 @@ Step by step installation of the ACRA library in an existing application project
     public class MyApplication extends Application {
     }
 ```
-    * In the `MyApplication` class, override the `onCreate()` method to add the ACRA init statement
+    * Then override the `onCreate()` method to add the ACRA init statement. In our newly created class, it looks like:
 ```java
     import org.acra.*;
     import org.acra.annotation.*;
