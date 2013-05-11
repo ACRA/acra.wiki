@@ -7,36 +7,36 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 
 ## Contents
 
-- [Introduction](#introduction)
-- [Contents](#contents)
-- [User Interaction](#user-interaction)
-	- [Toast notification](#toast-notification)
-	- [Status bar notification](#status-bar-notification)
-	- [Dialog](#dialog)
-- [Reports destination](#reports-destination)
-	- [Sending reports to your own self-hosted script](#sending-reports-to-your-own-self-hosted-script)
-		- [POST/PUT request](#post/put-request)
-		- [Data encoding (FORM/JSON)](#data-encoding-form/json)
-	- [Adjusting the socket timeout](#adjusting-the-socket-timeout)
-	- [Sending reports by email](#sending-reports-by-email)
-	- [Implementing your own sender](#implementing-your-own-sender)
-- [Reports Content](#reports-content)
-	- [Adding your own variables content or traces in crash reports](#adding-your-own-variables-content-or-traces-in-crash-reports)
-	- [Adding logcat, eventlog or radiolog extracts to reports](#adding-logcat-eventlog-or-radiolog-extracts-to-reports)
-	- [Adding your own log file extracts to reports](#adding-your-own-log-file-extracts-to-reports)
-	- [Adding DropBoxManager events to your reports](#adding-dropboxmanager-events-to-your-reports)
-	- [Adding the Device Unique ID to your reports](#adding-the-device-unique-id-to-your-reports)
-	- [Choosing which fields to be included in reports](#choosing-which-fields-to-be-included-in-reports)
-	- [Adding custom SharedPreferences names](#adding-custom-sharedpreferences-names)
-	- [Exclude SharedPreferences keys](#exclude-sharedpreferences-keys)
-- [Letting your users control ACRA](#letting-your-users-control-acra)
-	- [Enable/disable ACRA](#enable/disable-acra)
-	- [Enable/disable system logs](#enable/disable-system-logs)
-	- [Enable/disable including DeviceID](#enable/disable-including-deviceid)
-	- [Set an email address to be added to reports](#set-an-email-address-to-be-added-to-reports)
-	- [Enable/disable auto accept reports](#enable/disable-auto-accept-reports)
-- [Sending reports for caught exceptions or for unexpected application state without any exception](#sending-reports-for-caught-exceptions-or-for-unexpected-application-state-without-any-exception)
-- [Dynamic Configuration](#dynamic-configuration)
+- [Introduction](AdvancedUsage#introduction)
+- [Contents](AdvancedUsage#contents)
+- [User Interaction](AdvancedUsage#user-interaction)
+	- [Toast notification](AdvancedUsage#toast-notification)
+	- [Status bar notification](AdvancedUsage#status-bar-notification)
+	- [Dialog](AdvancedUsage#dialog)
+- [Reports destination](AdvancedUsage#reports-destination)
+	- [Sending reports to your own self-hosted script](AdvancedUsage#sending-reports-to-your-own-self-hosted-script)
+		- [POST/PUT request](AdvancedUsage#post/put-request)
+		- [Data encoding (FORM/JSON)](AdvancedUsage#data-encoding-form/json)
+	- [Adjusting the socket timeout](AdvancedUsage#adjusting-the-socket-timeout)
+	- [Sending reports by email](AdvancedUsage#sending-reports-by-email)
+	- [Implementing your own sender](AdvancedUsage#implementing-your-own-sender)
+- [Reports Content](AdvancedUsage#reports-content)
+	- [Adding your own variables content or traces in crash reports](AdvancedUsage#adding-your-own-variables-content-or-traces-in-crash-reports)
+	- [Adding logcat, eventlog or radiolog extracts to reports](AdvancedUsage#adding-logcat-eventlog-or-radiolog-extracts-to-reports)
+	- [Adding your own log file extracts to reports](AdvancedUsage#adding-your-own-log-file-extracts-to-reports)
+	- [Adding DropBoxManager events to your reports](AdvancedUsage#adding-dropboxmanager-events-to-your-reports)
+	- [Adding the Device Unique ID to your reports](AdvancedUsage#adding-the-device-unique-id-to-your-reports)
+	- [Choosing which fields to be included in reports](AdvancedUsage#choosing-which-fields-to-be-included-in-reports)
+	- [Adding custom SharedPreferences names](AdvancedUsage#adding-custom-sharedpreferences-names)
+	- [Exclude SharedPreferences keys](AdvancedUsage#exclude-sharedpreferences-keys)
+- [Letting your users control ACRA](AdvancedUsage#letting-your-users-control-acra)
+	- [Enable/disable ACRA](AdvancedUsage#enable/disable-acra)
+	- [Enable/disable system logs](AdvancedUsage#enable/disable-system-logs)
+	- [Enable/disable including DeviceID](AdvancedUsage#enable/disable-including-deviceid)
+	- [Set an email address to be added to reports](AdvancedUsage#set-an-email-address-to-be-added-to-reports)
+	- [Enable/disable auto accept reports](AdvancedUsage#enable/disable-auto-accept-reports)
+- [Sending reports for caught exceptions or for unexpected application state without any exception](AdvancedUsage#sending-reports-for-caught-exceptions-or-for-unexpected-application-state-without-any-exception)
+- [Dynamic Configuration](AdvancedUsage#dynamic-configuration)
 
 ## User Interaction
 
@@ -533,7 +533,7 @@ application manifest:
 ```
 
 > **Note:** *This unique device ID is considered as private data as it could let you track users behaviors...
-  You should consider [adding a user preference item to let your user choose to include this device id or not](#Enable/disable_including_DeviceID).*
+  You should consider [adding a user preference item to let your user choose to include this device id or not](AdvancedUsage#Enable/disable_including_DeviceID).*
 
 ### Choosing which fields to be included in reports
 
