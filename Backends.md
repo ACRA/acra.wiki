@@ -60,7 +60,7 @@ PHP Hosting:
 
 Ruby Hosting:
 * [Acracadabra](http://livefront.github.com/acracadabra/) forwards reports to an email address. Allows to receive reports by mail without going through an intent (and user action to send the mail)
-* [Johnny Crash]https://github.com/avarteqgmbh/johnny_crash
+* [Johnny Crash](https://github.com/avarteqgmbh/johnny_crash)
 
 Python Hosting:
 * [ACRA Web.py](https://github.com/chengbo/ACRA-webpy)
