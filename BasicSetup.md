@@ -59,6 +59,7 @@ Step by step installation of the ACRA library in an existing application project
         }
     }
 ```
+
 > Please note that depending on the backend you selected, some additional parameters may be required. Please refer to
 > the backend documentation.
 
@@ -76,6 +77,8 @@ Step by step installation of the ACRA library in an existing application project
 <uses-permission android:name="android.permission.INTERNET"></uses-permission>
 ```
   * **THE END** - next time your application crashes, it sends a report to your backend.
+
+You can also [browse the javadoc](http://acra.ch/javadoc/4.5.0/) or [get its archive here](http://search.maven.org/remotecontent?filepath=ch/acra/acra/4.5.0/acra-4.5.0-javadoc.jar).
 
 ## Is that all?
 
