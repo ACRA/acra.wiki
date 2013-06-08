@@ -43,11 +43,11 @@ bug tracking / project management tools.
 
 We did not test any of the following backends. Some are in early development stage. Support is provided by their respective developers.
 
-Google AppEngine hosting:
+#### Google AppEngine hosting:
 * [acra-reporter](https://code.google.com/p/acra-reporter/) - java AppEngine backend by [Matthew Winters](https://plus.google.com/107003339094747431332).
 * [sdimmick's android crash reports](https://github.com/sdimmick/android_crash_reports) - python AppEngine backend
 
-PHP Hosting:
+#### PHP Hosting:
 * The [Simplest PHP ACRA backend](https://gist.github.com/KevinGaudin/5560305) - 10 lines of code to just write each received report to a
   single file.
 * [Marvinlabs] are developing their own opensource backend, [acra-server](https://github.com/marvinlabs/acra-server) [a demo server is available](http://acra-server-demo.marvinlabs.com/dashboard) to let you discover its features. 
@@ -59,13 +59,13 @@ PHP Hosting:
 * [pacralyzer](https://github.com/fain182/pacralyzer)
 * [acra php server](https://github.com/Knickedi/acra-php-server)
 
-Ruby Hosting:
+#### Ruby Hosting:
 * [Acracadabra](http://livefront.github.com/acracadabra/) forwards reports to an email address. Allows to receive reports by mail without going through an intent (and user action to send the mail)
 * [Johnny Crash](https://github.com/avarteqgmbh/johnny_crash)
 
-Python Hosting:
+#### Python Hosting:
 * [ACRA Web.py](https://github.com/chengbo/ACRA-webpy)
 
-Node.js Hosting:
+#### Node.js Hosting:
 * [node acra reporter](https://github.com/halkeye/node-acra-reporter) provided by [Gavin Mogan](https://plus.google.com/107775609316541886610) who is also contributing to Acralyzer.
 * [acra node server](https://github.com/warsclon/acra-node-server)
