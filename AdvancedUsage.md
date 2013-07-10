@@ -283,7 +283,7 @@ If you are experiencing timeouts when sending reports, you can adjust the socket
 
 ### Sending reports by email
 
-For some applications, sending reports to a Google Docs Form is not or other Http based solutions is not an option. The
+For some applications, sending reports to a Google Docs Form or other Http based solutions is not an option. The
 problem is that they require the `INTERNET` permission.
 
 For pure offline applications, users might even be frightened to grant this permission and can be suspicious about the
