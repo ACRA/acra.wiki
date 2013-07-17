@@ -11,8 +11,7 @@ by [Antoine Bouthors](https://plus.google.com/118220830246810519317)
 
 ## Official backend
 
-[Acralyzer](http://github.com/ACRA/acralyzer) is the new **open source** backend created by the author of ACRA. Still in
-early development stage but already more usable than the GoogleDocs spreadsheet solution.
+[Acralyzer](http://github.com/ACRA/acralyzer) is the new **open source** backend created by the author of ACRA.
 
 Its main advantages:
 * Can be hosted for free on [Cloudant](http://www.cloudant.com) or [IrisCouch](http://www.iriscouch.com) (reasonable
