@@ -724,3 +724,16 @@ configuration item.
 You can even use `ACRA.getNewDefaultConfig(Application)` to create a new configuration object initialized with default
 values + values set in your annotation parameters, modify some values, keep the object in memory for later use, and set
 it to `ACRA.setConfig(ACRAConfiguration)` when needed.
+
+## Catching Application Not Responding errors (ANR)
+
+ACRA has no integrated system to monitor your app and send reports when it's not responding.
+
+There is an interesting approach provided by [Salomon Brys on Github](https://github.com/SalomonBrys/ANR-WatchDog). Its watchdog thread tries to execute a small code every 5 seconds and throws an exception if it failed. This exception will be reported by ACRA.
+
+## Catching Native Code errors
+
+ACRA does not catch errors occurring in native code.
+
+You can use [Salomon Brys library on Github](https://github.com/SalomonBrys/Native-Crash-ACRA-Handler) to translate native code errors into Java exceptions that will be caught by ACRA. 
+
