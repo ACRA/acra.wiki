@@ -39,6 +39,10 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 - [Sending reports for caught exceptions or for unexpected application state without any exception](AdvancedUsage#sending-reports-for-caught-exceptions-or-for-unexpected-application-state-without-any-exception)
 - [Dynamic Configuration](AdvancedUsage#dynamic-configuration)
 - [Catching Application Not Responding Errors (ANR)](AdvancedUsage#catching-application-not-responding-errors-anr)
+- [Catching Application Not Responding Errors (ANR)](AdvancedUsage#catching-application-not-responding-errors-anr)
+- [Catching Native Code Errors](AdvancedUsage#catching-native-code-errors)
+
+
 ## User Interaction
 
 The default behavior of ACRA is to send crash reports silently. From the application user point of view, the app has
