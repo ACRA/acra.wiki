@@ -65,6 +65,7 @@ We did not test any of the following backends. Some are in early development sta
 
 #### Python Hosting:
 * [ACRA Web.py](https://github.com/chengbo/ACRA-webpy)
+* [Django ACRA](https://github.com/Simpsonpt/django-acra) Ready To Go Helper! Django Model, View and Admin Panel for ACRA.
 
 #### Node.js Hosting:
 * [node acra reporter](https://github.com/halkeye/node-acra-reporter) provided by [Gavin Mogan](https://plus.google.com/107775609316541886610) who is also contributing to Acralyzer.
