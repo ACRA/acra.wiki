@@ -700,7 +700,7 @@ WIFI_SAVED_STATE=0
 WIFI_WATCHDOG_WATCH_LIST=GoogleGuest
 ```
 
-## SETTINGS_SYSTEM
+## SETTINGS_GLOBAL
 _**Since: 4.5 - Default: Yes**_
 
   Global settings, introduced in Android 4.2.
