@@ -41,6 +41,28 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 - [Catching Application Not Responding Errors (ANR)](AdvancedUsage#catching-application-not-responding-errors-anr)
 - [Catching Native Code Errors](AdvancedUsage#catching-native-code-errors)
 
+## Integrating as a dependency with Maven or Gradle
+
+ACRA is available on Maven central and can, as such, easily be integrated as a dependency of your project using the usual dependency management of your favorite build system.
+
+### Maven
+
+```
+<dependency>
+  <groupId>ch.acra</groupId>
+  <artifactId>acra</artifactId>
+  <version>4.5.0</version>
+</dependency>
+```
+
+### Gradle
+
+```
+dependencies {
+    ... your other dependencies...
+    compile 'ch.acra:acra:4.5.0'
+}
+```
 
 ## User Interaction
 
