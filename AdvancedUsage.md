@@ -9,6 +9,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 
 - [Introduction](AdvancedUsage#introduction)
 - [Contents](AdvancedUsage#contents)
+- [Integrating as a dependency with Maven or Gradle](AdvancedUsage#integrating-as-a-dependency-with-maven-or-gradle)
 - [User Interaction](AdvancedUsage#user-interaction)
 	- [Toast notification](AdvancedUsage#toast-notification)
 	- [Status bar notification](AdvancedUsage#status-bar-notification)
