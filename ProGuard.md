@@ -14,15 +14,19 @@ It also assumes you have ACRA installed in your project and setup correctly.  If
 
 ## Details
 
-ProGuard is a tool that shrinks, optimizes and obfuscates your code and is included when you create a new Android project in Eclipse.  In order to use ProGuard with ACRA you will need to enable ProGuard by making a change to your `default.properties` file and by making a few small changes to your ProGuard configuration file (`proguard.cfg`).
+ProGuard is a tool that shrinks, optimizes and obfuscates your code and is included when you create a new Android project in Eclipse.  In order to use ProGuard with ACRA you will need to enable ProGuard by making a change to your `project.properties` file and by making a few small changes to your ProGuard configuration file (`proguard-project.txt`).
 
-First, in order to enable ProGuard, add the following line to your `default.properties` file which is normally located in the root of your project:
+First, in order to enable ProGuard, add the following line to your `project.properties` file which is normally located in the root of your project:
 
+```
+proguard.config=${sdk.dir}/tools/proguard/proguard-android-optimize.txt:proguard-project.txt
+```
+(Or for older projects:)
 ```
 proguard.config=proguard.cfg
 ```
 
-Next, you will need to make a few changes to your `proguard.cfg` file.  The default `proguard.cfg` has the following entries at the time of this writing:
+Next, you will need to make a few changes to your `proguard-project.txt` file (or `proguard.cfg` file).  The default `proguard-project.txt` has the following entries at the time of this writing:
 
 ```
 -optimizationpasses 5
@@ -55,17 +59,17 @@ Next, you will need to make a few changes to your `proguard.cfg` file.  The defa
 }
 ```
 
-If you are not using the default `proguard.cfg` you will need to note your differences from the default when applying changes noted below.  Also, please be aware that any customizations not in the default `proguard.cfg` may cause side effects that are outside the scope of this document.  The settings below were tested and do work but please verify they work with your application. 
+If you are not using the default `proguard-project.txt` you will need to note your differences from the default when applying changes noted below.  Also, please be aware that any customizations not in the default `proguard.cfg` may cause side effects that are outside the scope of this document.  The settings below were tested and do work but please verify they work with your application. 
 
-Add the following to your `proguard.cfg` file (each entry is commented):
+Add the following to your `proguard-project.txt` file (each entry is commented):
 
 ```
 #ACRA specifics
-# we need line numbers in our stack traces otherwise they are pretty useless
--renamesourcefileattribute SourceFile
+# Restore some Source file names and approximate line numbers in the stack traces, otherwise they are pretty useless
 -keepattributes SourceFile,LineNumberTable
 
 # ACRA needs "annotations" so add this... 
+# Note: This may already be defined in the standard "proguard-project.txt" file in the SDK. If it is, then you don't need to duplicate it. See your "project.properties" file. 
 -keepattributes *Annotation*
 
 # keep this class so that logging will show 'ACRA' and not a obfuscated name like 'a'.
