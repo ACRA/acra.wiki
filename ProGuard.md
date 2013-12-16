@@ -26,7 +26,7 @@ proguard.config=${sdk.dir}/tools/proguard/proguard-android-optimize.txt:proguard
 proguard.config=proguard.cfg
 ```
 
-Next, you will need to make a few changes to your `proguard-project.txt` file (or `proguard.cfg` file).  The default `proguard-project.txt` has the following entries at the time of this writing:
+Next, you will need to make a few changes to your `proguard-project.txt` file (or `proguard.cfg` file).  The default `proguard-android-optimize.txt` has the following entries at the time of this writing:
 
 ```
 -optimizationpasses 5
@@ -59,17 +59,20 @@ Next, you will need to make a few changes to your `proguard-project.txt` file (o
 }
 ```
 
-If you are not using the default `proguard-project.txt` you will need to note your differences from the default when applying changes noted below.  Also, please be aware that any customizations not in the default `proguard.cfg` may cause side effects that are outside the scope of this document.  The settings below were tested and do work but please verify they work with your application. 
+If you are not using the default `proguard-android-optimize.txt` you will need to note your differences from the default when applying changes noted below.  Also, please be aware that any customizations not in the default `proguard-android-optimize.txt` may cause side effects that are outside the scope of this document.  The settings below were tested and do work but please verify they work with your application. 
 
 Add the following to your `proguard-project.txt` file (each entry is commented):
 
 ```
 #ACRA specifics
-# Restore some Source file names and approximate line numbers in the stack traces, otherwise they are pretty useless
+# Restore some Source file names and restore approximate line numbers in the stack traces,
+# otherwise the stack traces are pretty useless
 -keepattributes SourceFile,LineNumberTable
 
 # ACRA needs "annotations" so add this... 
-# Note: This may already be defined in the standard "proguard-project.txt" file in the SDK. If it is, then you don't need to duplicate it. See your "project.properties" file. 
+# Note: This may already be defined in the default "proguard-android-optimize.txt"
+# file in the SDK. If it is, then you don't need to duplicate it. See your
+# "project.properties" file to get the path to the default "proguard-android-optimize.txt".
 -keepattributes *Annotation*
 
 # keep this class so that logging will show 'ACRA' and not a obfuscated name like 'a'.
@@ -108,7 +111,7 @@ Add the following to your `proguard-project.txt` file (each entry is commented):
 
 ## Testing ACRA with ProGuard
 
-ProGuard is only enabled in release builds of an Android Project.  'Release builds' are created when you create a .APK file using `File / Export / Export Android Application / ...` in Eclipse.  So, in order to test if ProGuard and ACRA are working correctly you will need to make a release build and install it on either an Android emulator or an Android device.  Also note, ACRA may not be able to reach the Internet on an emulator so you may need to test on a real device to see the captured crash information in your Google document.
+ProGuard is only enabled in release builds of an Android Project.  'Release builds' are created when you create a `*.apk` file using `File -> Export -> Export Android Application -> ...` in Eclipse.  So, in order to test if ProGuard and ACRA are working correctly you will need to make a release build and install it on either an Android emulator or an Android device.  Also note, ACRA may not be able to reach the Internet on an emulator so you may need to test on a real device to see the captured crash information in your Google document.
 
 Next, although you don't necessarily have to do this, it might be a good idea to put code in your application that causes an 'un-caught crash' which is outside of any try/catch blocks you have (temporarily of course.)  Since ProGuard may remove 'un-needed code', make sure your crash logic is complex enough where it won't be stripped out by the ProGuard optimizer.  For example:
 
@@ -116,6 +119,12 @@ Next, although you don't necessarily have to do this, it might be a good idea to
 // cause a crash...
 String sCrashString = null;
 Log.e("MyApp", sCrashString.toString() );
+```
+or
+
+```java
+// cause a crash...
+throw new NullPointerException();
 ```
 
 If ACRA is working properly, you should see the results populated in your Google document that you created.  It should give you a stack trace with the file name and the line number where the crash happened.  Also, you should see something like this in your LogCat viewer (assuming you haven't stripped out logging):
