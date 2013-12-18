@@ -21,8 +21,8 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 	- [Adjusting the socket timeout](AdvancedUsage#adjusting-the-socket-timeout)
 	- [Sending reports by email](AdvancedUsage#sending-reports-by-email)
 	- [Implementing your own sender](AdvancedUsage#implementing-your-own-sender)
-- [Reports Content](AdvancedUsage#reports-content)
-	- [Adding your own variables content or traces in crash reports](AdvancedUsage#adding-your-own-variables-content-or-traces-in-crash-reports)
+- [Customizing the Content of the Reports](AdvancedUsage#customizing-the-content-of-the-reports)
+	- [Adding your own custom variables or traces in crash reports ("Breadcrumbs")](AdvancedUsage#adding-your-own-custom-variables-or-traces-in-crash-reports-breadcrumbs)
 	- [Adding logcat, eventlog or radiolog extracts to reports](AdvancedUsage#adding-logcat-eventlog-or-radiolog-extracts-to-reports)
 	- [Adding your own log file extracts to reports](AdvancedUsage#adding-your-own-log-file-extracts-to-reports)
 	- [Adding DropBoxManager events to your reports](AdvancedUsage#adding-dropboxmanager-events-to-your-reports)
@@ -398,23 +398,37 @@ For advanced usage, there is a full set of available methods to manage the list 
 * `removeReportSenders(Class)`: removes all active instances of a specific ReportSender implementation
 * `removeAllReportSenders()`: clears the list of active ReportSenders
 
-## Reports Content
+## Customizing the Content of the Reports
 
 ACRA provides [lots of data about the device and the state of your application](ReportContent). There are some options
 to let you add even more data to help debugging.
 
-### Adding your own variables content or traces in crash reports
+### Adding your own custom variables or traces in crash reports ("Breadcrumbs")
 
 To help you track some specific issue, you can add custom data to reports.
 
-Simply use the following method in key places in your code :
+Simply use the following method when certain events happen in your code :
 
 ```java
-ACRA.getErrorReporter().putCustomData("myVariable", myVariable);
+ACRA.getErrorReporter().putCustomData("myKey", "myValue");
 ```
 
-All your custom data (only latest value for each one) will be added in the column `CUSTOM` just before the stack trace,
-one key = value pair per line.
+All your custom data (key/value pairs) will be added in the report column `CUSTOM` just before the crash (stack trace). Each key/value pair will be shown on one line. Note that each key is a `set` that can only be used once, without duplicates. So if you re-use the same `key` for a different `value`, then the old `value` will be deleted and replaced with the new `value`.
+
+If you want the report to show "Breadcrumbs" to indicate which events happened in time order, just before a crash, then you need to track events using unique keys. Here's an example:
+
+```java
+public static void trackBreadcrumb(String event) {
+    ACRA.getErrorReporter().putCustomData("Event at " + System.currentTimeMillis(), event);
+}
+
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate();
+    trackBreadcrumb("MyActivity.onCreate()");
+    ...
+}
+```
+
 
 You can also use `getCustomData("myVariable")` and `removeCustomData("myVariable")` to get/remove data from the custom
 data map.
