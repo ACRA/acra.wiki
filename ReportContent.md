@@ -7,6 +7,7 @@
 - [AVAILABLE_MEM_SIZE](ReportContent#available_mem_size)
 - [BRAND](ReportContent#brand)
 - [BUILD](ReportContent#build)
+- [BUILD_CONFIG](ReportCOntent#build_config)
 - [CRASH_CONFIGURATION](ReportContent#crash_configuration)
 - [CUSTOM_DATA](ReportContent#custom_data)
 - [DEVICE_FEATURES](ReportContent#device_features)
@@ -866,3 +867,29 @@ name=DoSomeBackgroundStuff
 priority=5
 groupName=main
 ```
+
+## BUILD_CONFIG
+_**Since: 5.0 - Default: Yes**_
+
+All constants defined on the BuildConfig class as a list of constant name=value pairs. This will at a minimum contain a boolean DEBUG constant that states whether this is a debug or release build. The Gradle Android Plugin populates several other constants and provides a way to add custom constants during the build.
+
+Here is an example:
+
+```
+BUILD_TYPE=debug
+DEBUG=true
+FLAVOR=
+PACKAGE_NAME=com.android.sample
+VERSION_CODE=10
+VERSION_NAME=5.0
+CUSTOM_FIELD=custom value
+```
+With the corresponding Gradle script fragment to set the value for CUSTOM_FIELD:
+
+```
+android {
+    defaultConfig {
+        buildConfigField 'String', 'CUSTOM_FIELD, '\"custom value\"'
+    }
+```
+
