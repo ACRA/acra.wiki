@@ -25,6 +25,10 @@ proguard.config=${sdk.dir}/tools/proguard/proguard-android-optimize.txt:proguard
 ```
 proguard.config=proguard.cfg
 ```
+(Or if you use Proguard for Shrinking and Obfuscation, but without Optimization:)
+```
+proguard.config=${sdk.dir}/tools/proguard/proguard-android.txt:proguard-project.txt
+```
 
 Next, you will need to make a few changes to your `proguard-project.txt` file (or `proguard.cfg` file).  The default `proguard-android-optimize.txt` has the following entries at the time of this writing:
 
