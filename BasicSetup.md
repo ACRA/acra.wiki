@@ -40,7 +40,8 @@ Step by step installation of the ACRA library in an existing application project
     public class MyApplication extends Application {
     }
 ```
-    * Then override the `onCreate()` method to add the ACRA init statement. In our newly created class, it looks like:
+ * Then override the `onCreate()` method to add the ACRA init statement. In our newly created class, it looks like:
+
 ```java
     import org.acra.*;
     import org.acra.annotation.*;
@@ -71,8 +72,9 @@ Step by step installation of the ACRA library in an existing application project
 <application android:icon="@drawable/icon" android:label="@string/app_name"
                 android:name="MyApplication">
 ```
-    * In the **Permissions** tab, add a **Uses Permission** object with value `android.permission.INTERNET`.
+ * In the **Permissions** tab, add a **Uses Permission** object with value `android.permission.INTERNET`.
     This adds the following element as a child of the `manifest` element:
+
 ```xml
 <uses-permission android:name="android.permission.INTERNET"></uses-permission>
 ```
