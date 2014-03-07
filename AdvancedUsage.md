@@ -774,5 +774,4 @@ There is an interesting approach provided by [Salomon Brys on Github](https://gi
 ## Catching Native Code errors
 
 ACRA does not catch errors occurring in native code.
-
-You can use [Salomon Brys library on Github](https://github.com/SalomonBrys/Native-Crash-Handler) to translate native code errors into Java exceptions that will be caught by ACRA. 
+We currently don't know any stable solution to catch native errors with ACRA.
