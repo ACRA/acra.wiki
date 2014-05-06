@@ -14,7 +14,7 @@ by [Antoine Bouthors](https://plus.google.com/118220830246810519317)
 [Acralyzer](http://github.com/ACRA/acralyzer) is the new **open source** backend created by the author of ACRA.
 
 Its main advantages:
-* Can be hosted for free on [Cloudant](http://www.cloudant.com) or [IrisCouch](http://www.iriscouch.com) (reasonable
+* Can be hosted for free on [Cloudant](http://www.cloudant.com), [IrisCouch](http://www.iriscouch.com) or [Couchappy](https://www.couchappy.com)  (reasonable
   pricing plan based on your usage on both services, you'll most likely stay in the free zone)
 * Based on a full open source stack, it can also be hosted on **your own servers** with the only requirement of installing
   CouchDB. **Your data is yours**.
