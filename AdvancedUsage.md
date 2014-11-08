@@ -467,6 +467,8 @@ then add this to you {@ReportsCrashes} config:
 
 As you can see, you just have to split your command line arguments to a String array on each white space.
 
+Note: you can find further information about how to use logcat [here](http://developer.android.com/tools/debugging/debugging-log.html), logcat (used in the backend by ACRA) will be able to filter by tag, that you will need to keep constant in your application.
+
 Note for experts: even if the `-t XXX` argument is only available since android 2.2, you can use it safely as ACRA
 emulates it for older devices.
 
