@@ -1,14 +1,19 @@
 ACRA-4.6.0 (unreleased):
-  * Merged PR#202 Return immediately if sending silently and not ending application. (Jay Soffian)
-  * Merged PR#199 Make send reports on shutdown configurable. Lollipop does not like spawning threads during shutdown (Jay Soffian)
-  * Use RFC822 for timezone (Andrey Hohutkin)
-  * Fixed #174 ACRA crashes when converting CrashReport/SHARED_PREFERENCES to JSON (darken)
-  * Add the ability to customize the text of positive and negative buttons of CrashReportDialog (Masood Fallahpoor)
-  * Logging Exceptions as soon as they are received (William Ferguson)
-  * Ensuring that ACRA never retains a strong reference to an Activity (William Ferguson)
-  * Merged PR#87 to allow ErrorReporter to configure an interceptor to allow additional data to be injected on each exception report. (Yuri Kulikov)
-  * 
-
+  * PR#202 Return immediately if sending silently and not ending application.
+  * PR#199 Make send reports on shutdown configurable.
+  * Use RFC822 for timezone
+  * Fixed #174 ACRA crashes when converting CrashReport/SHARED_PREFERENCES to JSON
+  * Add the ability to customize the text of positive and negative buttons of CrashReportDialog
+  * Logging Exceptions as soon as they are received
+  * Ensuring that ACRA never retains a strong reference to an Activity
+  * PR#87 to allow interceptor to inject additional data on each exception report.
+  * Fixed #136 SendWorker failing because it cannot start a Thread on App destruction
+  * PR#158 to keep custom variables ordered by entry order
+  * PR#155 to clear out custom parameters
+  * PR#154 Use ACTION_SEND_TO in EailIntentSender
+  * PR#132 Added support for a custom key store
+  * PR#98 Additional ACRA init methods.
+    
 ACRA-4.5.0:
   * When receiving 403 errors from server, discard report.
 
