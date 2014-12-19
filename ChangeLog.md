@@ -3,7 +3,7 @@ ACRA-4.6.0 (unreleased):
   * PR#199 Make send reports on shutdown configurable.
   * Use RFC822 for timezone
   * Fixed #174 ACRA crashes when converting SHARED_PREFERENCES to JSON
-  * Ability to customize the CrashReportDialog button text
+  * PR#173 Ability to customize the CrashReportDialog button text
   * Logging Exceptions as soon as they are received
   * Ensuring that ACRA never retains a strong reference to an Activity
   * PR#87 to allow interceptor to inject additional data on each exception report.
