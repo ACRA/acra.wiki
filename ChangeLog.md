@@ -1,9 +1,9 @@
-ACRA-5.0.0 (unreleased):
+## ACRA-5.0.0 (unreleased):
 
-Breaking changes:
+### Breaking changes:
   * GoogleFormSender has been removed.
 
-Other changes:
+### Other changes:
   * PR#202 Return immediately if sending silently and not ending application.
   * PR#199 Make send reports on shutdown configurable.
   * Use RFC822 for timezone
@@ -20,20 +20,20 @@ Other changes:
   * PR#98 Additional ACRA init methods.
   * PR#89 Added STACKTRACE_HASH attribute to ErrorReport
     
-ACRA-4.5.0:
+## ACRA-4.5.0:
   * When receiving 403 errors from server, discard report.
 
-ACRA-4.5.0RC3:
+## ACRA-4.5.0RC3:
   * Fixed Issue #84: new `CrashReportDialog` was missing check for empty resource ids.
 
-ACRA-4.5.0RC2:
+## ACRA-4.5.0RC2:
   * Merged PR #76: add support for defining HTTP Headers.
   * Fixed Issue #59: `customReportContent` could not be set programmatically after `ACRA.init()`.
   * Fixed Issues #73 and #78: `CrashReportDialog` not shown on Android 4.2.2
   * Fixed Issue #77: report building was failing if a Key/null pair was added to `CUSTOM_DATA`
   * Fixed Issue #75: JSON type was hardcoded with PUT method
 
-ACRA-4.5.0RC:
+## ACRA-4.5.0RC:
   * Fixed Issue #38: delete reports when notification is cancelled.
   * Fixed Issue #37: now use `AlertDialog.Builder` to create a dialog with button ordered according to the platform UI guidelines. We can also remove the theme from the manifest for the `CrashReportDialog` activity so the platform uses its preferred theme.
   * Fixed Issue #60: HTTP 409 return codes (conflict) are not considered as errors anymore. Report is considered as already received and is discarded.
@@ -47,10 +47,10 @@ ACRA-4.5.0RC:
   * Addition of a new configuration item `excludeMatchingSettingsKeys` to allow filtering out sensitive data from `Settings.System`, `Settings.Secure` and `Settings.Global`.
   * Addition of a new field `SETTINGS_GLOBAL` which collects data from the new `android.provider.Settings.Global` introduced in Android 4.2 to handle multiple user accounts with common settings.
 
-ACRA-4.4.0:
+## ACRA-4.4.0:
   * Sending reports over HTTPS is now more secure with SSL certificates validation. If you need to post to a server with a self-signed certificate, set the option `disableSSLCertValidation` to true
 
-ACRA-4.3.1:
+## ACRA-4.3.1:
   * Issue 11: put `ErrorReporter.checkReportsOnApplicationStart()` back in the public API
   * Issue 147: handle back button like a Cancel on the crash dialog
   * Issue 148: Comment field of CrashReportDialog is lost after device rotation 
@@ -58,8 +58,8 @@ ACRA-4.3.1:
   * Issue 138: Crash on application start
   * Fix for issue 143: DIALOG is displayed even if acra.alwaysaccept is true
 
-ACRA-4.3.0:
-ACRA-4.3.0RC:
+## ACRA-4.3.0:
+## ACRA-4.3.0RC:
   * Removed a few unnecessary Log.d traces.
   * Changed old spreadsheet.google.com default form post URL for the newer one docs.google.com/spreadsheet
   * After new discussion around Issue 111, GoogleFormSender and HttpPostSender get their former constructors back in addition to the new constructor without formKey/formUri. So, if the sender is initialized without formUri/formKey provided, it will always look at ACRA.getConfig() to get its destination so it can be changed dynamically. If the formKey/formUri is provided, then it is set once and never changed.
@@ -71,10 +71,10 @@ ACRA-4.3.0RC:
     * ACRA.getNewDefaultConfig() now requires an Application as a parameter. This allows to create a new ACRAConfiguration instance with @ReportsCrashes defined values BEFORE calling ACRA.init()
   * added: new configuration item googleFormUrlFormat to allow, if Google Docs/Drive services evolve, to modify the Form URL structure without releasing a new ACRA version in emergency.
 
-ACRA-4.3.0b2:
+## ACRA-4.3.0b2:
   * fixed: issue 137 - with JellyBean, we now send only logcat traces related to our app. But this does not require the READ_LOGS permission 
 
-ACRA-4.3.0b1:
+## ACRA-4.3.0b1:
   * modified: MediaCodecListCollector now displays codec profiles and levels names instead of abstract int values.
   * added: issue 135 - 'deleteOldUnsentReportsOnApplicationStart' annotation to control whether to delete old reports (defaults to true).
   * modified: removed DEVICE_ID from the default fields. INSTALLATION_ID should be enough and is not a sensible private data.
@@ -107,34 +107,34 @@ ACRA-4.3.0b1:
   * New: configuration of resources now possible via setters. This is to fix Issue 85 with ADT 14 from which we can't pass Android Library Projects resources ids to ACRA as they are not final anymore.
   * Overall code cleaning and refactoring (William Ferguson)
 
-ACRA-4.2.3:
-ACRA-4.2.3RC:
+## ACRA-4.2.3:
+## ACRA-4.2.3RC:
   * Code cleaning and better files handling => should fix most report duplicates issues. (William Ferguson)
 
-ACRA-4.2.2RC:
+## ACRA-4.2.2RC:
   * Fixed: prevent persistent IS_SILENT
   * Fixed: prevent some report duplicates
   * Fixed: prevent persistent USER_COMMENT
   * Fixed: prevent ACRA Crash if getCrashReportFileList() is called without initializing ACRA
   * Fixed: handle 4xx and 5xx http response codes as errors => throw exception and keep report and retry later
 
-ACRA-4.2.1b:
+## ACRA-4.2.1b:
   * Fixed: NOTIFICATION + mailTo was broken
 
-ACRA-4.2.0b:
+## ACRA-4.2.0b:
   * New: Added a SHARED_PREFERENCES field containing K/V pairs of the application default shared preferences + sharedPreferences provided by developer with @ReportsCrashes(additionalSharedPreferences={"my.own.prefs","a.second.prefs"})
   * Fixed: do not send silent reports if acra.enabled or acra.disabled SharedProperties have been set to disable ACRA.
   * Fixed: after application restart with ACRA disabled from SharedPreferences settings, ACRA was not able to detect a change on this setting and reactivate. 
   
-ACRA-4.1.0b:
+## ACRA-4.1.0b:
   * Issue 53: new @ReportsCrashes option to let the developer choose to display the Force Close dialog after the Toast.
 
-ACRA-4.0.1b:
+## ACRA-4.0.1b:
   * Forced HttpClient SocketBufferSize to 8192 bytes as it appears that on some devices, the default size is set to a huge 2Mb.
   * Refactoring: extract constants from @ReportsCrashes. This was causing compilations issues with javac.
   * Issue 52: log substring was crashing when using http post with a response < 200 chars.
 
-ACRA-4.0.0b:
+## ACRA-4.0.0b:
   * Fixed: Prevent ACRA from sending report duplicates when sending silent reports in simultaneous threads.
   * New: Added a IS_SILENT field.
   * New: socketTimeout configuration item in ReportsCrashes annotation.
@@ -185,17 +185,17 @@ ACRA-4.0.0b:
   * Changed: eliminated an old Bundle which was used to pass configuration items between various classes. Replaced this with a direct exposition of the ReportsCrashes configuration annotation. This should save some (not much) memory.
   * New: If the application is granted the READ_LOGS permission, reports data include a logcat extract and DropBoxManager events (system tags + developer additional tags).
 
-ACRA-3.1.2:
+## ACRA-3.1.2:
   * Fixed: use https instead of http for GoogleDocs form post
 
-ACRA-3.1.1:
+## ACRA-3.1.1:
   * Fixed: Issue 36 - in SILENT mode, only explicit SILENT exceptions (cast with handleSilentException) were sent on application crash. Standard exception were sent on application restart.
   * Fixed: Issue 34 - possible NPE when enabling/disabling ACRA with SharedPreferences.
   * Fixed: Issue 31 - in some rare cases, Context.getFilesDir() can return null (this has been filed in android issues: http://code.google.com/p/android/issues/detail?id=8886). ACRA will now log a Warning and won't throw a NPE.
 
-ACRA-3.1.0: (no changes from 3.1.0-RC1)
+## ACRA-3.1.0: (no changes from 3.1.0-RC1)
 
-ACRA-3.1.0-RC1:
+## ACRA-3.1.0-RC1:
   * Changed: (Issue 15) deprecated addCustomData(), use putCustomData() instead.
   * New: (Issue 15) added getCustomData() and removeCustomData()
   * Fixed: associate user comment from dialog to the latest non silent report instead of latest report.
@@ -206,7 +206,7 @@ ACRA-3.1.0-RC1:
   * Fixed performance issues (Issue 19) in report data collection for 1.X android devices (change of Properties storage method only for these android versions). Overall Report data collection time lowered from more than 4 seconds (8 for 1.X devices) to 1-2 seconds (emulator times).
   * Fixed: unwanted Toast notification on application start for Silent reports
 
-ACRA-3.0.0
+## ACRA-3.0.0
   * Fixed an issue on the SharedPreferences listener which could lead to user preferences changes for reports activation state not being applied before a full application restart.
   * Fixed Issue 10 : sending a report with handleException() or handleSilentException(), the report was sent on the UI Thread. This could lead to application hanging if network conditions were bad.
   * Addition of 5 fields in the reports:
@@ -217,7 +217,7 @@ ACRA-3.0.0
     * user_crash_date: the user exact local date/time of the crash (the google doc timestamp is the report reception time, but the transmission might have been delayed from the real crash time)
   * ACRA Configuration is now based on a `@ReportsCrashes` annotation and not on extending CrashReportingApplication anymore. See `@ReportsCrashes` javadoc for configuration details.
 
-ACRA-2.1.0
+## ACRA-2.1.0
   * Status Bar Notification / Dialog
     * Relaunching crashed app from home key recent app shortcut should not display crash report dialog again (Issue 6). You will need to update your manifest to add two attributes to your `CrashReportDialog` `Activity` declaration (`excludeFromRecents` and `finishOnTaskLaunch`):
 ```
