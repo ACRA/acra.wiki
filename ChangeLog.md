@@ -1,4 +1,9 @@
-ACRA-4.6.0 (unreleased):
+ACRA-5.0.0 (unreleased):
+
+Breaking changes:
+  * GoogleFormSender has been removed.
+
+Other changes:
   * PR#202 Return immediately if sending silently and not ending application.
   * PR#199 Make send reports on shutdown configurable.
   * Use RFC822 for timezone
