@@ -170,6 +170,23 @@ In your `AndroidManifest.xml`:
 </application>
 ```
 
+In your res/values/styles.xml:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    ....
+  <style name="Theme.Dialog" parent="@android:style/Theme.Dialog" />
+</resources>
+```
+In your res/values-v11/styles.xml:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    ....
+  <style name="Theme.Dialog" parent="@android:style/Theme.Holo.Dialog" />
+</resources>
+```
+
 ### Dialog
 **Since 4.3.0b1**
 
