@@ -183,7 +183,7 @@ In your res/values-v11/styles.xml:
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     ....
-  <style name="Theme.Dialog" parent="@android:style/Theme.Holo.Dialog" />
+  <style name="Theme.Dialog" parent="@android:style/Theme.DeviceDefault.Dialog" />
 </resources>
 ```
 
@@ -251,7 +251,7 @@ In your res/values-v11/styles.xml:
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     ....
-  <style name="Theme.Dialog" parent="@android:style/Theme.Holo.Dialog" />
+  <style name="Theme.Dialog" parent="@android:style/Theme.DeviceDefault.Dialog" />
 </resources>
 ```
 ## Reports destination
