@@ -97,7 +97,6 @@ the [Advanced Usage Guide](AdvancedUsage). Among them:
     * **[DIALOG](AdvancedUsage#dialog )**: displays a Toast when the app crashes, then displays a Dialog on application restart asking for authorization + optional user comment.
 
   * **[Reports destination](AdvancedUsage#reports-destination)**:
-    * **GoogleDocs Form (default)**: the most used (and default) destination for crash reports with ACRA is a GoogleDocs Form. The data is stored in a GoogleDocs spreadsheet. This allows you to setup crash reporting without having to care about implementing a server-side script and find good quality (cheap) hosting. You use Google's infrastructure, for free.
     * **[Custom server script](AdvancedUsage#sending-reports_to_your_own_self-hosted_script)**: if you want to have better control over the reports, you can implement your own server-side script to handle reports and host it somewhere else. Then you can configure ACRA to send reports to this script.
     * **[E-mail](AdvancedUsage#sending-reports-by-email)**: if your application does not require internet permission and you don't want to add it only for crash reporting, you can configure ACRA to send reports by e-mail. This means that when a crash occurs, the user has to choose the e-mail app he prefers before reviewing the crash report and sending it.
     * **[Any destination you can imagine](AdvancedUsage#implementing-your-own-sender)**: there is a simple Interface you can implement to provide your own report sender to ACRA. ACRA gives your class the report data, you do whatever you want with it.
