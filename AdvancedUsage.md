@@ -160,7 +160,7 @@ In your `AndroidManifest.xml`:
     ....
 
     <activity android:name="org.acra.CrashReportDialog"
-        android:theme="@android:style/Theme.Dialog"
+        android:theme="style/Theme.Dialog"
         android:launchMode="singleInstance"
         android:excludeFromRecents="true"
         android:finishOnTaskLaunch="true" />
@@ -171,7 +171,7 @@ In your `AndroidManifest.xml`:
 ```
 
 In your res/values/styles.xml:
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     ....
@@ -179,7 +179,7 @@ In your res/values/styles.xml:
 </resources>
 ```
 In your res/values-v11/styles.xml:
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     ....
@@ -228,7 +228,7 @@ In your `AndroidManifest.xml`:
     ....
 
     <activity android:name="org.acra.CrashReportDialog"
-        android:theme="@android:style/Theme.Dialog"
+        android:theme="style/Theme.Dialog"
         android:launchMode="singleInstance"
         android:excludeFromRecents="true"
         android:finishOnTaskLaunch="true" />
@@ -238,6 +238,22 @@ In your `AndroidManifest.xml`:
 </application>
 ```
 
+In your res/values/styles.xml:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    ....
+  <style name="Theme.Dialog" parent="@android:style/Theme.Dialog" />
+</resources>
+```
+In your res/values-v11/styles.xml:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    ....
+  <style name="Theme.Dialog" parent="@android:style/Theme.Holo.Dialog" />
+</resources>
+```
 ## Reports destination
 
 The default destination for reports is (was) a Google Docs Form, storing data in a Google Docs Spreadsheet. This storage
