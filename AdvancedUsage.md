@@ -178,7 +178,7 @@ In your res/values/styles.xml:
   <style name="Theme.Dialog" parent="@android:style/Theme.Dialog" />
 </resources>
 ```
-In your res/values-v11/styles.xml:
+In your res/values-v14/styles.xml:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
@@ -246,7 +246,7 @@ In your res/values/styles.xml:
   <style name="Theme.Dialog" parent="@android:style/Theme.Dialog" />
 </resources>
 ```
-In your res/values-v11/styles.xml:
+In your res/values-v14/styles.xml:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
