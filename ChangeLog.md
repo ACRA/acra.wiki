@@ -19,6 +19,7 @@
   * PR#132 Added support for a custom key store
   * PR#98 Additional ACRA init methods.
   * PR#89 Added STACKTRACE_HASH attribute to ErrorReport
+  * PR#83 ReportBuilder and ability to send error with no stacktrace.
     
 ## ACRA-4.5.0:
   * When receiving 403 errors from server, discard report.
