@@ -1,4 +1,4 @@
-## ACRA-5.0.0 (unreleased):
+## ACRA-4.6.0RC1 (8-JAN-2015):
 
 ### Breaking changes:
   * GoogleFormSender has been removed.
