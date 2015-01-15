@@ -1,3 +1,6 @@
+## ACRA-4.6.0RC2 (unreleased)
+  * PR#215 Removed backwards incompatible change introduced by #210
+
 ## ACRA-4.6.0RC1 (8-JAN-2015):
 
 ### Breaking changes:
