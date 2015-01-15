@@ -78,7 +78,21 @@ Add the following to your `proguard-project.txt` file (each entry is commented):
 # file in the SDK. If it is, then you don't need to duplicate it. See your
 # "project.properties" file to get the path to the default "proguard-android-optimize.txt".
 -keepattributes *Annotation*
+```
 
+Now choose which ACRA classes to keep. 
+
+I would recommend keep all of them so that your Proguard config remains simple.
+You don't really need to trim or obfuscate the ACRA classes do you?
+It's not like ACRA is a big library or especially secret.
+
+```
+# Keep all the ACRA classes
+-keep class org.acra.** { *; }
+```
+
+But if you really feel you need to pare them down as much as possible then use the following:
+```
 # keep this class so that logging will show 'ACRA' and not a obfuscated name like 'a'.
 # Note: if you are removing log messages elsewhere in this file then this isn't necessary
 -keep class org.acra.ACRA {
