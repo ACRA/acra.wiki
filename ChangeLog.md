@@ -1,5 +1,5 @@
 ## ACRA-4.6.0RC2 (unreleased)
-  * PR#216 Fix for NPE on endApplication() when calling handleException(throwable, true)
+  * PR#216 Fix for NPE on ```endApplication()``` when calling ```handleException(th, true)```
   * PR#215 Removed backwards incompatible change introduced by #210
 
 ## ACRA-4.6.0RC1 (8-JAN-2015):
