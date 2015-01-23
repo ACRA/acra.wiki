@@ -584,7 +584,7 @@ isExternalStorageRemovable=true
 ## SHARED_PREFERENCES
 _**Since: 4.2 - Default: Yes**_
 
-  Collects your application's SharedPreferences. By default it will just collect the values in the "default" SharedPreferences file.
+  Collects your application's SharedPreferences. By default it will just collect the values in the ["default" SharedPreferences file](http://developer.android.com/reference/android/preference/PreferenceManager.html#getDefaultSharedPreferences(android.content.Context)).
 
   If your app contains multiple SharedPreference files, or if you are using a non-default name, you can add them by providing their names with `@ReportsCrashes(additionalSharedPreferences={"my_own_prefs","a_second_prefs"})`.
 
