@@ -201,7 +201,7 @@ public class MyApplication extends Application {
 In your `strings.xml`:
 
 ```xml
-<!--Strings from Dialog section of wiki go here!->
+<!--Strings from Dialog section of wiki go here!-->
 <string name="crash_notif_ticker_text">Unexpected error, please send a report...</string>
 <string name="crash_notif_title">CrashTest has crashed...</string>
 <string name="crash_notif_text">Please click here to help fix the issue.</string>
