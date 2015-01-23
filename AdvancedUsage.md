@@ -12,8 +12,8 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 - [Integrating as a dependency with Maven or Gradle](AdvancedUsage#integrating-as-a-dependency-with-maven-or-gradle)
 - [User Interaction](AdvancedUsage#user-interaction)
 	- [Toast notification](AdvancedUsage#toast-notification)
-	- [Status bar notification](AdvancedUsage#status-bar-notification)
 	- [Dialog](AdvancedUsage#dialog)
+	- [Status bar notification](AdvancedUsage#status-bar-notification)
 - [Reports destination](AdvancedUsage#reports-destination)
 	- [Sending reports to your own self-hosted script](AdvancedUsage#sending-reports-to-your-own-self-hosted-script)
 		- [POST/PUT request](AdvancedUsage#postput-request)
@@ -202,7 +202,6 @@ In your `strings.xml`:
 
 ```xml
 <!--Strings from Dialog section of wiki go here!->
-<string name="crash_toast_text">Ooooops ! I crashed, but a report has been sent to my developer to help fix the issue !</string>
 <string name="crash_notif_ticker_text">Unexpected error, please send a report...</string>
 <string name="crash_notif_title">CrashTest has crashed...</string>
 <string name="crash_notif_text">Please click here to help fix the issue.</string>
