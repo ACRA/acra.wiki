@@ -584,9 +584,12 @@ isExternalStorageRemovable=true
 ## SHARED_PREFERENCES
 _**Since: 4.2 - Default: Yes**_
 
-  Collects your applications SharedPreferences settings. "empty" often means that the user did not change anything so all values are default.
+  Collects your application's SharedPreferences. By default it will just collect the values in the "default" SharedPreferences file.
+
+  If your app contains multiple SharedPreference files, you can add them by providing their names with `@ReportsCrashes(additionalSharedPreferences={"my_own_prefs","a_second_prefs"})`.
+
+  "empty" often means that the user did not change anything so all values are default.
   
-  You can add your own SharedPreferences names to be collected with `@ReportsCrashes(additionalSharedPreferences={"my.own.prefs","a.second.prefs"})`.
 
 ## SETTINGS_SYSTEM
 _**Since: 4.0 - Default: Yes**_
