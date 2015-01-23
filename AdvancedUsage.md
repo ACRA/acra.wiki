@@ -597,7 +597,7 @@ collected in the `SHARED_PREFERENCES` field.
 You can provide additional `SharedPreferences` names using 
 
 ```java
-@ReportsCrashes(additionalSharedPreferences={"my.own.prefs","a.second.prefs"})
+@ReportsCrashes(additionalSharedPreferences={"my_own_prefs","a_second_prefs"})
 ```
 
 ### Exclude SharedPreferences keys
