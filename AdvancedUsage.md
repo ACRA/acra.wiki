@@ -629,8 +629,7 @@ Some ACRA behaviors can be configured by your application users through the use 
 * set an email address to be added to reports
 * enable/disable auto accept reports
 
-If your `SharedPreferences` are not the application default `SharedPreferences`, you can provide ACRA with your own
-`SharedPreferences` name using the following `@ReportsCrashes` parameters:
+You can store any ACRA `SharedPreferences` separately from your application `SharedPreferences`. To do so use the following `@ReportsCrashes` parameters:
   * `sharedPreferencesName`: Name of the `SharedPreferences` that will host the various `acra.*` preferences.
   * `sharedPreferencesMode`: The mode that you need for the `SharedPreference` file creation: `Context.MODE_PRIVATE`,
     `Context.MODE_WORLD_READABLE` or `Context.MODE_WORLD_WRITEABLE`.
