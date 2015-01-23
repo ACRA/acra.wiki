@@ -116,82 +116,11 @@ is false to avoid warning users twice about a single issue, but your opinion abo
 yours.
 
 
-### Status bar notification
-
-```java
-@ReportsCrashes(formKey="dGVacG0ydVHnaNHjRjVTUTEtb3FPWGc6MQ",
-                mode = ReportingInteractionMode.NOTIFICATION,
-                resToastText = R.string.crash_toast_text, // optional, displayed as soon as the crash occurs, before collecting data which can take a few seconds
-                resNotifTickerText = R.string.crash_notif_ticker_text,
-                resNotifTitle = R.string.crash_notif_title,
-                resNotifText = R.string.crash_notif_text,
-                resNotifIcon = android.R.drawable.stat_notify_error, // optional. default is a warning sign
-                resDialogText = R.string.crash_dialog_text,
-                resDialogIcon = android.R.drawable.ic_dialog_info, //optional. default is a warning sign
-                resDialogTitle = R.string.crash_dialog_title, // optional. default is your application name
-                resDialogCommentPrompt = R.string.crash_dialog_comment_prompt, // optional. when defined, adds a user text field input with this text resource as a label
-                resDialogOkToast = R.string.crash_dialog_ok_toast // optional. displays a Toast message when the user accepts to send a report.
-                )
-public class MyApplication extends Application {
-...
-```
-
-In your `strings.xml`:
-
-```xml
-<string name="crash_toast_text">Ooooops ! I crashed, but a report has been sent to my developer to help fix the issue !</string>
-<string name="crash_notif_ticker_text">Unexpected error, please send a report...</string>
-<string name="crash_notif_title">CrashTest has crashed...</string>
-<string name="crash_notif_text">Please click here to help fix the issue.</string>
-    
-<string name="crash_dialog_title">CrashTest has crashed</string>
-<string name="crash_dialog_text">An unexpected error occurred forcing the
-    application to stop. Please help us fix this by sending us error data,
-    all you have to do is click OK.</string>
-<string name="crash_dialog_comment_prompt">You might add your comments about the problem below:</string>
-<string name="crash_dialog_ok_toast">Thank you !</string>
-```
-
-In your `AndroidManifest.xml`:
-
-```xml
-<application ...>
-
-    ....
-
-    <activity android:name="org.acra.CrashReportDialog"
-        android:theme="style/Theme.Dialog"
-        android:launchMode="singleInstance"
-        android:excludeFromRecents="true"
-        android:finishOnTaskLaunch="true" />
-
-    ....
-
-</application>
-```
-
-In your res/values/styles.xml:
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    ....
-  <style name="Theme.Dialog" parent="@android:style/Theme.Dialog" />
-</resources>
-```
-In your res/values-v14/styles.xml:
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    ....
-  <style name="Theme.Dialog" parent="@android:style/Theme.DeviceDefault.Dialog" />
-</resources>
-```
-
 ### Dialog
 **Since 4.3.0b1**
 
-The `DIALOG` mode is introduced in ACRA 4.3 as an experimental feature, aiming at replacing the `NOTIFICATION` mode as
-it is more user friendly. Please let us know if you have any issue with it.
+The `DIALOG` mode was introduced in ACRA 4.3, aimed at replacing the `NOTIFICATION` mode as
+it is more user friendly. 
 
 ```java
 @ReportsCrashes(formKey="dGVacG0ydVHnaNHjRjVTUTEtb3FPWGc6MQ",
@@ -254,6 +183,31 @@ In your res/values-v14/styles.xml:
   <style name="Theme.Dialog" parent="@android:style/Theme.DeviceDefault.Dialog" />
 </resources>
 ```
+
+### Status bar notification
+This is a legacy feature, as Dialog mode is generally preferred. However, if you really want to use it, *in addition to the changes in the DIALOG section*, add the following values.
+
+```java
+@ReportsCrashes(// Enter values from DIALOG section of wiki here!
+                resNotifTickerText = R.string.crash_notif_ticker_text,
+                resNotifTitle = R.string.crash_notif_title,
+                resNotifText = R.string.crash_notif_text,
+                resNotifIcon = android.R.drawable.stat_notify_error // optional. default is a warning sign
+                )
+public class MyApplication extends Application {
+...
+```
+
+In your `strings.xml`:
+
+```xml
+<!--Strings from Dialog section of wiki go here!->
+<string name="crash_toast_text">Ooooops ! I crashed, but a report has been sent to my developer to help fix the issue !</string>
+<string name="crash_notif_ticker_text">Unexpected error, please send a report...</string>
+<string name="crash_notif_title">CrashTest has crashed...</string>
+<string name="crash_notif_text">Please click here to help fix the issue.</string>
+```
+
 ## Reports destination
 
 The default destination for reports is (was) a Google Docs Form, storing data in a Google Docs Spreadsheet. This storage
