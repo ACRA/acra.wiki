@@ -590,11 +590,10 @@ reports data. Only fields which are set in customReportContent are actually proc
 
 ### Adding custom SharedPreferences names
 
-Your applications default
-[SharedPreferences](http://developer.android.com/reference/android/content/SharedPreferences.html) are automatically
+The system [default SharedPreferences](http://developer.android.com/reference/android/preference/PreferenceManager.html#getDefaultSharedPreferences(android.content.Context)) for your application are automatically
 collected in the `SHARED_PREFERENCES` field.
 
-You can provide additional `SharedPreferences` names using 
+If your app contains multiple `SharedPreferences` files, or if you are using a non-default name, you can add them by providing their names with:
 
 ```java
 @ReportsCrashes(additionalSharedPreferences={"my_own_prefs","a_second_prefs"})
