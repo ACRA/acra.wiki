@@ -1,7 +1,9 @@
-## ACRA-4.6.0RC2 (unreleased)
+## ACRA-4.6.0RC2 (24-JAN-2015)
   * PR#216 Fix for NPE on ```endApplication()``` when calling ```handleException(th, true)```
   * PR#215 Removed backwards incompatible change introduced by #210
   * PR#221 Switched to using TlsSniSocketFactory as default for SSL.
+  * PR#222 Ability to configure a custom Crash Report Dialog via ```reportDialogClass```
+  * PR#227 Bugfix - Notification now opens dialog.
 
 ## ACRA-4.6.0RC1 (8-JAN-2015):
 
