@@ -598,6 +598,11 @@ If your app contains multiple `SharedPreferences` files, or if you are using a n
 ```java
 @ReportsCrashes(additionalSharedPreferences={"my_own_prefs","a_second_prefs"})
 ```
+> **Note:** *your shared preferences file name is set when you declare your SharedPreference class intances*
+>
+>```java
+>context.getSharedPreferences("My file name to be used in acra", Context.MODE_PRIVATE);
+>```
 
 ### Exclude SharedPreferences keys
 **Since 4.3.0b1**
