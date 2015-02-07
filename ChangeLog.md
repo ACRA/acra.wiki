@@ -1,4 +1,4 @@
-## ACRA-4.6.0 (NOT YET RELEASED)
+## ACRA-4.6.0 (7-FEB-2015)
   * PR#233 PR#235 Allowing the location of BuildConfig to be configurable to support Gradle build flavours.
 **NB This is a breaking change IF your are capturing BuildConfig AND your Application class does not reside in the Java package defined in your original AndroidManifest manifest:package attribute.** In that scenario you will need to explicitly configure 'buildConfigClass' in your ACRA config.
 
