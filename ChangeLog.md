@@ -1,4 +1,4 @@
-## ACRA-4.6.1 (UNRELEASED)
+## ACRA-4.6.1 (15-FEB-2015)
   * PR#237 Don't require build config class in ACRA config
 
 ## ACRA-4.6.0 (7-FEB-2015)
