@@ -24,7 +24,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 Step by step installation of the ACRA library in an existing application project, with the simplest settings:
   * Open your Eclipse project
   * Create a `libs` folder
-  * Add the file [`acra-4.X.Y.jar`](http://search.maven.org/remotecontent?filepath=ch/acra/acra/4.5.0/acra-4.5.0.jar) in the `libs` folder
+  * Add the file [`acra-4.X.Y.jar`](http://search.maven.org/#search%7Cga%7C1%7Cch.acra) in the `libs` folder
   * Right-click on the jar file / add to build path (should be done automatically if your Eclipse and ADT are up to date)
   * Create a new class in your package root _If your app already contains an Application subclass, add ACRA to this class._
     * Give it a name like: `MyApplication`, make it extend `android.app.Application`
