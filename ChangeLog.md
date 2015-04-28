@@ -1,4 +1,4 @@
-## ACRA-4.6.2 (UNRELEASED)
+## ACRA-4.6.2 (28-APR-2015)
   * https://github.com/ACRA/acra/pull/242 Fix for user email address being cleared when using crash report dialog.
   * https://github.com/ACRA/acra/pull/241 Fix check for whether to gather read logs.
   * https://github.com/ACRA/acra/issues/262 Silent mode wouldnb't wait for ACRA to send report.
