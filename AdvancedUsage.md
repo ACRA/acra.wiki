@@ -52,7 +52,7 @@ ACRA is available on Maven central and can, as such, easily be integrated as a d
 <dependency>
   <groupId>ch.acra</groupId>
   <artifactId>acra</artifactId>
-  <version>4.5.0</version>
+  <version>4.6.2</version>
 </dependency>
 ```
 
@@ -61,7 +61,7 @@ ACRA is available on Maven central and can, as such, easily be integrated as a d
 ```
 dependencies {
     ... your other dependencies...
-    compile 'ch.acra:acra:4.5.0'
+    compile 'ch.acra:acra:4.6.2'
 }
 ```
 
