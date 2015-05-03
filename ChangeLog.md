@@ -1,3 +1,8 @@
+## ACRA-4.6.3 (Unreleased)
+  * https://github.com/ACRA/acra/issues/268 NoSuchMethod StringUtils.isEmpty for API less than 9.
+    ACRA now supports back to API 3 once again.
+
+
 ## ACRA-4.6.2 (28-APR-2015)
   * https://github.com/ACRA/acra/pull/242 Fix for user email address being cleared when using crash report dialog.
   * https://github.com/ACRA/acra/pull/241 Fix check for whether to gather read logs.
