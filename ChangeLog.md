@@ -1,4 +1,5 @@
 ## ACRA-4.6.3 (Unreleased)
+  * https://github.com/ACRA/acra/pull/279 Fixed bug when poorly configured application log filename.
   * https://github.com/ACRA/acra/issues/273 Fixed potential crash when retrieving media data.
   * https://github.com/ACRA/acra/issues/268 NoSuchMethod StringUtils.isEmpty for API less than 9.
     ACRA now supports back to API 3 once again.
