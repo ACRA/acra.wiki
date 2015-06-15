@@ -47,6 +47,7 @@ We did not test any of the following backends. Some are in early development sta
 * [sdimmick's android crash reports](https://github.com/sdimmick/android_crash_reports) - python AppEngine backend
 
 #### PHP Hosting:
+* [BrokenOpenApp](http://www.brokenopenapp.org/2015/05/24/first-post.html), a multi project and user Symfony2 app with ProGuard support seeks testers
 * The [Simplest PHP ACRA backend](https://gist.github.com/KevinGaudin/5560305) - 10 lines of code to just write each received report to a
   single file.
 * [Medialoha](http://www.medialoha.net/) are developing their own opensource backendn [MAB-LAB](http://medialoha.net/index.php/fr/menu-mablab-fr). Source will be [available on GitHub](https://github.com/Medialoha/MAB-LAB) soon.
