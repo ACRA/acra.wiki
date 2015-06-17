@@ -159,6 +159,7 @@ In your `AndroidManifest.xml`:
 
     <activity android:name="org.acra.CrashReportDialog"
         android:theme="style/Theme.Dialog"
+        android:process=":error_report"
         android:launchMode="singleInstance"
         android:excludeFromRecents="true"
         android:finishOnTaskLaunch="true" />
@@ -167,6 +168,7 @@ In your `AndroidManifest.xml`:
 
 </application>
 ```
+NB 'process=":error_report"' is required in order to raise a dialog from a background thread.
 
 In your res/values/styles.xml:
 ```xml
