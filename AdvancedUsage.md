@@ -168,7 +168,7 @@ In your `AndroidManifest.xml`:
 
 </application>
 ```
-NB 'process=":error_report"' is required in order to raise a dialog from a background thread.
+NB ```process=":error_report"``` is required in order to raise a dialog from a background thread.
 
 In your res/values/styles.xml:
 ```xml
