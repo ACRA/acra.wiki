@@ -3,6 +3,7 @@
   * https://github.com/ACRA/acra/issues/273 Fixed potential crash when retrieving media data.
   * https://github.com/ACRA/acra/issues/268 NoSuchMethod StringUtils.isEmpty for API less than 9.
     ACRA now supports back to API 3 once again.
+  * https://github.com/ACRA/acra/pull/293 if multiple senders and the first Sender fails that the others are attempted.
   * **Breaking Change** - removed *ACRA#setConfig()*. This method should have been removed some time ago. Manually supplied ACRA config should be supplied into *ACRA#init()*.
 
 ## ACRA-4.6.2 (28-APR-2015)
