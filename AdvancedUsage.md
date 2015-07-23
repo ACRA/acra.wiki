@@ -158,7 +158,7 @@ In your `AndroidManifest.xml`:
     ....
 
     <activity android:name="org.acra.CrashReportDialog"
-        android:theme="style/Theme.Dialog"
+        android:theme="@style/Theme.Dialog"
         android:process=":error_report"
         android:launchMode="singleInstance"
         android:excludeFromRecents="true"
