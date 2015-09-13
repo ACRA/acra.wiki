@@ -108,7 +108,7 @@ But if you really feel you need to pare them down as much as possible then use t
     *;
 }
 
--keepnames class org.acra.ReportField {
+-keepnames enum org.acra.ReportField {
     *;
 }
 
