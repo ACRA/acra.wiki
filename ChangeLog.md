@@ -1,5 +1,6 @@
 ## ACRA-4.7.0-RC2 (Not Yet Released) - NB this is a release candidate - use at own risk
   * https://github.com/ACRA/acra/pull/315 Allowing authentication with crash server in pre Gingerbread apps.
+  * https://github.com/ACRA/acra/pull/316 HTTP response code >= 200 and < 300 indicates the report was sent.
 
 ## ACRA-4.7.0-RC1 (20-SEP-2015) - NB this is a release candidate - use at own risk
   * https://github.com/ACRA/acra/pull/279 Fixed bug when poorly configured application log filename.
