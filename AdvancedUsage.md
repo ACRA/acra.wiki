@@ -293,8 +293,9 @@ Switching to JSON is done by setting the configuration option `reportType` to `o
 
 ### Adjusting the socket timeout
 
-If you are experiencing timeouts when sending reports, you can adjust the socket timeout with the `socketTimeout` option
-(time in milliseconds).
+The default socket timeout for ACRA is 8 seconds and if your server does not respond quickly enough then ACRA will timeout the socket connection and you can experience this as empty reports on the server.
+
+If you are experiencing timeouts when sending reports, you can adjust the socket timeout with the `socketTimeout` option (time in milliseconds).
 
 ### Sending reports by email
 
