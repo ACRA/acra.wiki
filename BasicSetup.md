@@ -34,7 +34,6 @@ Step by step installation of the ACRA library in an existing application project
     import org.acra.annotation.*;
 
     @ReportsCrashes(
-        formKey = "", // This is required for backward compatibility but not used
         formUri = "http://www.backendofyourchoice.com/reportpath"
     )
     public class MyApplication extends Application {
@@ -47,7 +46,6 @@ Step by step installation of the ACRA library in an existing application project
     import org.acra.annotation.*;
 
     @ReportsCrashes(
-        formKey = "", // This is required for backward compatibility but not used
         formUri = "http://www.backendofyourchoice.com/reportpath"
     )
     public class MyApplication extends Application {
