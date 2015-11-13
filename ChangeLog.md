@@ -1,10 +1,10 @@
-## ACRA-4.7.0-RC2 (Not Yet Released) - NB this is a release candidate - use at own risk
+## ACRA-4.7.0-RC2 (14-NOV_2015) - NB this is a release candidate - use at own risk
   * https://github.com/ACRA/acra/pull/315 Allowing authentication with crash server in pre Gingerbread apps.
   * https://github.com/ACRA/acra/pull/316 HTTP response code >= 200 and < 300 indicates the report was sent.
   * https://github.com/ACRA/acra/pull/317 Removing SYSTEM, SECURE and GLOBAL SETTINGS from the *default* report fields due to privacy concerns.
   * https://github.com/ACRA/acra/pull/310 Configuring request length instead of using chunked streaming mode to support servers that can't handled chunked mode.
 
-## ACRA-4.7.0-RC1 (20-SEP-2015) - NB this is a release candidate - use at own risk
+## ACRA-4.7.0-RC1 (20-SEP-2015)
   * https://github.com/ACRA/acra/pull/279 Fixed bug when poorly configured application log filename.
   * https://github.com/ACRA/acra/issues/273 Fixed potential crash when retrieving media data.
   * https://github.com/ACRA/acra/issues/268 NoSuchMethod StringUtils.isEmpty for API less than 9.
