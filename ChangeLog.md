@@ -1,7 +1,7 @@
 ## ACRA-4.7.0-RC3 (Not Yet Released) - NB this is a release candidate - use at own risk
   * https://github.com/ACRA/acra/pull/330 Removing use of inet.harder library. ACRA now requires Froyo or greater. If no Froyo then ACRA disables itself.
 
-## ACRA-4.7.0-RC2 (14-NOV_2015) - NB this is a release candidate - use at own risk
+## ACRA-4.7.0-RC2 (14-NOV-2015)
   * https://github.com/ACRA/acra/pull/315 Allowing authentication with crash server in pre Gingerbread apps.
   * https://github.com/ACRA/acra/pull/316 HTTP response code >= 200 and < 300 indicates the report was sent.
   * https://github.com/ACRA/acra/pull/317 Removing SYSTEM, SECURE and GLOBAL SETTINGS from the *default* report fields due to privacy concerns.
