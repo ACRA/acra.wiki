@@ -1,4 +1,4 @@
-## ACRA-4.7.0-RC3 (Not Yet Released) - NB this is a release candidate - use at own risk
+## ACRA-4.7.0-RC3 (23-NOV-2015) - NB this is a release candidate - use at own risk
   * https://github.com/ACRA/acra/pull/330 Removing use of inet.harder library. ACRA now requires Froyo or greater. If no Froyo then ACRA disables itself.
 
 ## ACRA-4.7.0-RC2 (14-NOV-2015)
