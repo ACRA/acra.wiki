@@ -1,3 +1,6 @@
+## ACRA-4.7.0 (3-DEC-2015)
+  * Known Issue https://github.com/ACRA/acra/issues/332 Due to the non-deterministic way in which OkHttp creates Threads it is possible that ACRA itself will crash when trying to send a report on shutdown. The report should still be sent on app restart. If you really want to avoid then set *sendReportsAtShutdown* == *false*.
+
 ## ACRA-4.7.0-RC3 (23-NOV-2015) - NB this is a release candidate - use at own risk
   * https://github.com/ACRA/acra/pull/330 Removing use of inet.harder library. ACRA now requires Froyo or greater. If no Froyo then ACRA disables itself.
 
