@@ -98,7 +98,7 @@ values to your resources.
 ### Toast notification
 
 ```java
-@ReportsCrashes(formKey="dGVacG0ydVHnaNHjRjVTUTEtb3FPWGc6MQ",
+@ReportsCrashes(formUri = "http://yourserver.com/yourscript",
                 mode = ReportingInteractionMode.TOAST,
                 forceCloseDialogAfterToast = false, // optional, default false
                 resToastText = R.string.crash_toast_text)
@@ -123,7 +123,7 @@ The `DIALOG` mode was introduced in ACRA 4.3, aimed at replacing the `NOTIFICATI
 it is more user friendly. 
 
 ```java
-@ReportsCrashes(formKey="dGVacG0ydVHnaNHjRjVTUTEtb3FPWGc6MQ",
+@ReportsCrashes(formUri = "http://yourserver.com/yourscript",
                 mode = ReportingInteractionMode.DIALOG,
                 resToastText = R.string.crash_toast_text, // optional, displayed as soon as the crash occurs, before collecting data which can take a few seconds
                 resDialogText = R.string.crash_dialog_text,
@@ -212,23 +212,7 @@ In your `strings.xml`:
 
 ## Reports destination
 
-The default destination for reports is (was) a Google Docs Form, storing data in a Google Docs Spreadsheet. This storage
-had some great advantages:
-* Use Google infrastructure: can you get a faster, more reliable free hosting anywhere else ?
-* You can share the spreadsheet with your whole dev team, with people setting their own notification preferences
-* You can easily compile stats using Google APIs. See http://zegoggl.es/2011/01/analysing-android-error-reports-using-the-google-visualisation-api.html for an example.
-
-Unfortunately, we have been asked by Google to stop making our users automatically post data to Google Forms just before
-the 'refresh' of this great tool published a few months ago. The current `GoogleFormSender` is working only on 'Legacy
-Forms'which can't be created anymore in Google Drive.
-
-[Please read the following notice for more details.](Notice-on-Google-Form-Spreadsheet-usage).
-
-
-We are still providing the `GoogleFormSender` in ACRA 4.5.x but please note that this will be the last release including
-this reports storage solution. We won't provide any other sender for the 'refreshed' Google Forms either.
-
-The following sections details the other possible destinations for your crash reports: custom script, email, third-party
+The following sections details the possible destinations for your crash reports: custom script, email, third-party
 backend, or any other destination you can imagine (if you implement the sender). And you can even send reports to
 multiple destinations.
 
@@ -237,8 +221,7 @@ multiple destinations.
 Just use the `formUri` parameter of the `@ReportsCrashes` annotation in your `Application` class :
 
 ```java
-@ReportsCrashes(formKey = "", // will not be used
-                formUri = "http://yourserver.com/yourscript",
+@ReportsCrashes(formUri = "http://yourserver.com/yourscript",
                 formUriBasicAuthLogin = "yourlogin", // optional
                 formUriBasicAuthPassword = "y0uRpa$$w0rd", // optional
                 mode = ReportingInteractionMode.TOAST,
@@ -267,8 +250,7 @@ When using a PUT request, ACRA adds automatically the Report ID at the end of th
 following ACRA configuration:
 
 ```java
-@ReportsCrashes(formKey = "", // will not be used
-                formUri = "http://yourserver.com/yourscript",
+@ReportsCrashes(formUri = "http://yourserver.com/yourscript",
                 formUriBasicAuthLogin = "yourlogin", // optional
                 formUriBasicAuthPassword = "y0uRpa$$w0rd", // optional
                 httpMethod = org.acra.sender.HttpSender.Method.PUT,
@@ -308,7 +290,7 @@ real goal of the app or the developer.
 To get crash reports without granting `INTERNET` permission, you can use the `mailTo` setting from `@ReportsCrashes`:
 
 ```java
-@ReportsCrashes(formKey = "", // will not be used
+@ReportsCrashes(formUri = "http://yourserver.com/yourscript",
                 mailTo = "reports@yourdomain.com",
                 mode = ReportingInteractionMode.TOAST,
                 resToastText = R.string.crash_toast_text)
@@ -329,8 +311,7 @@ Including a full report could be quite difficult due to the data size. Default f
 You can override the report fields list using the `customReportContent` option in the `@ReportsCrashes` annotation: 
 
 ```java
-@ReportsCrashes(formKey = "", // will not be used
-                mailTo = "reports@yourdomain.com",
+@ReportsCrashes(mailTo = "reports@yourdomain.com",
                 customReportContent = { ReportField.APP_VERSION_CODE, ReportField.APP_VERSION_NAME, ReportField.ANDROID_VERSION, ReportField.PHONE_MODEL, ReportField.CUSTOM_DATA, ReportField.STACK_TRACE, ReportField.LOGCAT },                
                 mode = ReportingInteractionMode.TOAST,
                 resToastText = R.string.crash_toast_text)
@@ -362,8 +343,7 @@ public class YourOwnSender implements ReportSender {
 }
 ```
 
-Three `ReportSender` implementations are already available:
-* `GoogleFormSender`: (ACRA's default when `formKey`) send reports to a Google Form through HTTP POST requests with specific parameters naming.
+Several `ReportSender` implementations are already available:
 * `HttpSender`: (default when `formUri` is set) send reports to a server-side component located at a configurable URI via `formUri`. Reports can be sent via PUT or POST request and as FORM or JSON encoded data.
 * `EmailIntentSender`: keeps only a selected set of fields and puts them in an Intent to be send by another application.
 
@@ -540,7 +520,7 @@ You can add your own dropbox tags using `@ReportsCrashes.additionalDropBoxTags()
 events to be retrieved using `@ReportsCrashes.dropboxCollectionMinutes()`.
 
 ```java
-@ReportsCrashes { formKey="xxxxxxxxxxxx",
+@ReportsCrashes { formUri = "http://yourserver.com/yourscript",
     ...
     inlcudeDropBoxSystemTags = true, // default is false
     additionalDropBoxTags = {"your_own_tag", "another_additional_tag"},
@@ -576,7 +556,7 @@ You can change the default set of fields included in your reports using
 ````java
 import static ReportField.*;
 
-@ReportsCrashes(formKey = "xxxxxxxxxxxxxxxx", 
+@ReportsCrashes(formUri = "http://yourserver.com/yourscript",
                 customReportContent = { APP_VERSION, ANDROID_VERSION, PHONE_MODEL, CUSTOM_DATA, STACK_TRACE, LOGCAT },                
                 mode = ReportingInteractionMode.TOAST,
                 resToastText = R.string.crash_toast_text)
