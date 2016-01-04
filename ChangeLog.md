@@ -1,7 +1,9 @@
-## ACRA-4.7.1 (Not Yet Released)
+## ACRA-4.8.0 (Not Yet Released)
 * https://github.com/ACRA/acra/pull/339 Capturing logcat earlier so avoid logs being filled with ACRA output.
 * https://github.com/ACRA/acra/pull/336 Handling log files that are contained within sub folders of the application files folder.
 * https://github.com/ACRA/acra/pull/341 Making Dialog easy to extend.
+* https://github.com/ACRA/acra/pull/344 Reports are sent via the SenderService in a separate process.
+  NB This introduces a BREAKING API change. ReportSenders can no longer be configured directly. You must configure a ReportSenderFactory that is responsible for constructing and configuring the ReportSender. You can do so programmatically or declaratively. Many thanks to https://github.com/romansl for making the start on this.
 
 ## ACRA-4.7.0 (3-DEC-2015)
   * Known Issue https://github.com/ACRA/acra/issues/332 Due to the non-deterministic way in which OkHttp creates Threads it is possible that ACRA itself will crash when trying to send a report on shutdown. The report should still be sent on app restart. If you really want to avoid then set *sendReportsAtShutdown* == *false*.
