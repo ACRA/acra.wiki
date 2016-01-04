@@ -41,6 +41,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 - [Dynamic Configuration](AdvancedUsage#dynamic-configuration)
 - [Catching Application Not Responding Errors (ANR)](AdvancedUsage#catching-application-not-responding-errors-anr)
 - [Catching Native Code Errors](AdvancedUsage#catching-native-code-errors)
+- [Deprecated code at new versions](AdvancedUsage#deprecated)
 
 ## Integrating as a dependency with Maven or Gradle
 
@@ -750,3 +751,9 @@ There is an interesting approach provided by [Salomon Brys on Github](https://gi
 
 ACRA does not catch errors occurring in native code.
 We currently don't know any stable solution to catch native errors with ACRA.
+
+## Deprecated
+
+**Since 4.6**
+
+ACRA removed `formKey`, this option needs to be removed after version 4.6 at your `@ReportsCrashes` settings.
