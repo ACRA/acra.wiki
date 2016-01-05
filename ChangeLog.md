@@ -3,7 +3,7 @@
 * https://github.com/ACRA/acra/pull/336 Handling log files that are contained within sub folders of the application files folder.
 * https://github.com/ACRA/acra/pull/341 Making Dialog easy to extend.
 * https://github.com/ACRA/acra/pull/344 Reports are sent via the SenderService in a separate process.
-  NB This introduces a BREAKING API change. ReportSenders can no longer be configured directly. You must configure a ReportSenderFactory that is responsible for constructing and configuring the ReportSender. You can do so programmatically or declaratively. Many thanks to https://github.com/romansl for making the start on this.
+  NB This introduces a ****BREAKING API change****. ReportSenders can no longer be configured directly. You must configure a ReportSenderFactory that is responsible for constructing and configuring the ReportSender. You can do so programmatically or declaratively. Many thanks to https://github.com/romansl for making the start on this.
 * https://github.com/ACRA/acra/pull/346 ACRA nows ships with its own proguard.cfg so you don't need to specifiy ACRA specific rules (unless you want to override the defaults).
 * https://github.com/ACRA/acra/pull/345 Report 2nd stacktrace report. Only log the error once.
 
