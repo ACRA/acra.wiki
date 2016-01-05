@@ -5,6 +5,7 @@
 * https://github.com/ACRA/acra/pull/344 Reports are sent via the SenderService in a separate process.
   NB This introduces a ****BREAKING API change****. ReportSenders can no longer be configured directly. You must configure a ReportSenderFactory that is responsible for constructing and configuring the ReportSender. You can do so programmatically or declaratively. Many thanks to https://github.com/romansl for making the start on this.
 * https://github.com/ACRA/acra/pull/346 ACRA nows ships with its own proguard.cfg so you don't need to specifiy ACRA specific rules (unless you want to override the defaults).
+* https://github.com/ACRA/acra/pull/347 Don't send reports on startup unless `acra.enable` is true.
 * https://github.com/ACRA/acra/pull/345 Report 2nd stacktrace report. Only log the error once.
 
 ## ACRA-4.7.0 (3-DEC-2015)
