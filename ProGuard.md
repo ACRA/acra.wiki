@@ -16,21 +16,18 @@ It also assumes you have ACRA installed in your project and setup correctly.  If
 
 ProGuard is a tool that shrinks, optimizes and obfuscates your code and is included when you create a new Android project in Eclipse.  In order to use ProGuard with ACRA you will need to enable ProGuard by making a change to your `project.properties` file and by making a few small changes to your ProGuard configuration file (`proguard-project.txt`).
 
-First, in order to enable ProGuard, add the following line to your `project.properties` file which is normally located in the root of your project:
+****NB as of ACRA 4.8.0, the ACRA AAR ships with a proguard.cfg containing all the rules required by ACRA, so you don't need to specify any ACRA specific rules. ****
 
+But in order to enable ProGuard, add the appropriate build config to your project.
+For Maven this would mean adding a `src/main/proguard/proguard.cfg` file and the following to the android-maven-plugin config of your pom.xml:
 ```
-proguard.config=${sdk.dir}/tools/proguard/proguard-android-optimize.txt:proguard-project.txt
-```
-(Or for older projects:)
-```
-proguard.config=proguard.cfg
-```
-(Or if you use Proguard for Shrinking and Obfuscation, but without Optimization:)
-```
-proguard.config=${sdk.dir}/tools/proguard/proguard-android.txt:proguard-project.txt
+<proguard>
+    <skip>false</skip>
+    <config>src/main/proguard/proguard.cfg</config>
+</proguard>
 ```
 
-Next, you will need to make a few changes to your `proguard-project.txt` file (or `proguard.cfg` file).  The default `proguard-android-optimize.txt` has the following entries at the time of this writing:
+Your proguard.cfg should contain those Proguard rules that you wish to apply to your project. A good starting point are those below.
 
 ```
 -optimizationpasses 5
@@ -63,9 +60,7 @@ Next, you will need to make a few changes to your `proguard-project.txt` file (o
 }
 ```
 
-If you are not using the default `proguard-android-optimize.txt` you will need to note your differences from the default when applying changes noted below.  Also, please be aware that any customizations not in the default `proguard-android-optimize.txt` may cause side effects that are outside the scope of this document.  The settings below were tested and do work but please verify they work with your application. 
-
-Add the following to your `proguard-project.txt` file (each entry is commented):
+As mentioned above, since 4.8.0 ACRA has shipped with it's own proguard.cfg, but if for some reason you want to override ACRA's config then these are the values that ACRA is recommending.
 
 ```
 #ACRA specifics
@@ -78,18 +73,18 @@ Add the following to your `proguard-project.txt` file (each entry is commented):
 # file in the SDK. If it is, then you don't need to duplicate it. See your
 # "project.properties" file to get the path to the default "proguard-android-optimize.txt".
 -keepattributes *Annotation*
+
+# Keep all the ACRA classes
+-keep class org.acra.** { *; }
+
+# Don't warn about removed methods from AppCompat
+-dontwarn android.support.v4.app.NotificationCompat*
 ```
 
-Now choose which ACRA classes to keep. 
-
-I would recommend keep all of them so that your Proguard config remains simple.
+I recommend keep all the ACRA classes so that your Proguard config remains simple.
 You don't really need to trim or obfuscate the ACRA classes do you?
 It's not like ACRA is a big library or especially secret.
 
-```
-# Keep all the ACRA classes
--keep class org.acra.** { *; }
-```
 
 But if you really feel you need to pare them down as much as possible then use the following:
 ```
@@ -129,9 +124,9 @@ But if you really feel you need to pare them down as much as possible then use t
 
 ## Testing ACRA with ProGuard
 
-ProGuard is only enabled in release builds of an Android Project.  'Release builds' are created when you create a `*.apk` file using `File -> Export -> Export Android Application -> ...` in Eclipse.  So, in order to test if ProGuard and ACRA are working correctly you will need to make a release build and install it on either an Android emulator or an Android device.  Also note, ACRA may not be able to reach the Internet on an emulator so you may need to test on a real device to see the captured crash information in your Google document.
+Don't forget to test the crash reporting capability of your app after you have Proguarded to make sure that you haven't accidentally excluded something.
 
-Next, although you don't necessarily have to do this, it might be a good idea to put code in your application that causes an 'un-caught crash' which is outside of any try/catch blocks you have (temporarily of course.)  Since ProGuard may remove 'un-needed code', make sure your crash logic is complex enough where it won't be stripped out by the ProGuard optimizer.  For example:
+Do so by putting code in your application that causes an 'un-caught crash' which is outside of any try/catch blocks you have (temporarily of course.)  Since ProGuard may remove 'un-needed code', make sure your crash logic is complex enough where it won't be stripped out by the ProGuard optimizer.  For example:
 
 ```java
 // cause a crash...
@@ -154,14 +149,14 @@ If ACRA is working properly, you should see the results populated in your Google
 12-22 10:54:20.553: DEBUG/ACRA(25633): Looking for error files in /data/data/com.yourdomain.yourapp/files
 12-22 10:54:20.583: DEBUG/ACRA(25633): Writing crash report file.
 12-22 10:54:20.603: DEBUG/ACRA(25633): Looking for error files in /data/data/com.yourdomain.yourapp/files
-12-22 10:54:20.613: DEBUG/ACRA(25633): Connect to http://spreadsheets.google.com/formResponse?formkey="your form key here" &amp;ifq
+12-22 10:54:20.613: DEBUG/ACRA(25633): Connect to https://your.crashserver.com?formUri="your form key here" &amp;ifq
 12-22 10:54:20.843: DEBUG/ACRA(25633): Posting crash report data
 12-22 10:54:20.843: DEBUG/ACRA(25633): Reading response
 12-22 10:54:21.153: DEBUG/ACRA(25633): <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd"><html><head><meta http-equiv="Content-type" content="text/html; charset=utf-8">
 12-22 10:54:21.153: DEBUG/ACRA(25633): <title>Thanks!</title>
 ```
 
-If the LogCat output stops after the "Connect to `http://spreadsheets.google.com/formResponse?formkey="your form key here"..."` line then most likely your emulator or device is unable to reach the Internet.
+If the LogCat output stops after the "Connect to `https://your.crashserver.com?formUri="your form key here"' line then most likely your emulator or device is unable to reach the Internet.
 
 **Remember to remove your crash code when you are done testing!**
 
