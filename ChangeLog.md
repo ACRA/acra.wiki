@@ -1,7 +1,6 @@
 ## ACRA-4.8.0 (Not Yet Released)
 
-***The 4.8.0 AAR ships with an AndroidManifest containing config for SenderService and CrashReportDialog***
-***It also contains a proguard.cfg with ACRA specific proguard rules which should be consumed automagically by your build tool.***
+***The 4.8.0 AAR ships with an AndroidManifest containing config for SenderService and CrashReportDialog. It also contains a proguard.cfg with ACRA specific proguard rules which should be consumed automagically by your build tool.***
 
 * https://github.com/ACRA/acra/pull/339 Capturing logcat earlier so avoid logs being filled with ACRA output.
 * https://github.com/ACRA/acra/pull/336 Handling log files that are contained within sub folders of the application files folder.
