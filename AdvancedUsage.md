@@ -39,7 +39,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 	- [Enable/disable auto accept reports](AdvancedUsage#enabledisable-auto-accept-reports)
 - [Sending reports for caught exceptions or for unexpected application state without any exception](AdvancedUsage#sending-reports-for-caught-exceptions-or-for-unexpected-application-state-without-any-exception)
 - [Dynamic Configuration](AdvancedUsage#dynamic-configuration)
-	- [Configuring a Keystore](AdvancedUsage#configuring-a-keystore)
+	- [Configuring a KeyStore](AdvancedUsage#configuring-a-keystore)
 - [Catching Application Not Responding Errors (ANR)](AdvancedUsage#catching-application-not-responding-errors-anr)
 - [Catching Native Code Errors](AdvancedUsage#catching-native-code-errors)
 - [Deprecated code at new versions](AdvancedUsage#deprecated)
@@ -742,7 +742,7 @@ You can even use `ACRA.getNewDefaultConfig(Application)` to create a new configu
 values + values set in your annotation parameters, modify some values, keep the object in memory for later use, and set
 it to `ACRA.setConfig(ACRAConfiguration)` when needed.
 
-## Configuring a Keystore
+### Configuring a KeyStore
 
 _For 4.7 and before_
     @ReportCrashes{
