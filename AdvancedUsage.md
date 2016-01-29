@@ -39,6 +39,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 	- [Enable/disable auto accept reports](AdvancedUsage#enabledisable-auto-accept-reports)
 - [Sending reports for caught exceptions or for unexpected application state without any exception](AdvancedUsage#sending-reports-for-caught-exceptions-or-for-unexpected-application-state-without-any-exception)
 - [Dynamic Configuration](AdvancedUsage#dynamic-configuration)
+	- [Configuring a Keystore](AdvancedUsage#configure-keystore)
 - [Catching Application Not Responding Errors (ANR)](AdvancedUsage#catching-application-not-responding-errors-anr)
 - [Catching Native Code Errors](AdvancedUsage#catching-native-code-errors)
 - [Deprecated code at new versions](AdvancedUsage#deprecated)
@@ -740,6 +741,35 @@ configuration item.
 You can even use `ACRA.getNewDefaultConfig(Application)` to create a new configuration object initialized with default
 values + values set in your annotation parameters, modify some values, keep the object in memory for later use, and set
 it to `ACRA.setConfig(ACRAConfiguration)` when needed.
+
+## Configuring a Keystore
+
+_For 4.7 and before_
+    @ReportCrashes{
+        ...
+    }
+    public class MyApp {
+        public void onCreate(Context ctx) {
+            final KeyStore keyStore = ..
+            final ACRAConfiguration config = ACRA.getNewDefaultConfig(this);
+            config.setKeyStore(keyStore);
+            ACRA.init(this, config);
+        }
+    }
+
+_For 4.8+_
+    @ReportCrashes{
+        ...
+    }
+    public class MyApp {
+        public void onCreate(Context ctx) {
+            final KeyStore keyStore = ..
+            final ACRAConfiguration config = new ACRAConfigurationFactory().create(this);
+            config.setKeyStore(keyStore);
+            ACRA.init(this, config);
+        }
+    }
+
 
 ## Catching Application Not Responding errors (ANR)
 
