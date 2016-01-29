@@ -745,6 +745,7 @@ it to `ACRA.setConfig(ACRAConfiguration)` when needed.
 ### Configuring a KeyStore
 
 _For 4.7 and before_
+
     @ReportCrashes{
         ...
     }
@@ -758,6 +759,7 @@ _For 4.7 and before_
     }
 
 _For 4.8+_
+
     @ReportCrashes{
         ...
     }
