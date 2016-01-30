@@ -1,8 +1,19 @@
-## Report Destinations
+# Report Destinations
+
+## Introduction
 
 The following sections details the possible destinations for your crash reports: custom script, email, third-party
 backend, or any other destination you can imagine (if you implement the sender). And you can even send reports to
 multiple destinations.
+
+## Contents 
+- [Sending reports to your own self-hosted script](AdvancedUsage#sending-reports-to-your-own-self-hosted-script)
+	- [POST/PUT request](AdvancedUsage#postput-request)
+	- [Data encoding (FORM/JSON)](AdvancedUsage#data-encoding-formjson)
+- [Adjusting the socket timeout](AdvancedUsage#adjusting-the-socket-timeout)
+- [Sending reports by email](AdvancedUsage#sending-reports-by-email)
+- [Implementing your own sender](AdvancedUsage#implementing-your-own-sender)
+
 
 ### Sending reports to your own self-hosted script
 
