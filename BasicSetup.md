@@ -22,10 +22,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 ## Setting-up your project
 
 Step by step installation of the ACRA library in an existing application project, with the simplest settings:
-  * Open your Eclipse project
-  * Create a `libs` folder
-  * Add the file [`acra-4.X.Y.jar`](http://search.maven.org/#search%7Cga%7C1%7Cch.acra) in the `libs` folder
-  * Right-click on the jar file / add to build path (should be done automatically if your Eclipse and ADT are up to date)
+  * Add the dependency on [`acra-4.X.Y.aar`](http://search.maven.org/#search%7Cga%7C1%7Cch.acra) to your application.
   * Create a new class in your package root _If your app already contains an Application subclass, add ACRA to this class._
     * Give it a name like: `MyApplication`, make it extend `android.app.Application`
     * Above the declaration of the `MyApplication` class, add the `@ReportsCrashes` annotation with your backend `formUri` as a parameter
@@ -58,6 +55,16 @@ Step by step installation of the ACRA library in an existing application project
         }
     }
 ```
+
+If you are using manifest merging then this is all the config your require.
+Otherwise you will also need to configure a service that will send the reports. It should look like:
+```
+        <service
+            android:name="org.acra.sender.SenderService"
+            android:exported="false"
+            android:process=":acra" />
+```
+The **android:process** ensures that the service runs in the *:acra* process. The intent is that that process is different from the default process for your application to ensure that the reports can be sent even though your app will be in shutdown mode if it has crashed.
 
 > Please note that depending on the backend you selected, some additional parameters may be required. Please refer to
 > the backend documentation.
