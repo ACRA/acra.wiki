@@ -55,6 +55,7 @@ ACRA is available on Maven central and can, as such, easily be integrated as a d
   <groupId>ch.acra</groupId>
   <artifactId>acra</artifactId>
   <version>4.6.2</version>
+  <type>aar</type>
 </dependency>
 ```
 
