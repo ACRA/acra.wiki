@@ -1,4 +1,4 @@
-## ACRA-4.8.0 (Not Yet Released)
+## ACRA-4.8.0 (30-JAN-2016)
 
 ***The 4.8.0 AAR ships with an AndroidManifest containing config for SenderService and CrashReportDialog. It also contains a proguard.cfg with ACRA specific proguard rules which should be consumed automagically by your build tool.***
 
