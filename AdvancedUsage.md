@@ -14,7 +14,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 	- [Toast notification](AdvancedUsage#toast-notification)
 	- [Dialog](AdvancedUsage#dialog)
 	- [Status bar notification](AdvancedUsage#status-bar-notification)
-- [Report Destinations](#report-destinations)
+- [Report Destinations](wiki/report-destinations)
 - [Customizing the Content of the Reports](AdvancedUsage#customizing-the-content-of-the-reports)
 	- [Adding your own custom variables or traces in crash reports ("Breadcrumbs")](AdvancedUsage#adding-your-own-custom-variables-or-traces-in-crash-reports-breadcrumbs)
 	- [Adding logcat, eventlog or radiolog extracts to reports](AdvancedUsage#adding-logcat-eventlog-or-radiolog-extracts-to-reports)
