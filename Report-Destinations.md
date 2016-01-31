@@ -131,7 +131,7 @@ Several `ReportSender` implementations are already available:
 But since ACRA v4.0, you can implement your own ReportSender and configure ACRA to use that instead of or in addition to other ReportSenders.
 
 
-_Syntax for ACRA 4.8+_
+_Syntax for ACRA 4.8+:_
 
 ```java
 public class YourOwnSender implements ReportSender {
@@ -146,7 +146,7 @@ public class YourOwnSender implements ReportSender {
 }
 ```
 
-_Syntax for ACRA 4.0 to 4.7_
+_Syntax for ACRA 4.0 to 4.7:_
 ```java
 public class YourOwnSender implements ReportSender {
 
@@ -165,7 +165,8 @@ public class YourOwnSender implements ReportSender {
 
 Once your sender has been created, you have to declare it to ACRA. 
 
-_ACRA 4.8+ instructions_
+_ACRA 4.8+ instructions:_
+
 You can either declare your ReportSender(s)  via the `reportSenderFactoryClasses` attribute of the `ReportCrashes` annotation. THis is the recommended approach.
 
 ```java
@@ -201,7 +202,7 @@ public class YourApplication extends Application {
 }
 ```
 
-_pre ACRA 4.8 instructions_
+_NB pre ACRA 4.8 instructions:_
 
 Declare your ReportSenders in your `Application` class, in the `onCreate()`
 method, right after the `ACRA.init()` call:
