@@ -167,7 +167,7 @@ Once your sender has been created, you have to declare it to ACRA.
 
 _ACRA 4.8+ instructions:_
 
-You can either declare your ReportSender(s)  via the `reportSenderFactoryClasses` attribute of the `ReportCrashes` annotation. THis is the recommended approach.
+You can either declare your ReportSender(s)  via the `reportSenderFactoryClasses` attribute of the `ReportCrashes` annotation. This is the recommended approach.
 
 ```java
 @ReportCrashes{
