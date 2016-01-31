@@ -166,7 +166,7 @@ public class YourOwnSender implements ReportSender {
 Once your sender has been created, you have to declare it to ACRA. 
 
 _ACRA 4.8+ instructions_
-You can either declare your ReportSender(s)  via the `reportSenderFactoryClasses` attribute of the `ReportCrashes` annotation. Eg
+You can either declare your ReportSender(s)  via the `reportSenderFactoryClasses` attribute of the `ReportCrashes` annotation. THis is the recommended approach.
 
 ```java
 @ReportCrashes{
@@ -177,8 +177,6 @@ public class YourApplication extends Application {
     @Override
     public void onCreate() {
         ACRA.init(this);
-        YourOwnSender yourSender = new YourOwnSender(whatever, parameters, needed);
-        ACRA.getErrorReporter().setReportSender(yourSender);
         super.onCreate();
     }
 }
@@ -192,9 +190,11 @@ Or configure them programmatically **BEFORE** calling `ACRA.init()`.
 public class YourApplication extends Application {
     @Override
     public void onCreate() {
-        Class[] myReportSenderClasses = ...
-        ACRAConfiguration config = new ACRAConfigurationFactory().create(this);
-       config.setReportSenderFactoryClasses(myReportSenderClasses)
+        final ACRAConfiguration config = new ACRAConfigurationFactory().create(this);
+
+        final Class[] myReportSenderClasses = ...
+        config.setReportSenderFactoryClasses(myReportSenderClasses)
+
         ACRA.init(this, config);
         super.onCreate();
     }
