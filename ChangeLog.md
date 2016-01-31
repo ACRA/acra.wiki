@@ -7,6 +7,7 @@
 * ReportSenders need to be configured **BEFORE** ACRA is initialised. See https://github.com/ACRA/acra/wiki/Report-Destinations#implementing-your-own-sender
 * ACRAConfiguration has moved to the org.acra.config package. 
 
+**Other Changes**
 * https://github.com/ACRA/acra/pull/339 Capturing logcat earlier so avoid logs being filled with ACRA output.
 * https://github.com/ACRA/acra/pull/336 Handling log files that are contained within sub folders of the application files folder.
 * https://github.com/ACRA/acra/pull/341 Making Dialog easy to extend.
