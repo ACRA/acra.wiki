@@ -2,11 +2,17 @@
 
 ***The 4.8.0 AAR ships with an AndroidManifest containing config for SenderService and CrashReportDialog. It also contains a proguard.cfg with ACRA specific proguard rules which should be consumed automagically by your build tool.***
 
+**Breaking changes**
+* ReportSender API has changed. See https://github.com/ACRA/acra/wiki/Report-Destinations#implementing-your-own-sender
+* ReportSenders need to be configured **BEFORE** ACRA is initialised. See https://github.com/ACRA/acra/wiki/Report-Destinations#implementing-your-own-sender
+* ACRAConfiguration has moved to the org.acra.config package. 
+
 * https://github.com/ACRA/acra/pull/339 Capturing logcat earlier so avoid logs being filled with ACRA output.
 * https://github.com/ACRA/acra/pull/336 Handling log files that are contained within sub folders of the application files folder.
 * https://github.com/ACRA/acra/pull/341 Making Dialog easy to extend.
 * https://github.com/ACRA/acra/pull/344 Reports are sent via the SenderService in a separate process.
   NB This introduces a ***BREAKING API change***. ReportSenders can no longer be configured directly. You must configure a ReportSenderFactory that is responsible for constructing and configuring the ReportSender. You can do so programmatically or declaratively. Many thanks to https://github.com/romansl for making the start on this.
+  See https://github.com/ACRA/acra/wiki/Report-Destinations#implementing-your-own-sender for details.
 * https://github.com/ACRA/acra/pull/346 ACRA nows ships with its own proguard.cfg so you don't need to specifiy ACRA specific rules (unless you want to override the defaults).
 * https://github.com/ACRA/acra/pull/347 Don't send reports on startup unless `acra.enable` is true.
 * https://github.com/ACRA/acra/pull/345 Report 2nd stacktrace report. Only log the error once.
