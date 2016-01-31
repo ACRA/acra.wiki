@@ -124,9 +124,29 @@ before any report is sent:
 
 ## Implementing your own sender
 
-Since ACRA v4.0, you can implement your own report sender:
+Several `ReportSender` implementations are already available:
+* `HttpSender`: (default when `formUri` is set) send reports to a server-side component located at a configurable URI via `formUri`. Reports can be sent via PUT or POST request and as FORM or JSON encoded data.
+* `EmailIntentSender`: keeps only a selected set of fields and puts them in an Intent to be send by another application.
 
-_syntax for ACRA 4.0 to 4.7_
+But since ACRA v4.0, you can implement your own ReportSender and configure ACRA to use that instead of or in addition to other ReportSenders.
+
+
+_Syntax for ACRA 4.8+_
+
+```java
+public class YourOwnSender implements ReportSender {
+
+    // NB requires a no arg constructor.
+
+    @Override
+    public void send(Context context, CrashReportData report) throws ReportSenderException {
+        // Iterate over the CrashReportData instance and do whatever
+        // you need with each pair of ReportField key / String value
+    }
+}
+```
+
+_Syntax for ACRA 4.0 to 4.7_
 ```java
 public class YourOwnSender implements ReportSender {
 
@@ -142,29 +162,11 @@ public class YourOwnSender implements ReportSender {
 }
 ```
 
-_Syntax for ACRA 4.8+_
-
-```java
-public class YourOwnSender implements ReportSender {
-
-    **// NB requires a no arg constructor.**
-
-    @Override
-    public void send(Context context, CrashReportData report) throws ReportSenderException {
-        // Iterate over the CrashReportData instance and do whatever
-        // you need with each pair of ReportField key / String value
-    }
-}
-```
-
-Several `ReportSender` implementations are already available:
-* `HttpSender`: (default when `formUri` is set) send reports to a server-side component located at a configurable URI via `formUri`. Reports can be sent via PUT or POST request and as FORM or JSON encoded data.
-* `EmailIntentSender`: keeps only a selected set of fields and puts them in an Intent to be send by another application.
 
 Once your sender has been created, you have to declare it to ACRA. 
 
 _ACRA 4.8+ instructions_
-You can either declare your ReportSender(s)  via the `reportSenderFactoryClasses` attriute of the `ReporttCrashes` annotation. Eg
+You can either declare your ReportSender(s)  via the `reportSenderFactoryClasses` attribute of the `ReportCrashes` annotation. Eg
 
 ```java
 @ReportCrashes{
@@ -182,7 +184,7 @@ public class YourApplication extends Application {
 }
 ```
 
-Or your configure them programmatically **BEFORE** calling `ACRA.init()`.
+Or configure them programmatically **BEFORE** calling `ACRA.init()`.
 ```java
 @ReportCrashes{
    ...
@@ -200,6 +202,7 @@ public class YourApplication extends Application {
 ```
 
 _pre ACRA 4.8 instructions_
+
 Declare your ReportSenders in your `Application` class, in the `onCreate()`
 method, right after the `ACRA.init()` call:
 
@@ -215,6 +218,7 @@ method, right after the `ACRA.init()` call:
 
 
 _NB pre ACRA 4.8 instructions:_
+
 For advanced usage, there is a full set of available methods to manage the list of active ReportSenders:
 * `setReportSender(ReportSender)`: sets a new sender as the single active sender
 * `addReportSender(ReportSender)`: adds a new sender to the list of active senders, without removing all previous active
@@ -222,3 +226,4 @@ For advanced usage, there is a full set of available methods to manage the list 
 * `removeReportSender(ReportSender)`: removes a specific instance of a sender
 * `removeReportSenders(Class)`: removes all active instances of a specific ReportSender implementation
 * `removeAllReportSenders()`: clears the list of active ReportSenders
+
