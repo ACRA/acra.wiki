@@ -14,7 +14,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 	- [Toast notification](AdvancedUsage#toast-notification)
 	- [Dialog](AdvancedUsage#dialog)
 	- [Status bar notification](AdvancedUsage#status-bar-notification)
-- [Report Destinations](Rreport-Destinations)
+- [Report Destinations](Report-Destinations)
 	- [Sending reports to your own self-hosted script](Report-Destinations#sending-reports-to-your-own-self-hosted-script)
 		- [POST/PUT request](Report-Destinations#postput-request)
 		- [Data encoding (FORM/JSON)](Report-Destinations#data-encoding-formjson)
