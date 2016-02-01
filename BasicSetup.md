@@ -1,5 +1,3 @@
-# Setting-up your project
-
 Step by step installation of the ACRA library in an existing application project, with the simplest settings:
   * Add the dependency on [`acra-4.X.Y.aar`](http://search.maven.org/#search%7Cga%7C1%7Cch.acra) to your application.
   * Configure your Application class either declaratively (recommended) or programmatically.
@@ -48,7 +46,7 @@ Apply the configuration to your Application class.
     }
 ```
 
-### Configuring ACRA - programmatically
+## Configuring ACRA - programmatically
 
 You can also configure ACRA programmatically, or even partially declaratively and partially programmatically.
 
@@ -75,14 +73,14 @@ You can also configure ACRA programmatically, or even partially declaratively an
 ```
 
 
-## Update AndroidManifest
+# Update AndroidManifest
 
 AndroidManifest needs to have the following modified
     * Application element needs to point to your Application class.
     * SenderService needs to be declared.
     * `Internet` permission needs to be declared if you are sending other than by email.
 
-### Configuring the Application element
+## Configuring the Application element
 
 Edit `AndroidManifest.xml`, it will have an `application` element. You need to configure the `android:name` attribute to point to your Application class (put the full name with package if the application class package is not the same as manifest root element declared package):
 ```xml
@@ -90,7 +88,7 @@ Edit `AndroidManifest.xml`, it will have an `application` element. You need to c
                 android:name="MyApplication">
 ```
 
-### Declaring the SenderService
+## Declaring the SenderService
 
 ACRA (4.8+) uses the SenderService to send reports so it needs to be configured in your AndroidManifest. 
 
@@ -105,7 +103,7 @@ Otherwise you will also need to configure a service that will send the reports. 
 NB the **android:process** ensures that the service runs in the *:acra* process. The intent is that that process is different from the default process for your application to ensure that the reports can be sent even though your app will be in shutdown mode if it has crashed.
 
 
-### Declaring the `internet` permission
+## Declaring the `internet` permission
 
 If any of your senders require internet permission to deliver reports then add that to the manifest. NB if you have specified a target URL then you will be using the HttpSender and will **require** the internet permission.
 
