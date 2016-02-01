@@ -15,18 +15,7 @@ Apply the configuration to your Application class.
 
 ## Configuring ACRA - Declaratively
 
-
-```java
-    import org.acra.*;
-    import org.acra.annotation.*;
-
-    @ReportsCrashes(
-        formUri = "http://www.backendofyourchoice.com/reportpath"
-    )
-    public class MyApplication extends Application {
-    }
-```
- * Then override the `onCreate()` method to add the ACRA init statement. In our newly created class, it looks like:
+Add a `@RepportCrashes` annotation to your Application class and then override the `onCreate()` method to add `ACRA.init(this);`. In our newly created class, it looks like:
 
 ```java
     import org.acra.*;
