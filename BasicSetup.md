@@ -1,22 +1,21 @@
-## Setting-up your project
+# Setting-up your project
 
 Step by step installation of the ACRA library in an existing application project, with the simplest settings:
   * Add the dependency on [`acra-4.X.Y.aar`](http://search.maven.org/#search%7Cga%7C1%7Cch.acra) to your application.
   * Configure your Application class either declaratively (recommended) or programmatically.
   * Update your AndroidManifest
 
-## Configure your Application class
+# Configure your Application class
 
 If you don't already have an Application class, then create one. 
 Apply the configuration to your Application class.
 
-### Creating an Application class
-
+**Creating an Application class**
     * Create a new class in your package root.
     * Give it a name like: `MyApplication`, make it extend `android.app.Application`
-    * 
+    * Update the `application1 element in your AndroidManifest to reference the new class.
 
-### Configuring ACRA - Declaratively
+## Configuring ACRA - Declaratively
 
 
 ```java
