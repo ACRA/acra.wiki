@@ -1,6 +1,7 @@
 Welcome to the acra wiki!
 
-* [First setup instructions](wiki/BasicSetup)
+* [Overview](wiki/Overview)
+* [Setup instructions](wiki/BasicSetup)
 * [Advanced Usage](wiki/AdvancedUsage)
 * [Reports fields description](wiki/ReportContent)
 * [Backends](wiki/Backends)
