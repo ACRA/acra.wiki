@@ -1,5 +1,3 @@
-**If you found a bug in ACRA, please file an issue in the [Issues Tracker](https://github.com/ACRA/acra/issues). You can also post your questions or suggestions to the [Discussion Group](http://groups.google.com/group/acra-discuss).**
-
 ## Setting-up your project
 
 Step by step installation of the ACRA library in an existing application project, with the simplest settings:
