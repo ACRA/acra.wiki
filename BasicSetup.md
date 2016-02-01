@@ -23,9 +23,23 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 
 Step by step installation of the ACRA library in an existing application project, with the simplest settings:
   * Add the dependency on [`acra-4.X.Y.aar`](http://search.maven.org/#search%7Cga%7C1%7Cch.acra) to your application.
-  * Create a new class in your package root _If your app already contains an Application subclass, add ACRA to this class._
+  * Configure your Application class either declaratively (recommended) or programmatically.
+  * Update your AndroidManifest
+
+## Configure your Application class
+
+If you don't already have an Application class, then create one. 
+Apply the configuration to your Application class.
+
+### Creating an Application class
+
+    * Create a new class in your package root.
     * Give it a name like: `MyApplication`, make it extend `android.app.Application`
-    * Above the declaration of the `MyApplication` class, add the `@ReportsCrashes` annotation with your backend `formUri` as a parameter
+    * 
+
+### Configuring ACRA - Declaratively
+
+
 ```java
     import org.acra.*;
     import org.acra.annotation.*;
@@ -56,7 +70,53 @@ Step by step installation of the ACRA library in an existing application project
     }
 ```
 
-If you are using manifest merging then this is all the config your require.
+### Configuring ACRA - programmatically
+
+You can also configure ACRA programmatically, or even partially declaratively and partially programmatically.
+
+
+```java
+    import org.acra.ACRA;
+    import org.acra.configuration.*;
+
+    public class MyApplication extends Application {
+        @Override
+        public void onCreate() {
+            super.onCreate();
+
+            // Create an ACRAConfigruation and populate it with any values declared via the `@ReportCrashes` annotation.
+            final ACRAConfiguration config = new ACRAConfigurationFactory().create(this);
+
+            // Configure ACRA as required.
+            config.setFoo(bar);
+
+            // Initialise ACRA
+            ACRA.init(this);
+        }
+    }
+```
+
+
+## Update AndroidManifest
+
+AndroidManifest needs to have the following modified
+    * Application element needs to point to your Application class.
+    * SenderService needs to be declared.
+    * `Internet` permission needs to be declared if you are sending other than by email.
+
+### Configuring the Application element
+
+Edit `AndroidManifest.xml`, it will have an `application` element. You need to configure the `android:name` attribute to point to your Application class (put the full name with package if the application class package is not the same as manifest root element declared package):
+```xml
+<application android:icon="@drawable/icon" android:label="@string/app_name"
+                android:name="MyApplication">
+```
+
+### Declaring the SenderService
+
+ACRA (4.8+) uses the SenderService to send reports so it needs to be configured in your AndroidManifest. 
+
+If you are using manifest merging then the SenderService will be automatically included for you.
 Otherwise you will also need to configure a service that will send the reports. It should look like:
 ```
         <service
@@ -64,28 +124,21 @@ Otherwise you will also need to configure a service that will send the reports. 
             android:exported="false"
             android:process=":acra" />
 ```
-The **android:process** ensures that the service runs in the *:acra* process. The intent is that that process is different from the default process for your application to ensure that the reports can be sent even though your app will be in shutdown mode if it has crashed.
+NB the **android:process** ensures that the service runs in the *:acra* process. The intent is that that process is different from the default process for your application to ensure that the reports can be sent even though your app will be in shutdown mode if it has crashed.
 
-> Please note that depending on the backend you selected, some additional parameters may be required. Please refer to
-> the backend documentation.
 
-  * Open the android manifest editor (`AndroidManifest.xml`)
-    * In the **Application tab**, click on the **Browse** button next to the **Name** field
-    * Select your newly created Application class (`MyApplication`).
-    This adds an `android:name` attribute to your `application` element like this (put the full name with package if the application class package is not the same as manifest root element declared pakage):
-```xml
-<application android:icon="@drawable/icon" android:label="@string/app_name"
-                android:name="MyApplication">
-```
- * In the **Permissions** tab, add a **Uses Permission** object with value `android.permission.INTERNET`.
-    This adds the following element as a child of the `manifest` element:
+### Declaring the `internet` permission
+
+If any of your senders require internet permission to deliver reports then add that to the manifest. NB if you have specified a target URL then you will be using the HttpSender and will **require** the internet permission.
 
 ```xml
 <uses-permission android:name="android.permission.INTERNET"></uses-permission>
 ```
-  * **THE END** - next time your application crashes, it sends a report to your backend.
 
-You can also [browse the javadoc](http://acra.ch/javadoc/4.5.0/) or [get its archive here](http://search.maven.org/remotecontent?filepath=ch/acra/acra/4.5.0/acra-4.5.0-javadoc.jar).
+> Please note that depending on the backend you selected, some additional parameters may be required. Please refer to
+> the backend documentation.
+
+
 
 ## Is that all?
 
