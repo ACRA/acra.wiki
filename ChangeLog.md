@@ -1,3 +1,6 @@
+## ACRA-4.8.1 (UNRELEASED)
+* https://github.com/ACRA/acra/pull/357 Hide all ACRA debug log unless ACRA.DEV_LOGGING is switched on.
+
 ## ACRA-4.8.0 (30-JAN-2016)
 
 ***The 4.8.0 AAR ships with an AndroidManifest containing config for SenderService and CrashReportDialog. It also contains a proguard.cfg with ACRA specific proguard rules which should be consumed automagically by your build tool.***
