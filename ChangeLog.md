@@ -3,7 +3,7 @@
 
 ## ACRA-4.8.0 (30-JAN-2016)
 
-***WARNING** ACRA-4.8.0 service crashes on Android 19 and earlier. See https://github.com/ACRA/acra/issues/354. Wait for 4.8.1
+***WARNING*** ACRA-4.8.0 service crashes on Android 19 and earlier. See https://github.com/ACRA/acra/issues/354. Wait for 4.8.1
 
 ***The 4.8.0 AAR ships with an AndroidManifest containing config for SenderService and CrashReportDialog. It also contains a proguard.cfg with ACRA specific proguard rules which should be consumed automagically by your build tool.***
 
