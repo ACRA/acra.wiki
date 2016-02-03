@@ -52,9 +52,9 @@ You can also configure ACRA programmatically, or even partially declaratively an
             // Create an ConfigurationBuilder. It is prepopulated with values specified via annotation.
             // Set any additional value of the builder and then use it to construct an ACRAConfiguration.
             final ACRAConfiguration config = new ConfigurationBuilder(this)
-                      .setFoo(foo)
-                      .setBar(bar)
-                      .build()
+                .setFoo(foo)
+                .setBar(bar)
+                .build();
 
             // Initialise ACRA
             ACRA.init(this, config);
