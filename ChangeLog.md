@@ -1,5 +1,6 @@
 ## ACRA-4.8.1 (UNRELEASED)
 * https://github.com/ACRA/acra/issues/354 Fix for SenderService crashing on Android 19 and earlier.
+* https://github.com/ACRA/acra/pull/359 Looking for BuildConfig class in the package defined in AndroidManifest.
 * https://github.com/ACRA/acra/pull/357 Hide all ACRA debug log unless ACRA.DEV_LOGGING is switched on.
 
 ## ACRA-4.8.0 (30-JAN-2016)
