@@ -49,14 +49,15 @@ You can also configure ACRA programmatically, or even partially declaratively an
         public void onCreate() {
             super.onCreate();
 
-            // Create an ACRAConfigruation and populate it with any values declared via the `@ReportCrashes` annotation.
-            final ACRAConfiguration config = new ACRAConfigurationFactory().create(this);
-
-            // Configure ACRA as required.
-            config.setFoo(bar);
+            // Create an ConfigurationBuilder. It is prepopulated with values specified via annotation.
+            // Set any additional value of the builder and then use it to construct an ACRAConfiguration.
+            final ACRAConfiguration config = new ConfigurationBuilder(this)
+                      .setFoo(foo)
+                      .setBar(bar)
+                      .build()
 
             // Initialise ACRA
-            ACRA.init(this);
+            ACRA.init(this, config);
         }
     }
 ```
@@ -102,6 +103,5 @@ If any of your senders require internet permission to deliver reports then add t
 
 > Please note that depending on the backend you selected, some additional parameters may be required. Please refer to
 > the backend documentation.
-
 
 
