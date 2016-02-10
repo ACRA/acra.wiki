@@ -1,3 +1,6 @@
+## ACRA-4.8.2 (NOT YET RELEASED)
+* https://github.com/ACRA/acra/issues/366 Fix for NPE on ConfigurationBuilder.build() when there is no ReportCrashes annotation on Application.
+
 ## ACRA-4.8.1 (3-FEB-2016)
 * https://github.com/ACRA/acra/issues/354 Fix for SenderService crashing on Android 19 and earlier.
 * https://github.com/ACRA/acra/pull/359 Looking for BuildConfig class in the package defined in AndroidManifest.
