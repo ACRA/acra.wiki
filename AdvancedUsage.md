@@ -610,7 +610,7 @@ _For 4.8+_
     public class MyApp {
         public void onCreate(Context ctx) {
             final KeyStore keyStore = ..
-            final ACRAConfiguration config = new ConigurationBuilder()
+            final ACRAConfiguration config = new ConfigurationBuilder()
                 .setKeyStore(keyStore)
                 .build();
             ACRA.init(this, config);
