@@ -66,9 +66,9 @@ You can also configure ACRA programmatically, or even partially declaratively an
 # Update AndroidManifest
 
 AndroidManifest needs to have the following modified
-    * Application element needs to point to your Application class.
-    * SenderService needs to be declared.
-    * `Internet` permission needs to be declared if you are sending other than by email.
+  * Application element needs to point to your Application class.
+  * SenderService needs to be declared.
+  * `Internet` permission needs to be declared if you are sending other than by email.
 
 ## Configuring the Application element
 
