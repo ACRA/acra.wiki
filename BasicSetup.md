@@ -15,7 +15,7 @@ Apply the configuration to your Application class.
 
 ## Configuring ACRA - Declaratively
 
-Add a `@ReportCrashes` annotation to your Application class and then override the `onCreate()` method to add `ACRA.init(this);`. In our newly created class, it looks like:
+Add a `@ReportsCrashes` annotation to your Application class and then override the `onCreate()` method to add `ACRA.init(this);`. In our newly created class, it looks like:
 
 ```java
     import org.acra.*;
