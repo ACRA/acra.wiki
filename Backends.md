@@ -15,7 +15,8 @@ by [Antoine Bouthors](https://plus.google.com/118220830246810519317)
 
 Its main advantages:
 * Can be hosted for free on [Cloudant](http://www.cloudant.com), [IrisCouch](http://www.iriscouch.com) or [Couchappy](https://www.couchappy.com)  (reasonable
-  pricing plan based on your usage on both services, you'll most likely stay in the free zone)
+  pricing plan based on your usage of both services, you'll most likely stay in the free zone)  
+**Note:** if the backend is hosted on cloudant and facing **Host returned error code 400** issue while posting report. Refer to the solution in the following link. [Host returned error code 400](https://github.com/ACRA/acra/issues/376)
 * Based on a full open source stack, it can also be hosted on **your own servers** with the only requirement of installing
   CouchDB. **Your data is yours**.
 * Guarantees to display ALL possible data collected by ACRA.
@@ -47,7 +48,7 @@ We did not test any of the following backends. Some are in early development sta
 * [sdimmick's android crash reports](https://github.com/sdimmick/android_crash_reports) - python AppEngine backend
 
 #### PHP Hosting:
-* [BrokenOpenApp](http://www.brokenopenapp.org/2015/05/24/first-post.html), a multi project and user Symfony2 app with ProGuard support seeks testers
+* [BrokenOpenApp](http://www.brokenopenapp.org/2015/05/24/first-post.html), a multi-project and user Symfony2 app with ProGuard support seeks testers
 * The [Simplest PHP ACRA backend](https://gist.github.com/KevinGaudin/5560305) - 10 lines of code to just write each received report to a
   single file.
 * [Medialoha](http://www.medialoha.net/) are developing their own opensource backendn [MAB-LAB](http://medialoha.net/index.php/fr/menu-mablab-fr). Source will be [available on GitHub](https://github.com/Medialoha/MAB-LAB) soon.
