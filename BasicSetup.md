@@ -62,6 +62,23 @@ You can also configure ACRA programmatically, or even partially declaratively an
     }
 ```
 
+## Configuring ACRA - where ContentProviders are used
+
+The onCreate method of a ContentProvider, is called before the application class's onCreate method, and therefore before ACRA has been initialised. Trying to use ACRA reporting from the content provider would then generate the following error message
+
+**java.lang.IllegalStateException: Cannot access ErrorReporter before ACRA#init**
+
+This can be resolved by moving the ACRA init method call within the application class as follows 
+
+```java
+   @Override
+   protected void attachBaseContext(Context base) {
+       super.attachBaseContext(base);
+
+       ACRA.init(this);
+       // some of your own operations before content provider will launch
+   }
+```
 
 # Update AndroidManifest
 
@@ -103,5 +120,4 @@ If any of your senders require internet permission to deliver reports then add t
 
 > Please note that depending on the backend you selected, some additional parameters may be required. Please refer to
 > the backend documentation.
-
 
