@@ -1,5 +1,6 @@
-## ACRA-4.8. (Not Yet Released)
+## ACRA-4.8.3 (Not Yet Released)
 * https://github.com/ACRA/acra/pull/373 AAR Proguard rules leave ReportSender implementations unobfuscated/unoptimised
+* https://github.com/ACRA/acra/pull/388 Instead of KeyStore pass a KeyStoreFactory around.
 
 ## ACRA-4.8.2 (16-FEB-2016)
 * https://github.com/ACRA/acra/issues/366 Fix for NPE on ConfigurationBuilder.build() when there is no ReportCrashes annotation on Application.
