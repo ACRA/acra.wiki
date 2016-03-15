@@ -1,5 +1,6 @@
 ## ACRA-4.8.3 (Not Yet Released)
 * https://github.com/ACRA/acra/pull/373 AAR Proguard rules leave ReportSender implementations unobfuscated/unoptimised
+* https://github.com/ACRA/acra/issues/372 Keep ReportSenderFactory constructors.
 * https://github.com/ACRA/acra/pull/388 Instead of KeyStore pass a KeyStoreFactory around.
 
 ## ACRA-4.8.2 (16-FEB-2016)
