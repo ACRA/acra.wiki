@@ -1,3 +1,6 @@
+## ACRA-4.8.4 (16-MAR-2016)
+https://github.com/ACRA/acra/pull/401 Fixed NPE sending HTTPS when a KeyStoreFactory is not defined.
+
 ## ACRA-4.8.3 (16-MAR-2016)
 * https://github.com/ACRA/acra/pull/373 Added Proguard rule to keep ReportSenderFactory constructors.
 * https://github.com/ACRA/acra/pull/388 Instead of KeyStore pass a KeyStoreFactory around.
