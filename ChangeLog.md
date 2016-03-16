@@ -1,6 +1,5 @@
-## ACRA-4.8.3 (Not Yet Released)
-* https://github.com/ACRA/acra/pull/373 AAR Proguard rules leave ReportSender implementations unobfuscated/unoptimised
-* https://github.com/ACRA/acra/issues/372 Keep ReportSenderFactory constructors.
+## ACRA-4.8.3 (16-MAR-2016)
+* https://github.com/ACRA/acra/pull/373 Added Proguard rule to keep ReportSenderFactory constructors.
 * https://github.com/ACRA/acra/pull/388 Instead of KeyStore pass a KeyStoreFactory around.
 * https://github.com/ACRA/acra/pull/399 Removing ability to configure reports to NOT send at shutdown.
 
