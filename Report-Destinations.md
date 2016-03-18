@@ -136,12 +136,22 @@ _Syntax for ACRA 4.8+:_
 ```java
 public class YourOwnSender implements ReportSender {
 
-    // NB requires a no arg constructor.
+    ...
 
     @Override
     public void send(Context context, CrashReportData report) throws ReportSenderException {
         // Iterate over the CrashReportData instance and do whatever
         // you need with each pair of ReportField key / String value
+    }
+}
+
+public class YourOwnSenderfactory implements ReportSenderFactory {
+
+    // NB requires a no arg constructor.
+
+    public ReportSender create(Context context, ACRAConfiguration config) {
+        ...
+        return new YourOwnSender(someConfigPerhaps);
     }
 }
 ```
@@ -167,12 +177,12 @@ Once your sender has been created, you have to declare it to ACRA.
 
 _ACRA 4.8+ instructions:_
 
-You can either declare your ReportSender(s)  via the `reportSenderFactoryClasses` attribute of the `ReportCrashes` annotation. This is the recommended approach.
+You can either declare your ReportSenderFactory classes  via the `reportSenderFactoryClasses` attribute of the `ReportCrashes` annotation. This is the recommended approach.
 
 ```java
 @ReportCrashes{
    ...
-   reportSenderFactoryClasses = {your.funky.ReportSender.class, other.funky.ReportSender.class} 
+   reportSenderFactoryClasses = {your.funky.ReportSenderFactory.class, other.funky.ReportSenderFactory.class} 
 }
 public class YourApplication extends Application {
    ...
