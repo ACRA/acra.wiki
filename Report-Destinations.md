@@ -175,11 +175,7 @@ You can either declare your ReportSender(s)  via the `reportSenderFactoryClasses
    reportSenderFactoryClasses = {your.funky.ReportSender.class, other.funky.ReportSender.class} 
 }
 public class YourApplication extends Application {
-    @Override
-    public void onCreate() {
-        ACRA.init(this);
-        super.onCreate();
-    }
+   ...
 }
 ```
 
@@ -190,14 +186,19 @@ Or configure them programmatically **BEFORE** calling `ACRA.init()`.
 }
 public class YourApplication extends Application {
     @Override
-    public void onCreate() {
-        final ACRAConfiguration config = new ACRAConfigurationFactory().create(this);
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
 
-        final Class[] myReportSenderClasses = ...
-        config.setReportSenderFactoryClasses(myReportSenderClasses)
+        final Class<? extends ReportSenderFactory>[] myReportSenderFactoryClasses = ...
 
+        // Create an ConfigurationBuilder. It is prepopulated with values specified via annotation.
+        // Set the ReportSenderfactories on it and create an ACRAConfiguration
+        final ACRAConfiguration config = new ConfigurationBuilder(this)
+            .setReportSenderFactoryClasses(myReportSenderFactoryClasses)
+            .build();
+
+        // Initialise ACRA
         ACRA.init(this, config);
-        super.onCreate();
     }
 }
 ```
