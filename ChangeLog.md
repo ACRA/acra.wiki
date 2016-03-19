@@ -1,3 +1,6 @@
+## ACRA-4.8.6 (Unreleased)
+* https://github.com/ACRA/acra/pull/407 Updating to Android Support library 23.2.1
+
 ## ACRA-4.8.5 (17-MAR-2016)
 * https://github.com/ACRA/acra/pull/401 Fix NPE sending HTTPS when a KeyStoreFactory is not defined.
 * https://github.com/ACRA/acra/pull/403 Fix TrustManagerFactory not initialized when no KeyStore provided.
