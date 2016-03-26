@@ -93,6 +93,8 @@ NB the **android:process** ensures that the service runs in the *:acra* process.
 
 **NB if you are starting services or other tasks in `Application.onCreate`, you should test to see if the current process is the `:acra` process. If it is then you probably don't want to start your service.**
 
+In ACRA 4.8.6+ you can do that via `ACRA.isACRASenderServiceProcess(Application)`, in prior versions you will need to check the name of the process yourself.
+
 ## Declaring the `internet` permission
 
 If any of your senders require internet permission to deliver reports then add that to the manifest. NB if you have specified a target URL then you will be using the HttpSender and will **require** the internet permission.
