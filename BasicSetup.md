@@ -91,6 +91,7 @@ Otherwise you will also need to configure a service that will send the reports. 
 ```
 NB the **android:process** ensures that the service runs in the *:acra* process. The intent is that that process is different from the default process for your application to ensure that the reports can be sent even though your app will be in shutdown mode if it has crashed.
 
+**NB if you are starting services or other tasks in `Application.onCreate`, you should test to see if the current process is the `:acra` process. If it is then you probably don't want to start your service.**
 
 ## Declaring the `internet` permission
 
