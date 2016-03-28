@@ -10,7 +10,7 @@ When a crash occurs, you can choose and configure 4 different ways of interactin
   * Silent (default): ACRA actions are not visible. The crash report is sent and then the default android crash system does its job (Force Close dialog)
   * Toast: When the crash occurs, ACRA displays a [toast](http://developer.android.com/intl/fr/guide/topics/ui/notifiers/toasts.html) and simultaneously sends the report.
   * Notification: An optional toast is displayed on application crash, but the report is not sent immediately. A status bar notification is published warning the user that he should send a report. When selected, the notification displays a dialog asking for the authorization to send the report, with an optional user comment.
-  * Dialog: **since 4.3.0b1**, allows to display a crash dialog without the need of a status bar notification. 
+  * Dialog: allows display of a crash dialog without the need of a status bar notification. 
 
 This tutorial will guide you through installing ACRA in your application project.
 
