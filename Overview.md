@@ -1,6 +1,5 @@
 ACRA allows your Android application to send Crash Reports to various destinations:
 
-  * **Deprecated** - a Google Docs spreadsheet (default and original behavior) - [please read this notice beforehand](Notice-on-Google-Form-Spreadsheet-usage)
   * your own server-side HTTP POST script
   * [various existing backends](Backends)
   * any other possible destination by implementing your own report sender
