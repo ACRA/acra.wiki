@@ -11,7 +11,7 @@ Apply the configuration to your Application class.
 **Creating an Application class**
   * Create a new class in your package root.
   * Give it a name like: `MyApplication`, make it extend `android.app.Application`
-  * Update the `application1 element in your AndroidManifest to reference the new class.
+  * Update the `application` element in your AndroidManifest to reference the new class.
 
 ## Configuring ACRA - Declaratively
 
