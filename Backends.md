@@ -51,6 +51,7 @@ We did not test any of the following backends. Some are in early development sta
 * [BrokenOpenApp](http://www.brokenopenapp.org/2015/05/24/first-post.html), a multi-project and user Symfony2 app with ProGuard support seeks testers
 * The [Simplest PHP ACRA backend](https://gist.github.com/KevinGaudin/5560305) - 10 lines of code to just write each received report to a
   single file.
+* [ACRAViz](https://github.com/vaibhavpandeyvpz/acraviz) Open-source, Silex/Doctrine powered backend for visualizing crash reports from ACRA library for Android.
 * [Medialoha](http://www.medialoha.net/) are developing their own opensource backendn [MAB-LAB](http://medialoha.net/index.php/fr/menu-mablab-fr). Source will be [available on GitHub](https://github.com/Medialoha/MAB-LAB) soon.
 * [Marvinlabs](http://www.marvinlabs.com/) are developing their own opensource backend, [acra-server](https://github.com/marvinlabs/acra-server) [a demo server is available](http://acra-server-demo.marvinlabs.com/dashboard) to let you discover its features. 
 * [CrashReportsViewer](https://github.com/BenoitDuffez/crashreportsviewer) opensource PHP backend by [Benoit Duffez](https://plus.google.com/108948613775343769413)
