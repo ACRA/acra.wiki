@@ -3,6 +3,7 @@
 * https://github.com/ACRA/acra/pull/411 Exposing ACRA.isACRASenderServiceProcess()
 * https://github.com/ACRA/acra/pull/412 Only start SenderService on startup IF there are approved reports to send.
 * https://github.com/ACRA/acra/pull/413 Hardened construction of BaseCrashReportDialog so that automated test robots can't use it to break an app.
+* https://github.com/ACRA/acra/pull/425 Fix potential NPE getting process name.
 
 ## ACRA-4.8.5 (17-MAR-2016)
 * https://github.com/ACRA/acra/pull/401 Fix NPE sending HTTPS when a KeyStoreFactory is not defined.
