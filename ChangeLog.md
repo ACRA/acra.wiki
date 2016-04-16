@@ -5,6 +5,7 @@
 * https://github.com/ACRA/acra/pull/413 Hardened construction of BaseCrashReportDialog so that automated test robots can't use it to break an app.
 * https://github.com/ACRA/acra/pull/425 Fix potential NPE getting process name.
 * https://github.com/ACRA/acra/pull/427 More robust implementation of getProcessName.
+* https://github.com/ACRA/acra/pull/436 Set the theme for the Notification dialog using the `resDialogTheme` attribute or config method.
 
 ## ACRA-4.8.5 (17-MAR-2016)
 * https://github.com/ACRA/acra/pull/401 Fix NPE sending HTTPS when a KeyStoreFactory is not defined.
