@@ -1,4 +1,4 @@
-## ACRA-4.8.6 (Unreleased)
+## ACRA-4.9.0 (Unreleased)
 * https://github.com/ACRA/acra/pull/407 Updating to Android Support library 23.2.1
 * https://github.com/ACRA/acra/pull/411 Exposing ACRA.isACRASenderServiceProcess()
 * https://github.com/ACRA/acra/pull/412 Only start SenderService on startup IF there are approved reports to send.
