@@ -9,7 +9,6 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 
 - [Introduction](AdvancedUsage#introduction)
 - [Contents](AdvancedUsage#contents)
-- [Integrating as a dependency with Maven or Gradle](AdvancedUsage#integrating-as-a-dependency-with-maven-or-gradle)
 - [User Interaction](AdvancedUsage#user-interaction)
 	- [Toast notification](AdvancedUsage#toast-notification)
 	- [Dialog](AdvancedUsage#dialog)
@@ -43,30 +42,6 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 - [Catching Application Not Responding Errors (ANR)](AdvancedUsage#catching-application-not-responding-errors-anr)
 - [Catching Native Code Errors](AdvancedUsage#catching-native-code-errors)
 - [Deprecated code at new versions](AdvancedUsage#deprecated)
-
-## Integrating as a dependency with Maven or Gradle
-
-ACRA is available on Maven central and can, as such, easily be integrated as a dependency of your project using the usual dependency management of your favorite build system.
-
-### Maven
-
-```
-<dependency>
-  <groupId>ch.acra</groupId>
-  <artifactId>acra</artifactId>
-  <version>4.6.2</version>
-  <type>aar</type>
-</dependency>
-```
-
-### Gradle
-
-```
-dependencies {
-    ... your other dependencies...
-    compile 'ch.acra:acra:4.6.2'
-}
-```
 
 ## User Interaction
 
