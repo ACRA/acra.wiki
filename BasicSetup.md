@@ -3,7 +3,9 @@ Step by step installation of the ACRA library in an existing application project
   * Configure your Application class either declaratively (recommended) or programmatically.
   * Update your AndroidManifest
 
-# Add the dependeny
+# Add the dependency
+
+ACRA is available on Maven central and can, as such, easily be integrated as a dependency of your project using the usual dependency management of your favorite build system.
 
 **Maven**
 ```xml
