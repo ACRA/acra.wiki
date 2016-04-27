@@ -2,7 +2,7 @@
 * https://github.com/ACRA/acra/pull/407 Updating to Android Support library 23.2.1
 * https://github.com/ACRA/acra/pull/411 Exposing ACRA.isACRASenderServiceProcess()
 * https://github.com/ACRA/acra/pull/412 Only start SenderService on startup IF there are approved reports to send.
-* https://github.com/ACRA/acra/pull/413 Hardened construction of BaseCrashReportDialog so that automated test robots can't use it to break an app.
+* https://github.com/ACRA/acra/pull/413 Hardened construction of BaseCrashReportDialog so that automated test robots can't use it to break an app. **NB Breaking change:** override `init` instead of `onCreate` in subclasses.
 * https://github.com/ACRA/acra/pull/425 Fix potential NPE getting process name.
 * https://github.com/ACRA/acra/pull/427 More robust implementation of getProcessName.
 * https://github.com/ACRA/acra/pull/436 Set the theme for the Notification dialog using the `resDialogTheme` attribute or config method.
