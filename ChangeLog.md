@@ -7,6 +7,7 @@
 * https://github.com/ACRA/acra/pull/427 More robust implementation of getProcessName.
 * https://github.com/ACRA/acra/pull/436 Set the theme for the Notification dialog using the `resDialogTheme` attribute or config method.
 * https://github.com/ACRA/acra/pull/432 **NB Breaking change** Configure KeyStore using a KeyStoreFactory class instead of a KeyStoreFactory instance so KeyStoreFactory classes don't have to be serializable. 
+* https://github.com/ACRA/acra/pull/440 UserAgent for HTTP reports changed from "Android" to "Android ACRA <versionNr>"
 
 ## ACRA-4.8.5 (17-MAR-2016)
 * https://github.com/ACRA/acra/pull/401 Fix NPE sending HTTPS when a KeyStoreFactory is not defined.
