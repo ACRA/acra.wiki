@@ -3,6 +3,23 @@ Step by step installation of the ACRA library in an existing application project
   * Configure your Application class either declaratively (recommended) or programmatically.
   * Update your AndroidManifest
 
+# Add the dependeny
+
+**Maven**
+```xml
+<dependency> 
+    <groupId>ch.acra</groupId> 
+    <artifactId>acra</artifactId> 
+    <version>4.8.5</version> 
+    <type>aar</type> 
+</dependency>
+```
+
+**Gradle**
+```groovy
+compile 'ch.acra:acra:4.8.5'
+```
+
 # Configure your Application class
 
 If you don't already have an Application class, then create one. 
@@ -10,7 +27,7 @@ Apply the configuration to your Application class.
 
 **Creating an Application class**
   * Create a new class in your package root.
-  * Give it a name like: `MyApplication`, make it extend `android.app.Application`
+  * Give it a name like: `MyApplication` extending from `android.app.Application` (or another subclass of that)
   * Update the `application` element in your AndroidManifest to reference the new class.
 
 ## Configuring ACRA - Declaratively
@@ -66,7 +83,7 @@ You can also configure ACRA programmatically, or even partially declaratively an
 
 **NB if you are starting services or other tasks in `Application.onCreate`, you should test to see if the current process is the `:acra` process. If it is then you probably don't want to start your service.**
 
-In ACRA 4.8.6+ you can do that via `ACRA.isACRASenderServiceProcess(Application)`, in prior versions you will need to check the name of the process yourself.
+In ACRA 4.9.0+ you can do that via `ACRA.isACRASenderServiceProcess(Application)`, in prior versions you will need to check the name of the process yourself.
 
 # Update AndroidManifest
 
@@ -87,7 +104,7 @@ Edit `AndroidManifest.xml`, it will have an `application` element. You need to c
 If any of your senders require internet permission to deliver reports then add that to the manifest. NB if you have specified a target URL then you will be using the HttpSender and will **require** the internet permission.
 
 ```xml
-<uses-permission android:name="android.permission.INTERNET"></uses-permission>
+<uses-permission android:name="android.permission.INTERNET"/>
 ```
 
 > Please note that depending on the backend you selected, some additional parameters may be required. Please refer to
