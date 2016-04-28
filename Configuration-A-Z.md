@@ -4,8 +4,21 @@ _**IN WORK**_
 
 **Table of Contents**
 
+- [additionalDropBoxTags](Configuration-A-Z#additionaldropboxtags)
+- [additionalSharedPreferences](Configuration-A-Z#additionalsharedpreferences)
+- [alsoReportToAndroidFramework](Configuration-A-Z#alsoreporttoandroidframework)
+- [connectionTimeout](Configuration-A-Z#connectiontimeout)
+- [customReportContent](Configuration-A-Z#customreportcontent)
+- [deleteOldUnsentReportsOnApplicationStart](Configuration-A-Z#deleteoldunsentreportsonapplicationstart)
+- [deleteUnapprovedReportsOnApplicationStart](Configuration-A-Z#deleteunapprovedreportsonapplicationstart)
+- [dropboxCollectionMinutes](Configuration-A-Z#dropboxcollectionminutes)
 - [formUri](Configuration-A-Z#formuri)
+- [formUriBasicAuthLogin](Configuration-A-Z#formuribasicauthlogin)
+- [formUriBasicAuthPassword](Configuration-A-Z#formuribasicauthpassword)
 - [includeDropBoxSystemTags](Configuration-A-Z#includedropboxsystemtags)
+- [logcatArguments](Configuration-A-Z#logcatarguments)
+- [logcatFilterByPid](Configuration-A-Z#logcatfilterbypid)
+- [mailTo](Configuration-A-Z#mailto)
 - [mode](Configuration-A-Z#mode)
 - [resDialogCommentPrompt](Configuration-A-Z#resdialogcommentprompt)
 - [resDialogEmailPrompt](Configuration-A-Z#resdialogemailprompt)
@@ -23,6 +36,7 @@ _**IN WORK**_
 - [resToastText](Configuration-A-Z#restoasttext)
 - [sharedPreferencesName](Configuration-A-Z#sharedpreferencesname)
 - [sharedPreferencesMode](Configuration-A-Z#sharedpreferencesmode)
+- [socketTimeout](Configuration-A-Z#sockettimeout)
 
 ## formUri
 
@@ -243,4 +257,143 @@ If not provided, defaults to `false`.
 
 See also [DropBoxManager](AdvancedUsage#adding-dropboxmanager-events-to-your-reports)
 
-Equivalent `ConfigurationBuilder.setSharedPreferencesMode`
+Equivalent `ConfigurationBuilder.setIncludeDropboxSystemTags`
+
+## additionalDropBoxTags
+
+Array of tags that you want to be fetched when collecting DropBox entries.
+
+See also [DropBoxManager](AdvancedUsage#adding-dropboxmanager-events-to-your-reports)
+
+Equivalent `ConfigurationBuilder.setAdditionalDropBoxTags`
+
+## dropboxCollectionMinutes
+
+Number of minutes to look back when collecting events from DropBoxManager.
+
+If not provided, defaults to 5 minutes.
+
+See also [DropBoxManager](AdvancedUsage#adding-dropboxmanager-events-to-your-reports)
+
+Equivalent `ConfigurationBuilder.setDropboxCollectionMinutes`
+
+## logcatArguments
+
+Arguments to be passed to the logcat command line. 
+
+If not provided, defaults to { "-t", "100", "-v", "time" }.
+
+Do not include -b arguments for buffer selection, include ``ReportField.EVENTSLOG` and `ReportField.RADIOLOG` in `customReportContent` to activate alternative logcat buffers reporting. They will use the same other arguments as those provided here.
+
+Equivalent `ConfigurationBuilder.setLogcatArguments`
+
+## formUriBasicAuthLogin
+
+Use **only** with `formUri` and `formUriBasicAuthPassword`.
+
+Specifies a username for basic HTTP authentication. 
+
+See also [Authentication](Report-Destinations#sending-reports-to-your-own-self-hosted-script)
+
+Equivalent `ConfigurationBuilder.setFormUriBasicAuthLogin`
+
+## formUriBasicAuthPassword
+
+Use **only** with `formUri` and `formUriBasicAuthLogin`.
+
+Specifies a username for basic HTTP authentication. 
+
+See also [Authentication](Report-Destinations#sending-reports-to-your-own-self-hosted-script)
+
+Equivalent `ConfigurationBuilder.setFormUriBasicAuthPassword`
+
+## customReportContent
+
+See [Report Content](AdvancedUsage#choosing-which-fields-to-be-included-in-reports)
+
+Equivalent `ConfigurationBuilder.setCustomReportContent`
+
+To toggle single fields use `ConfigurationBuilder.setReportField`.
+
+## mailTo
+
+Add your crash reports mailbox here if you want to send reports via email. This allows to get rid of the `INTERNET` permission.
+
+Note that email mode uses different default Report Content.
+
+See also [Sending by Email](Report-Destinations#sending-reports-by-email)
+
+Equivalent `ConfigurationBuilder.setMailTo`
+
+## deleteUnapprovedReportsOnApplicationStart
+
+Controls whether unapproved reports are deleted on application start or not.
+
+If not provided, defaults to `true`.
+
+Silent and Toast reports are automatically approved.
+Dialog and Notification reports required explicit approval by the user before they are sent.
+On application restart the user is prompted with approval for any unsent reports.
+So you generally don't want to accumulate unapproved reports, otherwise you will prompt them multiple times.
+
+If this is set to true then all unapproved reports bar one will be deleted on application start.
+The last report is always retained because that is the report that probably just happened.
+
+If set to false then on restart the user will be prompted with approval for each unapproved report.
+
+Equivalent `ConfigurationBuilder.setDeleteUnapprovedReportsOnApplicationStart`
+
+## deleteOldUnsentReportsOnApplicationStart
+
+This property can be used to determine whether old (out of date) reports should be sent or not.
+Reports are considered old if the application has been updated since the last run.
+
+If not provided, defaults to `true`.
+
+Equivalent `ConfigurationBuilder.setDeleteOldUnsentReportsOnApplicationStart`
+
+## connectionTimeout
+
+Value in milliseconds for timeout attempting to connect to a network.
+
+If not provided, defaults to 5 seconds.
+
+Equivalent `ConfigurationBuilder.setConnectionTimeout`
+
+## socketTimeout
+
+Value in milliseconds for timeout receiving a response to a network request.
+
+If the request is retried due to timeout, the socketTimeout will double before retrying the request.
+
+If not provided, defaults to 8 seconds.
+
+Equivalent `ConfigurationBuilder.setSocketTimeout`
+
+## alsoReportToAndroidFramework
+
+Set this to true if you prefer displaying the native force close dialog after the ACRA is done.
+
+Recommended: Keep this set to false if using `ReportingInteractionMode.DIALOG`.
+
+If not provided, defaults to `false`.
+
+Equivalent `ConfigurationBuilder.setAlsoReportToAndroidFramework`
+
+## additionalSharedPreferences
+
+Add here your `SharedPreferences` identifier Strings if you use others than your application's default. They will be added to the `ReportField.SHARED_PREFERENCES` field.
+
+See also [Custom SharedPreferences](AdvancedUsage#adding-custom-sharedpreferences-names)
+
+Equivalent `ConfigurationBuilder.setAdditionalSharedPreferences`
+
+## logcatFilterByPid
+
+Set this to true if you want to include only logcat lines related to your Application process.
+
+If not provided, defaults to `false`.
+
+See also [Logcat](AdvancedUsage#adding-logcat-eventlog-or-radiolog-extracts-to-reports)
+
+Equivalent `ConfigurationBuilder.setLogcatFilterByPid`
