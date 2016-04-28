@@ -1,4 +1,5 @@
 ## ACRA-4.9.0 (Unreleased)
+**NB there are API changes in this release which may require code changes IF you are configuring ACRA programmatically**
 * https://github.com/ACRA/acra/pull/407 Updating to Android Support library 23.2.1
 * https://github.com/ACRA/acra/pull/411 Exposing ACRA.isACRASenderServiceProcess()
 * https://github.com/ACRA/acra/pull/412 Only start SenderService on startup IF there are approved reports to send.
@@ -9,6 +10,7 @@
 * https://github.com/ACRA/acra/pull/432 **NB Breaking change** Configure KeyStore using a KeyStoreFactory class instead of a KeyStoreFactory instance so KeyStoreFactory classes don't have to be serializable. 
 * https://github.com/ACRA/acra/pull/440 UserAgent for HTTP reports changed from "Android" to "Android ACRA <versionNr>"
 * https://github.com/ACRA/acra/pull/439 **NB Breaking change** ACRAConfig is now `final`. Ie all setters have been removed. Configuration should be done via annotations or (if programmatic) via the `ConfigurationBuilder`.
+* https://github.com/ACRA/acra/pull/438 Renamed `ACRAConfirguqation.forceCloseDialogAfterToast()` to `ACRAConfiguration.alsoReportToAndroidFramework()` for better clarity n behaviour.
 
 ## ACRA-4.8.5 (17-MAR-2016)
 * https://github.com/ACRA/acra/pull/401 Fix NPE sending HTTPS when a KeyStoreFactory is not defined.
