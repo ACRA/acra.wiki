@@ -580,6 +580,8 @@ pulic class MyKeyStoreFactory extends BaseKeyStoreFactory {// or KeyStoreFactory
     ...
 }
 ```
+Alternatively you can use the `certificatePath`, `resCertificate` and `certificateType` configuration options to use one of ACRAs default KeyStoreFactories.
+
 ## Catching Application Not Responding errors (ANR)
 
 ACRA has no integrated system to monitor your app and send reports when it's not responding.
