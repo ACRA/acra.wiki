@@ -78,7 +78,6 @@ values to your resources.
 ```java
 @ReportsCrashes(formUri = "http://yourserver.com/yourscript",
                 mode = ReportingInteractionMode.TOAST,
-                forceCloseDialogAfterToast = false, // optional, default false
                 resToastText = R.string.crash_toast_text)
 public class MyApplication extends Application {
 ...
@@ -88,11 +87,6 @@ In your `strings.xml` :
 ```xml
 <string name="crash_toast_text">Ooooops ! I crashed, but a report has been sent to my developer to help fix the issue !</string>
 ```
-
-The `forceCloseDialogAfterToast` option allows you to choose to display the Android native Force Close Dialog. Default
-is false to avoid warning users twice about a single issue, but your opinion about this may differ so the choice is
-yours.
-
 
 ### Dialog
 **Since 4.3.0b1**
@@ -108,9 +102,9 @@ it is more user friendly.
                 resDialogIcon = android.R.drawable.ic_dialog_info, //optional. default is a warning sign
                 resDialogTitle = R.string.crash_dialog_title, // optional. default is your application name
                 resDialogCommentPrompt = R.string.crash_dialog_comment_prompt, // optional. When defined, adds a user text field input with this text resource as a label
-                resDialogTheme = R.style.crash_dialog_theme, //optional. default is Theme.Dialog
                 resDialogEmailPrompt = R.string.crash_user_email_label, // optional. When defined, adds a user email text entry with this text resource as label. The email address will be populated from SharedPreferences and will be provided as an ACRA field if configured.
                 resDialogOkToast = R.string.crash_dialog_ok_toast // optional. displays a Toast message when the user accepts to send a report.
+                resDialogTheme = R.style.AppTheme_Dialog, //optional. default is Theme.Dialog
                 )
 public class MyApplication extends Application {
 ...
@@ -129,40 +123,12 @@ In your `strings.xml`:
 <string name="crash_dialog_ok_toast">Thank you !</string>
 ```
 
-In your `AndroidManifest.xml`:
-
-```xml
-<application ...>
-
-    ....
-
-    <activity android:name="org.acra.CrashReportDialog"
-        android:theme="@style/Theme.Dialog"
-        android:process=":error_report"
-        android:launchMode="singleInstance"
-        android:excludeFromRecents="true"
-        android:finishOnTaskLaunch="true" />
-
-    ....
-
-</application>
-```
-NB ```process=":error_report"``` is required in order to raise a dialog from a background thread.
-
 In your res/values/styles.xml:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     ....
-  <style name="Theme.Dialog" parent="@android:style/Theme.Dialog" />
-</resources>
-```
-In your res/values-v14/styles.xml:
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    ....
-  <style name="Theme.Dialog" parent="@android:style/Theme.DeviceDefault.Dialog" />
+  <style name="AppTheme.Dialog" parent="Theme.AppCompat" /> //example, for use with support-v7
 </resources>
 ```
 
@@ -555,6 +521,7 @@ Every `@ReportsCrashes` parameter can also be set on runtime. This was needed si
 Projects could not be used with ACRA due to their resources identifiers not being final fields anymore. Some advanced
 developers also needed to adjust ACRA parameters depending on user choices or when enablig special debug modes.
 
+**Until 4.9.0**
 The method `ACRA.getConfig()` returns an `ACRAConfiguration` object which provides a setter for each `@ReportsCrashes`
 configuration item.
 
@@ -562,38 +529,57 @@ You can even use `ACRA.getNewDefaultConfig(Application)` to create a new configu
 values + values set in your annotation parameters, modify some values, keep the object in memory for later use, and set
 it to `ACRA.setConfig(ACRAConfiguration)` when needed.
 
+**Current**
+ACRA can be configured using a `ConfigurationBuilder` which then has to be passed to `ACRA.init`.
+
 ### Configuring a KeyStore
 
 _For 4.7 and before_
-
-    @ReportCrashes{
+```java
+@ReportCrashes{
+    ...
+}
+public class MyApp {
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        final KeyStore keyStore = ..
+        final ACRAConfiguration config = ACRA.getNewDefaultConfig(this);
+        config.setKeyStore(keyStore);
+        ACRA.init(this, config);
+    }
+}
+```
+_For 4.8_
+```java
+@ReportCrashes{
+    ...
+}
+public class MyApp {
+    protected void attachBaseContext(Context base) {
+         super.attachBaseContext(base);
+        final KeyStore keyStore = ..
+        final ACRAConfiguration config = new ConfigurationBuilder()
+            .setKeyStore(keyStore)
+            .build();
+        ACRA.init(this, config);
+    }
+}
+```
+_For 4.9_
+```java
+@ReportCrashes{
+    keyStoreFactoryClass=MyKeyStoreFactory.class
+    ...
+}
+public class MyApp {
         ...
-    }
-    public class MyApp {
-        public void onCreate(Context ctx) {
-            final KeyStore keyStore = ..
-            final ACRAConfiguration config = ACRA.getNewDefaultConfig(this);
-            config.setKeyStore(keyStore);
-            ACRA.init(this, config);
-        }
-    }
-
-_For 4.8+_
-
-    @ReportCrashes{
-        ...
-    }
-    public class MyApp {
-        public void onCreate(Context ctx) {
-            final KeyStore keyStore = ..
-            final ACRAConfiguration config = new ConfigurationBuilder()
-                .setKeyStore(keyStore)
-                .build();
-            ACRA.init(this, config);
-        }
-    }
-
-
+}
+```
+```java
+pulic class MyKeyStoreFactory extends BaseKeyStoreFactory {// or KeyStoreFactory for more control
+    ...
+}
+```
 ## Catching Application Not Responding errors (ANR)
 
 ACRA has no integrated system to monitor your app and send reports when it's not responding.
