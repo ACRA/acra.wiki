@@ -4,10 +4,10 @@ _**IN WORK**_
 
 **Table of Contents**
 
-- [formUri](Configuration-A-Z#formUri)
+- [formUri](Configuration-A-Z#formuri)
 - [mode](Configuration-A-Z#mode)
-- [resDialogNegativeButtonText](Configuration-A-Z#resDialogNegativeButtonText)
-- [resDialogPositiveButtonText](Configuration-A-Z#resDialogPositiveButtonText)
+- [resDialogNegativeButtonText](Configuration-A-Z#resdialognegativebuttontext)
+- [resDialogPositiveButtonText](Configuration-A-Z#resdialogpositivebuttontext)
 
 ## formUri
 
