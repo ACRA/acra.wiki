@@ -11,7 +11,7 @@
 * https://github.com/ACRA/acra/pull/440 UserAgent for HTTP reports changed from "Android" to "Android ACRA <versionNr>"
 * https://github.com/ACRA/acra/pull/439 **NB Breaking change** ACRAConfig is now `final`. Ie all setters have been removed. Configuration should be done via annotations or (if programmatic) via the `ConfigurationBuilder`.
 * https://github.com/ACRA/acra/pull/438 Renamed `ACRAConfirguqation.forceCloseDialogAfterToast()` to `ACRAConfiguration.alsoReportToAndroidFramework()` for better clarity on behaviour.
-* https://github.com/ACRA/acra/pull/445 Moved checkCrashResources into `ConfigurationBuilder.build()` which nows throws a checked Exception. To mitigate, we have added `ACRA.init()` methods that take COnfigurationBuilder and handle that Exception.
+* https://github.com/ACRA/acra/pull/445 Moved checkCrashResources into `ConfigurationBuilder.build()` which nows throws a checked Exception. To mitigate, we have added `ACRA.init()` methods that take ConfigurationBuilder and handle that Exception.
 
 
 ## ACRA-4.8.5 (17-MAR-2016)
