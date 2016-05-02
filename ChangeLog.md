@@ -1,3 +1,6 @@
+## ACRA-4.9.0-RC-2 (unreleased)
+* https://github.com/ACRA/acra/pull/453 Fix NullPointerException if no reporting mode is set.
+
 ## ACRA-4.9.0-RC-1 (2-MAY-2016)
 **NB there are API changes in this release which may require code changes IF you are configuring ACRA programmatically**
 * https://github.com/ACRA/acra/pull/407 Updating to Android Support library 23.2.1
