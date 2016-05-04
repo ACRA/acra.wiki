@@ -1,5 +1,6 @@
 ## ACRA-4.9.0-RC-2 (unreleased)
 * https://github.com/ACRA/acra/pull/453 Fix NullPointerException if no reporting mode is set.
+* https://github.com/ACRA/acra/pull/457 Fix annotation default mistaken as custom value.
 
 ## ACRA-4.9.0-RC-1 (2-MAY-2016)
 **NB there are API changes in this release which may require code changes IF you are configuring ACRA programmatically**
