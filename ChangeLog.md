@@ -1,6 +1,7 @@
 ## ACRA-4.9.0-RC-2 (unreleased)
 * https://github.com/ACRA/acra/pull/453 Fix NullPointerException if no reporting mode is set.
 * https://github.com/ACRA/acra/pull/457 Fix annotation default mistaken as custom value.
+* https://github.com/ACRA/acra/pull/458 Never return null for BuildConfig class.
 
 ## ACRA-4.9.0-RC-1 (2-MAY-2016)
 **NB there are API changes in this release which may require code changes IF you are configuring ACRA programmatically**
@@ -271,68 +272,4 @@
   * Changed: default behavior in NOTIFICATION mode when notif has been ignored: on next application start do not respawn the notification and delete non approved reports. A config item has been added to enable the old behaviour back.
   * Changed: renamed some report field names which could be confusing (related to android build)
   * New: added a Toast before collecting crash data
-  * New: added 2 fields in reports: application version code (some devs don't always update version name) and phone device ID (IMEI). The latest is retrieved only if permission.READ_PHONE_STATE is granted. This is useful in enterprise apps.
-  * New: added a new configuration field for providing the set of fields which should be included in the mail body. 
-  * New: as requested in Issue 29, first draft of an Email report sender.
-  * New: added 2 parameters (formUriBasicAuthLogin and formUriBasicAuthPassword) to allow BASIC http authentication when using the formUri parameter.
-  * Fixed: Issue 31 - in some rare cases, Context.getFilesDir() can return null (this has been filed in android issues: http://code.google.com/p/android/issues/detail?id=8886). ACRA will now log a Warning and won't throw a NPE.
-  * Replaced usage of Properties with a specific reimplementation based on Harmony Properties source code:
-    * specialization for handling ReportField keys - this is to future exposition of crash report data to ReportSender development
-    * get rid of the stupid date comment in store() which leads to 2 seconds wait
-  * Created a ReportField enum to list all crash data fields. Will be used in ReportSenders
-  * Changed: Added an abstraction layer for Report Senders.
-  * New: Added a DumpSysCollector to retrieve the output of "adb shell dumpsys meminfo &lt;pid&gt;"
-  * Changed: deleteNonSilentReports() changed to deleteNonApprovedReports(): now deletes reports which are neither silent nor approved.
-  * New: added a new 'approved' status to reports which were approved by the user to be sent through the NOTIFICATION mode Dialog. This should allow to avoid issuing a new notification for reports which are still pending because network was not available.
-  * Changed: rewrote a part of the reports sending logic to dissociate user comments storage from the global reports sending loop.
-  * Changed: eliminated an old Bundle which was used to pass configuration items between various classes. Replaced this with a direct exposition of the ReportsCrashes configuration annotation. This should save some (not much) memory.
-  * New: If the application is granted the READ_LOGS permission, reports data include a logcat extract and DropBoxManager events (system tags + developer additional tags).
-
-## ACRA-3.1.2:
-  * Fixed: use https instead of http for GoogleDocs form post
-
-## ACRA-3.1.1:
-  * Fixed: Issue 36 - in SILENT mode, only explicit SILENT exceptions (cast with handleSilentException) were sent on application crash. Standard exception were sent on application restart.
-  * Fixed: Issue 34 - possible NPE when enabling/disabling ACRA with SharedPreferences.
-  * Fixed: Issue 31 - in some rare cases, Context.getFilesDir() can return null (this has been filed in android issues: http://code.google.com/p/android/issues/detail?id=8886). ACRA will now log a Warning and won't throw a NPE.
-
-## ACRA-3.1.0: (no changes from 3.1.0-RC1)
-
-## ACRA-3.1.0-RC1:
-  * Changed: (Issue 15) deprecated addCustomData(), use putCustomData() instead.
-  * New: (Issue 15) added getCustomData() and removeCustomData()
-  * Fixed: associate user comment from dialog to the latest non silent report instead of latest report.
-  * New: (Issue 20) added methods to delete pending silent or non silent reports.
-  * Fixed: handleSilentException() was sending all pending reports. Now sends only pending silent reports. (Issue 16)
-  * Fixed: when several pending reports are present with both silent and non-silent reports, silent reports were sent first. Now send in chronological order.
-  * Fixed: ACRA was logging errors in logcat some specifically caught exceptions which are caused on purpose by ACRA for some android backward compatibility tests.  
-  * Fixed performance issues (Issue 19) in report data collection for 1.X android devices (change of Properties storage method only for these android versions). Overall Report data collection time lowered from more than 4 seconds (8 for 1.X devices) to 1-2 seconds (emulator times).
-  * Fixed: unwanted Toast notification on application start for Silent reports
-
-## ACRA-3.0.0
-  * Fixed an issue on the SharedPreferences listener which could lead to user preferences changes for reports activation state not being applied before a full application restart.
-  * Fixed Issue 10 : sending a report with handleException() or handleSilentException(), the report was sent on the UI Thread. This could lead to application hanging if network conditions were bad.
-  * Addition of 5 fields in the reports:
-    * initial_config: the Configuration on application start
-    * crash_config: the Configuration when the application crashed
-    * display: display specs
-    * user_comment: user comment has now it's own field and is not added in the dev custom data anymore
-    * user_crash_date: the user exact local date/time of the crash (the google doc timestamp is the report reception time, but the transmission might have been delayed from the real crash time)
-  * ACRA Configuration is now based on a `@ReportsCrashes` annotation and not on extending CrashReportingApplication anymore. See `@ReportsCrashes` javadoc for configuration details.
-
-## ACRA-2.1.0
-  * Status Bar Notification / Dialog
-    * Relaunching crashed app from home key recent app shortcut should not display crash report dialog again (Issue 6). You will need to update your manifest to add two attributes to your `CrashReportDialog` `Activity` declaration (`excludeFromRecents` and `finishOnTaskLaunch`):
-```
-    <activity android:name="org.acra.CrashReportDialog"
-        android:theme="@android:style/Theme.Dialog"
-        android:launchMode="singleInstance"
-        android:excludeFromRecents="true"
-        android:finishOnTaskLaunch="true" />
-```
-
-  * Pending on-demand silent notifications (Issue 7). When using ACRA with Toast or Notification mode, sending a silent report with `ErrorReporter.handleSilentException()` could result to a user notification if the silent report could not be sent immediately. There was nothing stored indicating that it was silent so they were processed like any other crash report. This should now be fixed in ACRA 2.1. 
-
-  * Provide a way to override the preferences name for storing `acra.disable` (Issue 4). You can now override `CrashReportingApplication.getACRASharedPreferences()` in your `Application` class and return any `SharedPreferences` object. ACRA will listen to changes on these `SharedPreferences` to detect user enabling/disabling crash reports in your preferences screen. If you don't override the method, the `Application` default `SharedPreferences` are used.
-
-  * Provide a way to let the developers chose to make users *check* a preference *to enable* crash reports (requested in a comment of Issue 4) instead of *checking to disable*. You can now alternatively use the preference name `acra.enable`. It has the opposite effect of `acra.disable`. 
+  * New: added 2 fields in reports: application version code (some devs don't always update
