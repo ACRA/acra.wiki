@@ -1,4 +1,4 @@
-## ACRA-4.9.0-RC-2 (unreleased)
+## ACRA-4.9.0-RC-2 (9-MAY-2016)
 * https://github.com/ACRA/acra/pull/453 Fix NullPointerException if no reporting mode is set.
 * https://github.com/ACRA/acra/pull/457 Fix annotation default mistaken as custom value.
 * https://github.com/ACRA/acra/pull/458 Never return null for BuildConfig class.
