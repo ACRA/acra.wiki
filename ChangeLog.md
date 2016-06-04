@@ -1,4 +1,4 @@
-## ACRA-4.9.0-RC-3 (UNRELEASED)
+## ACRA-4.9.0 (4-JUN-2016)
 * https://github.com/ACRA/acra/pull/460 Discard messages if HTTP 401 or 405 received from server.
 
 ## ACRA-4.9.0-RC-2 (9-MAY-2016)
