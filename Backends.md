@@ -62,6 +62,7 @@ We did not test any of the following backends. Some are in early development sta
 * [pacralyzer](https://github.com/fain182/pacralyzer)
 * [acra php server](https://github.com/Knickedi/acra-php-server)
 * [ACRA PHP Mailer](https://github.com/fassor/acra-php-mailer) simple JSON report receiver which forwards the crash report to an email address
+* [The simplest PHP SQL backend](https://github.com/GamersCave/The-Simplest-ACRA-PHP-SQL-Backend) a simple backend with SQL compability. No installation.
 
 #### Ruby Hosting:
 * [Acracadabra](http://livefront.github.com/acracadabra/) forwards reports to an email address. Allows to receive reports by mail without going through an intent (and user action to send the mail)
