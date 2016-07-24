@@ -32,12 +32,11 @@ Here is a list of solutions we are aware of.
 Their UI is often more polished than Acralyzer and they can provide some more handy features or integration with other
 bug tracking / project management tools.
 
-* [Bugsense](http://www.bugsense.com) - Android, iOS, AppEngine and Windows Phone bug analysis platform
-* [Zubhium](http://www.zubhium.com) - platform dedicated to Android applications beta distribution, crash analytics and users support.
 * [Sentry](https://getsentry.com/welcome/) also released an [ACRA Sender](https://github.com/dz0ny/acra)
 * [Hockeyapp](http://support.hockeyapp.net/kb/client-integration-android/how-to-use-acra-with-hockeyapp) OSX, iOS and Android beta distribution platform and crash reports collection. There is a [more complete sender](https://gist.github.com/antoche/5123357) contributed by [Antoine Bouthors](https://plus.google.com/118220830246810519317)
 * [Bugify](http://www.bugify.com) - commercial PHP bug and issue tracker [published an ACRA sender](https://gist.github.com/mateberlin/5540392)
 * [LogEntries](http://www.vaudaux-ruth.com/android-log-collecting-with-acra-and-logentries), log management service you can eventually use to collect crash reports.
+* [Tracepot](http://www.tracepot.com) - backend made directly for ACRA 
 
 ### Open source solutions
 
