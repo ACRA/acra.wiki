@@ -12,14 +12,14 @@ ACRA is available on Maven central and can, as such, easily be integrated as a d
 <dependency> 
     <groupId>ch.acra</groupId> 
     <artifactId>acra</artifactId> 
-    <version>4.8.5</version> 
+    <version>4.9.0</version> 
     <type>aar</type> 
 </dependency>
 ```
 
 **Gradle**
 ```groovy
-compile 'ch.acra:acra:4.8.5'
+compile 'ch.acra:acra:4.9.0'
 ```
 
 # Configure your Application class
