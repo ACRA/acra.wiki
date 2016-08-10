@@ -131,7 +131,19 @@ In your res/values/styles.xml:
   <style name="AppTheme.Dialog" parent="Theme.AppCompat" /> //example, for use with support-v7
 </resources>
 ```
+### Custom dialog
+You can also make custom dialog for error notification. To create it, copy org.acra.dialog.CrashReportDialog to your custom class like CustomCrashReportDialog, change what you need and call it like 
+`reportDialogClass = CustomCrashReportDialog.class`
+in your @ReportsCrashes settings. You will also have to reference this new activity in your manifest:
+```xml
 
+        <activity
+            android:name=".CustomCrashReportDialog"
+            android:excludeFromRecents="true"
+            android:finishOnTaskLaunch="true"
+            android:launchMode="singleInstance"
+            android:theme="@android:style/Theme.Dialog" />
+```
 ### Status bar notification
 This is a legacy feature, as Dialog mode is generally preferred. However, if you really want to use it, *in addition to the changes in the DIALOG section*, add the following values.
 
