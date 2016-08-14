@@ -531,7 +531,7 @@ ACRA.getErrorReporter().handleSilentException(caughtException);
 
 Every `@ReportsCrashes` parameter can also be set on runtime. This was needed since ADT 17 where Android Library
 Projects could not be used with ACRA due to their resources identifiers not being final fields anymore. Some advanced
-developers also needed to adjust ACRA parameters depending on user choices or when enablig special debug modes.
+developers also needed to adjust ACRA parameters depending on user choices or when enabling special debug modes.
 
 **Until 4.9.0**
 The method `ACRA.getConfig()` returns an `ACRAConfiguration` object which provides a setter for each `@ReportsCrashes`
@@ -548,7 +548,7 @@ ACRA can be configured using a `ConfigurationBuilder` which then has to be passe
 
 _For 4.7 and before_
 ```java
-@ReportCrashes{
+@ReportsCrashes{
     ...
 }
 public class MyApp {
@@ -563,7 +563,7 @@ public class MyApp {
 ```
 _For 4.8_
 ```java
-@ReportCrashes{
+@ReportsCrashes{
     ...
 }
 public class MyApp {
@@ -579,7 +579,7 @@ public class MyApp {
 ```
 _For 4.9_
 ```java
-@ReportCrashes{
+@ReportsCrashes{
     keyStoreFactoryClass=MyKeyStoreFactory.class
     ...
 }
@@ -588,7 +588,7 @@ public class MyApp {
 }
 ```
 ```java
-pulic class MyKeyStoreFactory extends BaseKeyStoreFactory {// or KeyStoreFactory for more control
+public class MyKeyStoreFactory extends BaseKeyStoreFactory {// or KeyStoreFactory for more control
     ...
 }
 ```
