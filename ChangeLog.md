@@ -2,6 +2,7 @@
 * https://github.com/ACRA/acra/pull/465 Cleanup last Activity from UI thread.
 * https://github.com/ACRA/acra/pull/462 Added RetryPolicy.
 * https://github.com/ACRA/acra/pull/506 Added applicationLogFileDir to allow specification of relative application log paths.
+* https://github.com/ACRA/acra/pull/509 Don't ship Jar as part of the release. ACRA needs to be referenced as an AAR.
 
 ## ACRA-4.9.0 (4-JUN-2016)
 * https://github.com/ACRA/acra/pull/460 Discard messages if HTTP 401 or 405 received from server.
