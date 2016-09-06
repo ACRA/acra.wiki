@@ -6,6 +6,7 @@
 * https://github.com/ACRA/acra/pull/501 Handling null intent on SenderService restart.
 * https://github.com/ACRA/acra/pull/504 Simplified logcat collector.
 * https://github.com/ACRA/acra/pull/496 Simplified Collectors.
+* https://github.com/ACRA/acra/pull/495 Better handling of application end when a debugger is attached.
 
 ## ACRA-4.9.0 (4-JUN-2016)
 * https://github.com/ACRA/acra/pull/460 Discard messages if HTTP 401 or 405 received from server.
