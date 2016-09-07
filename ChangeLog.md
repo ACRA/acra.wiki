@@ -9,6 +9,7 @@
 * https://github.com/ACRA/acra/pull/495 Better handling of application end when a debugger is attached.
 * https://github.com/ACRA/acra/pull/488 Make BaseCrashReportDialog extend FragmentActivity to increase its versatility
 * https://github.com/ACRA/acra/pull/487 Add a preInit() method to BaseCrashReportDialog for e.g. AppCompatDelegate setup
+* https://github.com/ACRA/acra/pull/511 Using AppCompat classes where appropriate.
 
 ## ACRA-4.9.0 (4-JUN-2016)
 * https://github.com/ACRA/acra/pull/460 Discard messages if HTTP 401 or 405 received from server.
