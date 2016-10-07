@@ -45,8 +45,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 
 ## User Interaction
 
-The default behavior of ACRA is to send crash reports silently. From the application user point of view, the app has
-crashed with the usual "Force Close" dialog, and that's all. Though, a report has been sent without the user being
+The default behavior of ACRA is to send crash reports silently. From the application user point of view, the app closes, and that's all. Though, a report has been sent without the user being
 aware of it.
 
 Depending on the state of your application and your concern of your users data plan usage and private data handling,
