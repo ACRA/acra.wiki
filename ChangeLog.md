@@ -1,4 +1,4 @@
-## ACRA-4.9.1 (UNRELEASED)
+## ACRA-4.9.1 (12-OCT-2016)
 * https://github.com/ACRA/acra/pull/465 Cleanup last Activity from UI thread.
 * https://github.com/ACRA/acra/pull/462 Added RetryPolicy.
 * https://github.com/ACRA/acra/pull/506 Added applicationLogFileDir to allow specification of relative application log paths.
