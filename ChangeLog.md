@@ -1,3 +1,6 @@
+## ACRA-4.9.2 (NOT YET RELEASED)
+* https://github.com/ACRA/acra/pull/524 Only attempt to resend error report on HTTP 408 (client timeout) or HTTP 500+ (server error).
+
 ## ACRA-4.9.1 (12-OCT-2016)
 * https://github.com/ACRA/acra/pull/465 Cleanup last Activity from UI thread.
 * https://github.com/ACRA/acra/pull/462 Added RetryPolicy.
