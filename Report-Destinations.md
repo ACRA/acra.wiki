@@ -88,8 +88,7 @@ real goal of the app or the developer.
 To get crash reports without granting `INTERNET` permission, you can use the `mailTo` setting from `@ReportsCrashes`:
 
 ```java
-@ReportsCrashes(formUri = "http://yourserver.com/yourscript",
-                mailTo = "reports@yourdomain.com",
+@ReportsCrashes(mailTo = "reports@yourdomain.com",
                 mode = ReportingInteractionMode.TOAST,
                 resToastText = R.string.crash_toast_text)
 public class MyApplication extends Application {
