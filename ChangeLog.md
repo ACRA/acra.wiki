@@ -1,6 +1,8 @@
 ## ACRA-4.9.2 (NOT YET RELEASED)
 * https://github.com/ACRA/acra/pull/524 Only attempt to resend error report on HTTP 408 (client timeout) or HTTP 500+ (server error).
-* https://github.com/ACRA/acra/pull/526 Fxied order of collections.
+* https://github.com/ACRA/acra/pull/526 & https://github.com/ACRA/acra/pull/535 Fixed order of collections.
+* https://github.com/ACRA/acra/pull/528 Fix a rare runtime error caused by proguard
+* https://github.com/ACRA/acra/pull/523 Switched internal structure to json - May cause breaking changes in classes interacting with CrashReportData, as its superclass was changed.
 
 ## ACRA-4.9.1 (12-OCT-2016)
 * https://github.com/ACRA/acra/pull/465 Cleanup last Activity from UI thread.
