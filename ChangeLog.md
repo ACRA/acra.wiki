@@ -1,4 +1,6 @@
-## ACRA-4.9.2 (NOT YET RELEASED)
+## ACRA-4.9.3 (NOT YET RELEASED)
+
+## ACRA-4.9.2 (7-JAN-2017)
 * https://github.com/ACRA/acra/pull/524 Only attempt to resend error report on HTTP 408 (client timeout) or HTTP 500+ (server error).
 * https://github.com/ACRA/acra/pull/526 & https://github.com/ACRA/acra/pull/535 Fixed order of collections.
 * https://github.com/ACRA/acra/pull/528 Fix a rare runtime error caused by proguard
