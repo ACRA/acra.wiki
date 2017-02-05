@@ -592,7 +592,7 @@ _**Since: 4.2 - Default: Yes**_
   
 
 ## SETTINGS_SYSTEM
-_**Since: 4.0 - Default: Yes**_
+_**Since: 4.0 - Default: Yes (No, since 4.7.0-RC2)**_
 
   System settings.
   
@@ -652,7 +652,7 @@ WINDOW_ANIMATION_SCALE=1.0
 ```
 
 ## SETTINGS_SECURE
-_**Since: 4.0 - Default: Yes**_
+_**Since: 4.0 - Default: Yes (No, since 4.7.0-RC2)**_
 
   Secure settings, applications can't modify them, only the user.
   
@@ -705,7 +705,7 @@ WIFI_WATCHDOG_WATCH_LIST=GoogleGuest
 ```
 
 ## SETTINGS_GLOBAL
-_**Since: 4.5 - Default: Yes**_
+_**Since: 4.5 - Default: Yes (No, since 4.7.0-RC2)**_
 
   Global settings, introduced in Android 4.2.
 
