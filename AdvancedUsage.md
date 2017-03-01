@@ -49,8 +49,8 @@ The default behavior of ACRA is to send crash reports silently. From the applica
 aware of it.
 
 Depending on the state of your application and your concern of your users data plan usage and private data handling,
-you might prefer notifying them that a crash report has been sent, or even ask him the authorization to send one...
-and why not ask him to describe what he was doing during the crash.
+you might prefer notifying them that a crash report has been sent, or even ask them the authorization to send one...
+and why not ask them to describe what they were doing during the crash.
 
 ACRA offers all these options, and allows you to customize your application crash reporting notifications.
 
