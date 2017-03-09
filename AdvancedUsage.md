@@ -42,6 +42,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 - [Catching Application Not Responding Errors (ANR)](AdvancedUsage#catching-application-not-responding-errors-anr)
 - [Catching Native Code Errors](AdvancedUsage#catching-native-code-errors)
 - [Deprecated code at new versions](AdvancedUsage#deprecated)
+- [ACRA with instant run](AdvancedUsage#Instant-run)
 
 ## User Interaction
 
@@ -609,3 +610,23 @@ We currently don't know any stable solution to catch native errors with ACRA.
 **Since 4.6**
 
 ACRA removed `formKey`, this option needs to be removed after version 4.6 at your `@ReportsCrashes` settings.
+
+## Instant run
+
+You can't use instant run with ACRA because ACRA runs in a sepperate process and instant run does not support multiple processes. However there is some way you can use both. You have to disable ACRA for debugging.
+
+Steps:
+
+1. Use `releaseCompile`instead of `compile` for ACRA in your gradle build: `releaseCompile 'ch.acra:acra:X.X.X'`
+
+You probably have some file called `MyApplication` where you initialize ACRA. This is the same class you use in your manifest under you application tag. This file is in `app/src/main/some/path/to/MyApplication.java`
+
+2. Copy this file and paste in `app/src/debug/some/path/to/MyApplication.java` and `app/src/release/some/path/to/MyApplication.java`
+3. Delete `app/src/main/some/path/to/MyApplication.java`
+4. In `app/src/debug/some/path/to/MyApplication.java` remove anything that has to do something with ACRA
+
+Now you can use ACRA in you release builds and use instant run during debug.
+
+
+
+
