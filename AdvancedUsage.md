@@ -619,7 +619,7 @@ Steps:
 
 1. Use `releaseCompile`instead of `compile` for ACRA in your gradle build: `releaseCompile 'ch.acra:acra:X.X.X'`
 
-You probably have some file called `MyApplication` where you initialize ACRA. This is the same class you use in your manifest under you application tag. This file is in `app/src/main/some/path/to/MyApplication.java`
+You probably have some file called `MyApplication` where you initialize ACRA. This is the same class you use in your manifest in your application starttag. This file is in `app/src/main/some/path/to/MyApplication.java`
 
 2. Copy this file and paste in `app/src/debug/some/path/to/MyApplication.java` and `app/src/release/some/path/to/MyApplication.java`
 3. Delete `app/src/main/some/path/to/MyApplication.java`
