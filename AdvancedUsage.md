@@ -42,7 +42,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 - [Catching Application Not Responding Errors (ANR)](AdvancedUsage#catching-application-not-responding-errors-anr)
 - [Catching Native Code Errors](AdvancedUsage#catching-native-code-errors)
 - [Deprecated code at new versions](AdvancedUsage#deprecated)
-- [ACRA with instant run](AdvancedUsage#Instant-run)
+- [ACRA with instant run](AdvancedUsage#instant-run)
 
 ## User Interaction
 
