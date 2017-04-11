@@ -74,3 +74,6 @@ We did not test any of the following backends. Some are in early development sta
 #### Node.js Hosting:
 * [node acra reporter](https://github.com/halkeye/node-acra-reporter) provided by [Gavin Mogan](https://plus.google.com/107775609316541886610) who is also contributing to Acralyzer.
 * [acra node server](https://github.com/warsclon/acra-node-server)
+
+#### Standalone:
+* [acra-go](https://github.com/gen2brain/acra-go) Backend written in Go language, comes with dashboard, no external dependencies.
