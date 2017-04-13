@@ -1,4 +1,7 @@
 ## ACRA-4.9.3 (NOT YET RELEASED)
+* https://github.com/ACRA/acra/pull/542 & https://github.com/ACRA/acra/pull/576 Fix internal crashes 
+* https://github.com/ACRA/acra/pull/545 & https://github.com/ACRA/acra/pull/557 & https://github.com/ACRA/acra/pull/577 Improve extensibility of default senders
+* https://github.com/ACRA/acra/pull/560 & https://github.com/ACRA/acra/pull/566 File attachment support
 
 ## ACRA-4.9.2 (7-JAN-2017)
 * https://github.com/ACRA/acra/pull/524 Only attempt to resend error report on HTTP 408 (client timeout) or HTTP 500+ (server error).
