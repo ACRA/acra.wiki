@@ -353,7 +353,7 @@ application manifest:
 You can change the default set of fields included in your reports using
 `@ReportsCrashes(customReportContent = { array of ReportField })`. For example:
 
-````java
+```java
 import static ReportField.*;
 
 @ReportsCrashes(formUri = "http://yourserver.com/yourscript",
