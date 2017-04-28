@@ -76,3 +76,4 @@ We did not test any of the following backends. Some are in early development sta
 
 #### Standalone:
 * [acra-go](https://github.com/gen2brain/acra-go) Backend written in Go language, comes with dashboard, no external dependencies.
+* [acra-collector](https://github.com/dbrgn/acra-collector) Backend written in Rust. Very simple, no dashboard. Logs the crash to a file and sends an e-mail.
