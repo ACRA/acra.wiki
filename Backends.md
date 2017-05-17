@@ -74,7 +74,7 @@ We did not test any of the following backends. Some are in early development sta
 * [node acra reporter](https://github.com/halkeye/node-acra-reporter) provided by [Gavin Mogan](https://plus.google.com/107775609316541886610) who is also contributing to Acralyzer.
 * [acra node server](https://github.com/warsclon/acra-node-server)
 
-###JVM Hosting:
+### JVM Hosting:
 * [Vaadin-Spring-based Backend](https://github.com/F43nd1r/acra-backend)
 
 #### Standalone:
