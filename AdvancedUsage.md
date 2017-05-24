@@ -613,7 +613,7 @@ ACRA removed `formKey`, this option needs to be removed after version 4.6 at you
 
 ## Instant run
 
-You can't use instant run with ACRA because ACRA runs in a sepperate process and instant run does not support multiple processes. However there is some way you can use both. You have to disable ACRA for debugging.
+You can't use instant run with ACRA because ACRA runs in a separate process and instant run does not support multiple processes. However there is some way you can use both. You have to disable ACRA for debugging.
 
 Steps:
 
