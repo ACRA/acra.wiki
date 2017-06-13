@@ -1,4 +1,4 @@
-## ACRA-4.9.3 (NOT YET RELEASED)
+## ACRA-4.10.0 (13-JUN-2017)
 * https://github.com/ACRA/acra/pull/542 & https://github.com/ACRA/acra/pull/576 Fix internal crashes 
 * https://github.com/ACRA/acra/pull/545 & https://github.com/ACRA/acra/pull/557 & https://github.com/ACRA/acra/pull/577 Improve extensibility of default senders
 * https://github.com/ACRA/acra/pull/560 & https://github.com/ACRA/acra/pull/566 File attachment support
