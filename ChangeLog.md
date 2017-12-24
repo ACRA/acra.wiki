@@ -1,3 +1,11 @@
+## ACRA-5.0.0 (24-DEC-2017)
+ - smaller package sizes due to modularization
+ - a new notification interaction based on newer APIs (old one didn't work on 26+, see https://github.com/ACRA/acra/issues/597)
+ - success/failure toasts (https://github.com/ACRA/acra/issues/598)
+ - (ordered) json and key/value-lists in all senders and all sender modes (https://github.com/ACRA/acra/issues/601)
+ - intelligent per-device report limiting to avoid server overload (https://github.com/ACRA/acra/issues/595)
+ - easier plugin loading through `ServiceLoader`
+
 ## ACRA-4.10.0 (13-JUN-2017)
 * https://github.com/ACRA/acra/pull/542 & https://github.com/ACRA/acra/pull/576 Fix internal crashes 
 * https://github.com/ACRA/acra/pull/545 & https://github.com/ACRA/acra/pull/557 & https://github.com/ACRA/acra/pull/577 Improve extensibility of default senders
