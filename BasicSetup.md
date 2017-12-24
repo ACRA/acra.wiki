@@ -1,7 +1,7 @@
 Note: this guide assumes you are using `com.android.tools.build:gradle:3.0.0` or later.
 
-1. [Dependenices](ACRA5.0.0#Dependencies)
-2. [Configuration](ACRA5.0.0#Configuration)
+1. [Dependenices](#Dependencies)
+2. [Configuration](#Configuration)
 
 # 1. Dependencies
 Everything you find in this section belongs into the `dependencies` block in your `build.gradle`:
