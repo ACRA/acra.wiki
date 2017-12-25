@@ -48,3 +48,7 @@
 4. Moved classes:
 * `CrashReportData`→ `org.acra.data.CrashReportData`
 * `ACRAConfiguration` → `org.acra.config.CoreConfiguration` + Plugin configurations
+
+5. Maven Directory:
+
+If you were previously using `mavenCentral()`, add `jcenter()`, if it isn't already present.
