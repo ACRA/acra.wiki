@@ -79,10 +79,10 @@ Add annotations to your Application class and override the `attachBaseContext()`
         }
     }
 ```
-I addition to the [`@AcraCore`](https://www.javadoc.io/page/com.faendir.acra/acra-core/latest/org/acra/annotation/AcraCore.html) annotation, each plugin you added in the dependencies step provides another annotation, which you have to add to activate and configure that plugin:
-* [`@AcraHttpSender`](https://www.javadoc.io/page/com.faendir.acra/acra-http/latest/org/acra/annotation/AcraHttpSender.html)
-* [`@AcraMailSender`](https://www.javadoc.io/page/com.faendir.acra/acra-mail/latest/org/acra/annotation/AcraMailSender.html)
-* [`@AcraDialog`](https://www.javadoc.io/page/com.faendir.acra/acra-dialog/latest/org/acra/annotation/AcraDialog.html)
-* [`@AcraNotification`](https://www.javadoc.io/page/com.faendir.acra/acra-notification/latest/org/acra/annotation/AcraNotification.html)
-* [`@AcraToast`](https://www.javadoc.io/page/com.faendir.acra/acra-toast/latest/org/acra/annotation/AcraToast.html)
-* [`@AcraLimiter`](https://www.javadoc.io/page/ch.acra/acra-limiter/latest/org/acra/annotation/AcraLimiter.html)
+I addition to the [`@AcraCore`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraCore.html) annotation, each plugin you added in the dependencies step provides another annotation, which you have to add to activate and configure that plugin:
+* [`@AcraHttpSender`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraHttpSender.html)
+* [`@AcraMailSender`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraMailSender.html)
+* [`@AcraDialog`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraDialog.html)
+* [`@AcraNotification`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraNotification.html)
+* [`@AcraToast`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraToast.html)
+* [`@AcraLimiter`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraLimiter.html)
