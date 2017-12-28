@@ -18,28 +18,28 @@ def acraVersion = '5.0.0'
 ### Choose sender
 * **Http:**
 ```groovy
-implementation "com.faendir.acra:acra-http:$acraVersion"
+implementation "ch.acra:acra-http:$acraVersion"
 ```
 * **Email:**
 ```groovy
-implementation "com.faendir.acra:acra-mail:$acraVersion"
+implementation "ch.acra:acra-mail:$acraVersion"
 ```
 * **Custom:**
 ```groovy
-implementation "com.faendir.acra:acra-core:$acraVersion"
+implementation "ch.acra:acra-core:$acraVersion"
 ```
 ### Choose interaction
 * **Dialog:**
 ```groovy
-implementation "com.faendir.acra:acra-dialog:$acraVersion"
+implementation "ch.acra:acra-dialog:$acraVersion"
 ```
 * **Notification:**
 ```groovy
-implementation "com.faendir.acra:acra-notification:$acraVersion"
+implementation "ch.acra:acra-notification:$acraVersion"
 ```
 * **Toast:**
 ```groovy
-implementation "com.faendir.acra:acra-toast:$acraVersion"
+implementation "ch.acra:acra-toast:$acraVersion"
 ```
 * **Silent:**
 
@@ -48,7 +48,7 @@ Add nothing.
 ### Optional Plugins
 * **Limiter:** (limits how many reports acra sends from one device)
 ```groovy
-implementation "com.faendir.acra:acra-toast:$acraVersion"
+implementation "ch.acra:acra-toast:$acraVersion"
 ```
 
 # 2. Configuration
@@ -85,4 +85,4 @@ I addition to the [`@AcraCore`](https://www.javadoc.io/page/com.faendir.acra/acr
 * [`@AcraDialog`](https://www.javadoc.io/page/com.faendir.acra/acra-dialog/latest/org/acra/annotation/AcraDialog.html)
 * [`@AcraNotification`](https://www.javadoc.io/page/com.faendir.acra/acra-notification/latest/org/acra/annotation/AcraNotification.html)
 * [`@AcraToast`](https://www.javadoc.io/page/com.faendir.acra/acra-toast/latest/org/acra/annotation/AcraToast.html)
-* [`@AcraLimiter`](https://www.javadoc.io/page/com.faendir.acra/acra-limiter/latest/org/acra/annotation/AcraLimiter.html)
+* [`@AcraLimiter`](https://www.javadoc.io/page/ch.acra/acra-limiter/latest/org/acra/annotation/AcraLimiter.html)
