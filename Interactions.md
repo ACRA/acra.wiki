@@ -1,0 +1,44 @@
+## Introduction
+
+The default behavior of ACRA is to send crash reports silently. From the application user point of view, the app closes, and that's all. Though, a report has been sent without the user being aware of it.
+
+Depending on the state of your application and your concern of your users data plan usage and private data handling, you might prefer notifying them that a crash report has been sent, or even ask them the authorization to send one... and why not ask them to describe what they were doing during the crash.
+The following section details those user interactions.
+
+## Contents
+
+-TODO-
+
+## Silent
+
+Nothing shown, nothing to configure.
+
+## Toast
+
+A Toast with your text is shown. No user interaction.
+```java
+@AcraToast(resText=R.string.acra_toast_text,
+        length = Toast.LENGTH_LONG)
+```
+## Dialog
+
+A widely customizeable dialog is shown. A report will only be sent if the user agrees.
+
+If you need more control than the configuration provides, you can set your own dialogactivity in `customDialogClass`. Remember, activities have to be registered in the `AndroidManifest.xml`.
+
+For a complete list of all available options, see [`@AcraDialog`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraDialog.html)
+```java
+@AcraDialog(resText = R.string.dialog_text,
+        resCommentPrompt = R.string.dialog_comment)
+```
+
+## Notification
+
+A notification is shown. A report will only be sent if the user agrees.
+
+For a complete list of all available options, see [`@AcraNotification`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraNotification.html)
+```java
+@AcraNotification(resText = R.string.notification_text,
+        resTitle = R.string.notification_title
+        resChannelName = R.string.notification_channel)
+```
