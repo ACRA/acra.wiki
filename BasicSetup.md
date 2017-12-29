@@ -28,6 +28,7 @@ implementation "ch.acra:acra-mail:$acraVersion"
 ```groovy
 implementation "ch.acra:acra-core:$acraVersion"
 ```
+More info: [Report Destinations](report-destinations)
 ### Choose interaction
 * **Dialog:**
 ```groovy
