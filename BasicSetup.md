@@ -1,6 +1,9 @@
 Note: this guide assumes you are using `com.android.tools.build:gradle:3.0.0` or later.
 
 1. [Dependenices](BasicSetup#1-dependencies)
+    - [Sender](BasicSetup#choose-sender)
+    - [Interaction](BasicSetup#choose-interaction)
+    - [Other Plugins](BasicSetup#optional-plugins)
 2. [Configuration](BasicSetup#2-configuration)
     - [Configuring ACRA - Compile time](BasicSetup#configuring-acra---compile-time)
     - [Configuring ACRA - Runtime (Application start)](BasicSetup#configuring-acra---runtime-application-start)
