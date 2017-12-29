@@ -111,3 +111,12 @@ builder.getPluginConfigurationBuilder(ToastConfigurationBuilder.class).setEnable
 ```
 
 If you use both run- and compile-time configuration, compile-time values will serve as defaults for runtime configuration.
+
+**Available plugin builders:**
+
+* [`HttpSenderConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/HttpSenderConfigurationBuilder.html)
+* [`MailSenderConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/MailSenderConfigurationBuilder.html)
+* [`DialogConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/DialogConfigurationBuilder.html)
+* [`NotificationConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/NotificationConfigurationBuilder.html)
+* [`ToastConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/ToastConfigurationBuilder.html)
+* [`LimiterConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/LimiterConfigurationBuilder.html)
