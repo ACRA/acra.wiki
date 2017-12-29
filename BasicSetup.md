@@ -2,6 +2,8 @@ Note: this guide assumes you are using `com.android.tools.build:gradle:3.0.0` or
 
 1. [Dependenices](BasicSetup#1-dependencies)
 2. [Configuration](BasicSetup#2-configuration)
+    - [Configuring ACRA - Compile time](BasicSetup#configuring-acra---compile-time)
+    - [Configuring ACRA - Runtime (Application start)](BasicSetup#configuring-acra---runtime-application-start)
 
 # 1. Dependencies
 Everything you find in this section belongs into the `dependencies` block in your `build.gradle`:
