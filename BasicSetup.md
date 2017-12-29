@@ -87,3 +87,22 @@ I addition to the [`@AcraCore`](https://www.faendir.com/wordpress/acra-javadoc/o
 * [`@AcraNotification`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraNotification.html)
 * [`@AcraToast`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraToast.html)
 * [`@AcraLimiter`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraLimiter.html)
+
+
+## Configuring ACRA - Runtime (Application start)
+
+Construct a [`CoreConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/CoreConfigurationBuilder.html) and pass it to `ACRA.init`:
+
+```java
+CoreConfigurationBuilder builder = new CoreConfigurationBuilder(this);
+builder.setBuildConfigClass(BuildConfig.class).setReportFormat(StringFormat.JSON);
+builder.getPluginConfigurationBuilder(ToastConfigurationBuilder.class).setResText(R.string.acra_toast_text);
+ACRA.init(this, builder);
+```
+
+Please note that plugins are disabled if their respective annotation is not present. You can activate them by calling:
+```java
+builder.getPluginConfigurationBuilder(ToastConfigurationBuilder.class).setEnabled(true);
+```
+
+If you use both run- and compile-time configuration, compile-time values will serve as defaults for runtime configuration.
