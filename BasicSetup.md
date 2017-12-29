@@ -51,6 +51,7 @@ implementation "ch.acra:acra-toast:$acraVersion"
 
 Add nothing.
 
+More info: [Interactions](interactions)
 ### Optional Plugins
 * **Limiter:** (limits how many reports acra sends from one device)
 ```groovy
