@@ -55,7 +55,7 @@ More info: [Interactions](interactions)
 ### Optional Plugins
 * **Limiter:** (limits how many reports acra sends from one device)
 ```groovy
-implementation "ch.acra:acra-toast:$acraVersion"
+implementation "ch.acra:acra-limiter:$acraVersion"
 ```
 
 # 2. Configuration
