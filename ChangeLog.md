@@ -1,3 +1,5 @@
+## ACRA-5.0.1 (UNRELEASED)
+ - https://github.com/ACRA/acra/pull/616 Warn from getErrorReporter instead of throwing exception
 ## ACRA-5.0.0 (24-DEC-2017)
  - smaller package sizes due to modularization
  - a new notification interaction based on newer APIs (old one didn't work on 26+, see https://github.com/ACRA/acra/issues/597)
