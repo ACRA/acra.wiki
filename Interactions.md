@@ -20,6 +20,9 @@ A Toast with your text is shown. No user interaction.
 @AcraToast(resText=R.string.acra_toast_text,
         length = Toast.LENGTH_LONG)
 ```
+
+![Toast Example](files/captures/toast.png)
+
 ## Dialog
 
 A widely customizeable dialog is shown. A report will only be sent if the user agrees.
@@ -32,6 +35,8 @@ For a complete list of all available options, see [`@AcraDialog`](https://www.fa
         resCommentPrompt = R.string.dialog_comment)
 ```
 
+![Dialog Example](files/captures/dialog.png)
+
 ## Notification
 
 A notification is shown. A report will only be sent if the user agrees.
@@ -39,6 +44,8 @@ A notification is shown. A report will only be sent if the user agrees.
 For a complete list of all available options, see [`@AcraNotification`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraNotification.html)
 ```java
 @AcraNotification(resText = R.string.notification_text,
-        resTitle = R.string.notification_title
+        resTitle = R.string.notification_title,
         resChannelName = R.string.notification_channel)
 ```
+
+![Notification Example](files/captures/notification.png)
