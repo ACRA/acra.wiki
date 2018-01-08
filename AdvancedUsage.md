@@ -43,6 +43,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 - [Catching Native Code Errors](AdvancedUsage#catching-native-code-errors)
 - [Deprecated code at new versions](AdvancedUsage#deprecated)
 - [ACRA with instant run](AdvancedUsage#instant-run)
+- [ACRA with Multidex](AdvancedUsage#multidex)
 
 ## User Interaction
 
@@ -627,6 +628,8 @@ You probably have some file called `MyApplication` where you initialize ACRA. Th
 
 Now you can use ACRA in you release builds and use instant run during debug.
 
+## Multidex
 
+If you are using Legacy Multidex, ensure that `ACRA.init(...)` is called **after** `Multidex.install()`.
 
 
