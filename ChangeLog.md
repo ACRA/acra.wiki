@@ -1,3 +1,6 @@
+## ACRA-5.0.2 (28-JAN-2018)
+ - https://github.com/ACRA/acra/pull/624 Fix success & failure toast not shown
+ - https://github.com/ACRA/acra/pull/627 Fix nullpointer when urlencoding
 ## ACRA-5.0.1 (8-JAN-2018)
  - https://github.com/ACRA/acra/pull/616 Warn from getErrorReporter instead of throwing exception
  - https://github.com/ACRA/acra/pull/621 Fix Nullpointers
