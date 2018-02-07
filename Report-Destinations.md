@@ -97,7 +97,9 @@ public class YourOwnSenderfactory implements ReportSenderFactory {
 ### Registering your sender
 
 * **Alternative 1**
+
 See [Custom extensions](Custom-Extensions)
+
 * **Altnerative 2**
 
 Set 
