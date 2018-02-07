@@ -1,3 +1,7 @@
+## ACAR-5.1.0 (7-FEB-2018)
+ - https://github.com/ACRA/acra/pull/634 ReportingAdministrator improvements. BREAKING: Requires java 8
+ - https://github.com/ACRA/acra/pull/631 Fix crashes on Android Oreo. BREAKING: Requires minSdk 14
+ - https://github.com/ACRA/acra/pull/623 Eager resource loading. Allows setting either a string or a resource id in configurationbuilders
 ## ACRA-5.0.2 (28-JAN-2018)
  - https://github.com/ACRA/acra/pull/624 Fix success & failure toast not shown
  - https://github.com/ACRA/acra/pull/627 Fix nullpointer when urlencoding
