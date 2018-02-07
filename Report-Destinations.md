@@ -97,15 +97,7 @@ public class YourOwnSenderfactory implements ReportSenderFactory {
 ### Registering your sender
 
 * **Alternative 1**
-
-Add the following dependency to your `build.gradle`:
-```groovy
-compileOnly "com.google.auto.service:auto-service:1.0-rc4"
-```
-Then annotate your `ReportSenderFactory` with the following:
-```java
-@AutoService(ReportSenderFactory.class)
-```
+See [Custom extensions](Custom-Extensions)
 * **Altnerative 2**
 
 Set 
