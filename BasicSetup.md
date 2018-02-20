@@ -1,5 +1,4 @@
-Note: this guide assumes you are using `com.android.tools.build:gradle:3.0.0` or later.
-
+0. [Prerequisites](BasicSetup#1-prerequisites)
 1. [Dependenices](BasicSetup#1-dependencies)
     - [Sender](BasicSetup#choose-sender)
     - [Interaction](BasicSetup#choose-interaction)
@@ -8,6 +7,19 @@ Note: this guide assumes you are using `com.android.tools.build:gradle:3.0.0` or
     - [Configuring ACRA - Compile time](BasicSetup#configuring-acra---compile-time)
     - [Configuring ACRA - Runtime (Application start)](BasicSetup#configuring-acra---runtime-application-start)
 
+# 0. Prerequisites
+This guide assumes you are using `com.android.tools.build:gradle:3.0.0` or later.
+
+Acra requires java 8:
+```groovy
+android {
+      //
+      compileOptions {
+      sourceCompatibility JavaVersion.VERSION_1_8
+      targetCompatibility JavaVersion.VERSION_1_8
+      }
+}
+```
 # 1. Dependencies
 Everything you find in this section belongs into the `dependencies` block in your `build.gradle`:
 ```groovy
@@ -18,7 +30,7 @@ dependencies {
 ### Define ACRA Version
 Add the following snippet (with the latest version)
 ```groovy
-def acraVersion = '5.1.0'
+def acraVersion = '5.1.1'
 ```
 ### Choose sender
 * **Http:**
