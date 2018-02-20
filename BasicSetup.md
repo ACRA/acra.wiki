@@ -13,11 +13,11 @@ This guide assumes you are using `com.android.tools.build:gradle:3.0.0` or later
 Acra requires java 8:
 ```groovy
 android {
-      //
-      compileOptions {
-      sourceCompatibility JavaVersion.VERSION_1_8
-      targetCompatibility JavaVersion.VERSION_1_8
-      }
+    ...
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
 }
 ```
 # 1. Dependencies
