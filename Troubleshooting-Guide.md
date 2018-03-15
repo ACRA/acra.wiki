@@ -2,7 +2,7 @@
  - [Instant Run](Troubleshooting-guide#instant-run)
  - [Legacy Multidex](Troubleshooting-Guide#legacy-multidex)
  - [WAKE_LOCK](Troubleshooting-Guide#wake_lock)
- - [Application.onCreate()](Troubleshooting-Guide#Application.onCreate)
+ - [Application.onCreate()](Troubleshooting-Guide#applicationoncreate)
 
 ## Instant Run
 
