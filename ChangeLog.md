@@ -1,3 +1,6 @@
+## ACRA-5.1.2 (21-MAR-2018)
+ - https://github.com/ACRA/acra/pull/644 Fix default string values not set when annotation not present 
+ - https://github.com/ACRA/acra/pull/653 StrictMode compatibility
 ## ACRA-5.1.1 (18-FEB-2018)
  - https://github.com/ACRA/acra/pull/639 Fix success toast shown on failure
  - https://github.com/ACRA/acra/pull/638 Fix issues with JobIntentService on pre-oreo devices
