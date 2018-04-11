@@ -1,4 +1,8 @@
-## ACRA-5.1.2 (21-MAR-2018)
+## ACRA-5.1.3 (11-APR-2018)
+ - https://github.com/ACRA/acra/pull/655 Fix handleSilentException bugs
+ - https://github.com/ACRA/acra/pull/657 Use fixed classloader for serviceloader
+ - https://github.com/ACRA/acra/pull/658 Handle some more strictmode violations
+## ACRA-5.1.2 (21-MAR-2018) 
  - https://github.com/ACRA/acra/pull/644 Fix default string values not set when annotation not present 
  - https://github.com/ACRA/acra/pull/653 StrictMode compatibility
 ## ACRA-5.1.1 (18-FEB-2018)
