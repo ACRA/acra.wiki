@@ -30,9 +30,20 @@ A Toast with your text is shown. No user interaction.
 
 A widely customizeable dialog is shown. A report will only be sent if the user agrees.
 
-If you need more control than the configuration provides, you can set your own dialogactivity in `reportDialogClass`. Remember, activities have to be registered in the `AndroidManifest.xml`.
-
 For a complete list of all available options, see [`@AcraDialog`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraDialog.html)
+
+If you need more control than the configuration provides, you can set your own dialogactivity in `reportDialogClass`. Remember, activities have to be registered in the `AndroidManifest.xml`:
+```xml
+<activity
+    <!-- required -->
+    android:name="my.package.MyCustomCrashReportDialog"
+    android:process=":acra"
+    <!-- recommended -->
+    android:excludeFromRecents="true"
+    android:finishOnTaskLaunch="true"
+    android:launchMode="singleInstance"/>
+```
+---
 ```java
 @AcraDialog(resText = R.string.dialog_text,
         resCommentPrompt = R.string.dialog_comment)
