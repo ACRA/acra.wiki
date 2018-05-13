@@ -70,6 +70,11 @@ More info: [Interactions](interactions)
 implementation "ch.acra:acra-limiter:$acraVersion"
 ```
 
+* **Advanced Scheduler:** [since 5.2.0-rc1] (controls when reports are sent (e.g. only on wifi) and can restart an application after a crash) 
+```groovy
+implementation "ch.acra:acra-advanced-scheduler:$acraVersion"
+```
+
 # 2. Configuration
 
 If you don't already have an Application class, then create one. 
@@ -105,6 +110,7 @@ I addition to the [`@AcraCore`](https://www.faendir.com/wordpress/acra-javadoc/o
 * [`@AcraNotification`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraNotification.html)
 * [`@AcraToast`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraToast.html)
 * [`@AcraLimiter`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraLimiter.html)
+* [`@AcraScheduler`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraScheduler.html)
 
 
 ## Configuring ACRA - Runtime (Application start)
@@ -133,3 +139,4 @@ If you use both run- and compile-time configuration, compile-time values will se
 * [`NotificationConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/NotificationConfigurationBuilder.html)
 * [`ToastConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/ToastConfigurationBuilder.html)
 * [`LimiterConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/LimiterConfigurationBuilder.html)
+* [`SchedulerConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/SchedulerConfigurationBuilder.html)
