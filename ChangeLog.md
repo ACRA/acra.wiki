@@ -1,3 +1,6 @@
+## ACRA-5.2.0-rc1 (14-MAY-2018)
+- https://github.com/ACRA/acra/pull/664 Add advanced scheduler
+- https://github.com/ACRA/acra/pull/667 Add app restart
 ## ACRA-5.1.3 (11-APR-2018)
  - https://github.com/ACRA/acra/pull/655 Fix handleSilentException bugs
  - https://github.com/ACRA/acra/pull/657 Use fixed classloader for serviceloader
