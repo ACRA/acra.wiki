@@ -75,7 +75,7 @@ We did not test any of the following backends. Some are in early development sta
 * [acra node server](https://github.com/warsclon/acra-node-server)
 
 ### JVM Hosting:
-* [Vaadin-Spring-based Backend](https://github.com/F43nd1r/acra-backend)
+* [Acrarium](https://github.com/F43nd1r/Acrarium)
 
 #### Standalone:
 * [acra-go](https://github.com/gen2brain/acra-go) Backend written in Go language, comes with dashboard, no external dependencies.
