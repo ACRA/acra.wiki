@@ -2,6 +2,8 @@ Welcome to the acra wiki!
 
 **If you found a bug in ACRA, please file an issue in the [Issues Tracker](https://github.com/ACRA/acra/issues). You can also post your questions or suggestions to the [Discussion Group](http://groups.google.com/group/acra-discuss).**
 
+Additional information can be found in the [Javadoc](https://www.acra.ch/javadoc/).
+
 Pages:
 * [Setup instructions](BasicSetup)
 * [ACRA 4 to ACRA 5 migration guide](Migrating)
