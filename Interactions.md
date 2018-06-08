@@ -30,7 +30,7 @@ A Toast with your text is shown. No user interaction.
 
 A widely customizeable dialog is shown. A report will only be sent if the user agrees.
 
-For a complete list of all available options, see [`@AcraDialog`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraDialog.html)
+For a complete list of all available options, see [`@AcraDialog`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraDialog.html)
 
 If you need more control than the configuration provides, you can set your own dialogactivity in `reportDialogClass`. Remember, activities have to be registered in the `AndroidManifest.xml`:
 ```xml
@@ -55,7 +55,7 @@ If you need more control than the configuration provides, you can set your own d
 
 A notification is shown. A report will only be sent if the user agrees.
 
-For a complete list of all available options, see [`@AcraNotification`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraNotification.html)
+For a complete list of all available options, see [`@AcraNotification`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraNotification.html)
 ```java
 @AcraNotification(resText = R.string.notification_text,
         resTitle = R.string.notification_title,

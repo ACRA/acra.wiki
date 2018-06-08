@@ -1,4 +1,4 @@
-See also: [Javadoc](https://www.faendir.com/wordpress/acra-javadoc/org/acra/ReportField.html)
+See also: [Javadoc](https://www.acra.ch/javadoc/latest/org/acra/ReportField.html)
 
 **Table of Contents**
 

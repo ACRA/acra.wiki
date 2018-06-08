@@ -11,7 +11,7 @@ public MyAdmin implements ReportingAdministrator {
     }
 }
 ```
-Supported Extensions are [`Collector`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/collector/Collector.html), [`ReportInteraction`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/interaction/ReportInteraction.html), [`ReportingAdministrator`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/ReportingAdministrator.html), [`ReportSenderFactory`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/sender/ReportSenderFactory.html) and [`ConfigurationBuilderFactory`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/ConfigurationBuilderFactory.html).
+Supported Extensions are [`Collector`](https://www.acra.ch/javadoc/latest/org/acra/collector/Collector.html), [`ReportInteraction`](https://www.acra.ch/javadoc/latest/org/acra/interaction/ReportInteraction.html), [`ReportingAdministrator`](https://www.acra.ch/javadoc/latest/org/acra/config/ReportingAdministrator.html), [`ReportSenderFactory`](https://www.acra.ch/javadoc/latest/org/acra/sender/ReportSenderFactory.html) and [`ConfigurationBuilderFactory`](https://www.acra.ch/javadoc/latest/org/acra/config/ConfigurationBuilderFactory.html).
 ## Registering an extension
 Choose one of the following alternatives:
 ### By annotation

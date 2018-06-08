@@ -103,19 +103,19 @@ Add annotations to your Application class and override the `attachBaseContext()`
         }
     }
 ```
-I addition to the [`@AcraCore`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraCore.html) annotation, each plugin you added in the dependencies step provides another annotation, which you have to add to activate and configure that plugin:
-* [`@AcraHttpSender`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraHttpSender.html)
-* [`@AcraMailSender`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraMailSender.html)
-* [`@AcraDialog`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraDialog.html)
-* [`@AcraNotification`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraNotification.html)
-* [`@AcraToast`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraToast.html)
-* [`@AcraLimiter`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraLimiter.html)
-* [`@AcraScheduler`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/annotation/AcraScheduler.html)
+I addition to the [`@AcraCore`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraCore.html) annotation, each plugin you added in the dependencies step provides another annotation, which you have to add to activate and configure that plugin:
+* [`@AcraHttpSender`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraHttpSender.html)
+* [`@AcraMailSender`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraMailSender.html)
+* [`@AcraDialog`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraDialog.html)
+* [`@AcraNotification`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraNotification.html)
+* [`@AcraToast`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraToast.html)
+* [`@AcraLimiter`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraLimiter.html)
+* [`@AcraScheduler`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraScheduler.html)
 
 
 ## Configuring ACRA - Runtime (Application start)
 
-Construct a [`CoreConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/CoreConfigurationBuilder.html) and pass it to `ACRA.init`:
+Construct a [`CoreConfigurationBuilder`](https://www.acra.ch/javadoc/latest/org/acra/config/CoreConfigurationBuilder.html) and pass it to `ACRA.init`:
 
 ```java
 CoreConfigurationBuilder builder = new CoreConfigurationBuilder(this);
@@ -133,10 +133,10 @@ If you use both run- and compile-time configuration, compile-time values will se
 
 **Available plugin builders:**
 
-* [`HttpSenderConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/HttpSenderConfigurationBuilder.html)
-* [`MailSenderConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/MailSenderConfigurationBuilder.html)
-* [`DialogConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/DialogConfigurationBuilder.html)
-* [`NotificationConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/NotificationConfigurationBuilder.html)
-* [`ToastConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/ToastConfigurationBuilder.html)
-* [`LimiterConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/LimiterConfigurationBuilder.html)
-* [`SchedulerConfigurationBuilder`](https://www.faendir.com/wordpress/acra-javadoc/org/acra/config/SchedulerConfigurationBuilder.html)
+* [`HttpSenderConfigurationBuilder`](https://www.acra.ch/javadoc/latest/org/acra/config/HttpSenderConfigurationBuilder.html)
+* [`MailSenderConfigurationBuilder`](https://www.acra.ch/javadoc/latest/org/acra/config/MailSenderConfigurationBuilder.html)
+* [`DialogConfigurationBuilder`](https://www.acra.ch/javadoc/latest/org/acra/config/DialogConfigurationBuilder.html)
+* [`NotificationConfigurationBuilder`](https://www.acra.ch/javadoc/latest/org/acra/config/NotificationConfigurationBuilder.html)
+* [`ToastConfigurationBuilder`](https://www.acra.ch/javadoc/latest/org/acra/config/ToastConfigurationBuilder.html)
+* [`LimiterConfigurationBuilder`](https://www.acra.ch/javadoc/latest/org/acra/config/LimiterConfigurationBuilder.html)
+* [`SchedulerConfigurationBuilder`](https://www.acra.ch/javadoc/latest/org/acra/config/SchedulerConfigurationBuilder.html)
