@@ -25,6 +25,7 @@ Everything you find in this section belongs into the `dependencies` block in you
 ```groovy
 dependencies {
     //here
+    implementation "ch.acra:acra-javacore:$acraVersion"
 }
 ```
 ### Define ACRA Version
