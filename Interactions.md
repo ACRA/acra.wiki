@@ -55,7 +55,9 @@ If you need more control than the configuration provides, you can set your own d
 
 A notification is shown. A report will only be sent if the user agrees.
 
-For a complete list of all available options, see [`@AcraNotification`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraNotification.html)
+For a complete list of all available options, see [`@AcraNotification`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraNotification.html). 
+
+_Please note that the channel name is not optional if you are targeting Oreo or above._
 ```java
 @AcraNotification(resText = R.string.notification_text,
         resTitle = R.string.notification_title,
