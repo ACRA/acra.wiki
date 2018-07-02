@@ -1,3 +1,7 @@
+## ACRA-5.2.0-rc2 (2-JUL-2018)
+- https://github.com/ACRA/acra/pull/674 gzip compression
+- https://github.com/ACRA/acra/pull/675 http attachment improvements
+- https://github.com/ACRA/acra/pull/679 custom plugin loader
 ## ACRA-5.2.0-rc1 (14-MAY-2018)
 - https://github.com/ACRA/acra/pull/664 Add advanced scheduler
 - https://github.com/ACRA/acra/pull/667 Add app restart
