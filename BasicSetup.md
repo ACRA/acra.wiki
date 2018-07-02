@@ -112,6 +112,7 @@ I addition to the [`@AcraCore`](https://www.acra.ch/javadoc/latest/org/acra/anno
 * [`@AcraLimiter`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraLimiter.html)
 * [`@AcraScheduler`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraScheduler.html)
 
+For an example configuration see [annotation example](Examples#example-annotation-configuration)
 
 ## Configuring ACRA - Runtime (Application start)
 
@@ -128,6 +129,8 @@ Please note that plugins are disabled if their respective annotation is not pres
 ```java
 builder.getPluginConfigurationBuilder(ToastConfigurationBuilder.class).setEnabled(true);
 ```
+
+For an example configuration see [builder example](Examples#example-builder-configuration)
 
 If you use both run- and compile-time configuration, compile-time values will serve as defaults for runtime configuration.
 
