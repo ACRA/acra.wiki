@@ -1,3 +1,7 @@
+## ACRA-5.2.0 (8-SEP-2018)
+- https://github.com/ACRA/acra/pull/680 Allow easier testing
+- https://github.com/ACRA/acra/pull/682 Ensure android P compatibility 
+- https://github.com/ACRA/acra/pull/690 Remove maxsdkversion for wake lock
 ## ACRA-5.2.0-rc2 (2-JUL-2018)
 - https://github.com/ACRA/acra/pull/674 gzip compression
 - https://github.com/ACRA/acra/pull/675 http attachment improvements
