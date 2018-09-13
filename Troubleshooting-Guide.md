@@ -14,10 +14,11 @@ If you are using legacy multidex, ensure that `ACRA.init(...)` is called **after
 
 ## WAKE_LOCK
 
-ACRA is using `android.permission.WAKE_LOCK` with `maxSdkVersion="25"`. If you need this permission also in higher versions, you need to use the following declaration:
+ACRA **5.1** is using `android.permission.WAKE_LOCK` with `maxSdkVersion="25"`. If you need this permission also in higher versions, you need to use the following declaration:
 ```xml
 <uses-permission android:name="android.permission.WAKE_LOCK" tools:node="replace"/>
 ```
+or just upgrade to **5.2.0** or higher
 
 ## Application.onCreate()
 
