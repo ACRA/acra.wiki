@@ -1,3 +1,5 @@
+_**THIS PAGE WILL NO LONGER BE UPDATED**_. Check the github releases and/or milestones for content previously collected here.
+
 ## ACRA-5.2.0 (8-SEP-2018)
 - https://github.com/ACRA/acra/pull/680 Allow easier testing
 - https://github.com/ACRA/acra/pull/682 Ensure android P compatibility 
