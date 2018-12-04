@@ -35,6 +35,7 @@ See also: [Javadoc](https://www.acra.ch/javadoc/latest/org/acra/ReportField.html
 - [SETTINGS_SYSTEM](ReportContent#settings_system)
 - [SHARED_PREFERENCES](ReportContent#shared_preferences)
 - [STACK_TRACE](ReportContent#stack_trace)
+- [STACK_TRACE_HASH](ReportContent#stack_trace_hash)
 - [THREAD_DETAILS](ReportContent#thread_details)
 - [TOTAL_MEM_SIZE](ReportContent#total_mem_size)
 - [USER_APP_START_DATE](ReportContent#user_app_start_date)
@@ -159,6 +160,9 @@ _**Since: 1.0 - Default: Yes**_
 _**Since: 1.0 - Default: Yes**_
 
   The Holy Stack Trace. Details of the exception that caused the application to crash.
+
+## STACK_TRACE_HASH
+_**Since:  - Default: No**_
 
 ## INITIAL_CONFIGURATION
 _**Since: 3.0 - Default: Yes**_
