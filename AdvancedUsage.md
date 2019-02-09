@@ -181,9 +181,7 @@ You can change the default set of fields included in your reports using `@AcraCo
 ```java
 import static ReportField.*;
 
-@AcraCore(reportContent = { APP_VERSION, ANDROID_VERSION, PHONE_MODEL, CUSTOM_DATA, STACK_TRACE, LOGCAT },
-                mode = ReportingInteractionMode.TOAST,
-                resToastText = R.string.crash_toast_text)
+@AcraCore(reportContent = { APP_VERSION, ANDROID_VERSION, PHONE_MODEL, CUSTOM_DATA, STACK_TRACE, LOGCAT })
 public class MyApplication extends Application {
 ...
 ```
