@@ -103,7 +103,7 @@ Add annotations to your Application class and override the `attachBaseContext()`
         }
     }
 ```
-I addition to the [`@AcraCore`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraCore.html) annotation, each plugin you added in the dependencies step provides another annotation, which you have to add to activate and configure that plugin:
+In addition to the [`@AcraCore`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraCore.html) annotation, each plugin you added in the dependencies step provides another annotation, which you have to add to activate and configure that plugin:
 * [`@AcraHttpSender`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraHttpSender.html)
 * [`@AcraMailSender`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraMailSender.html)
 * [`@AcraDialog`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraDialog.html)
