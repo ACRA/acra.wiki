@@ -16,9 +16,10 @@ Supported Extensions are [`Collector`](https://www.acra.ch/javadoc/latest/org/ac
 Choose one of the following alternatives:
 ### By annotation
 
-Add the following dependency to your `build.gradle`:
+Add the following dependencies to your `build.gradle`:
 ```groovy
-compileOnly "com.google.auto.service:auto-service:1.0-rc4"
+compileOnly "com.google.auto.service:auto-service-annotations:1.0-rc5"
+annotationProcessor "com.google.auto.service:auto-service-annotations:1.0-rc5"
 ```
 Then annotate your extension with the following:
 ```java
