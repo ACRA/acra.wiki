@@ -19,7 +19,7 @@ Choose one of the following alternatives:
 Add the following dependencies to your `build.gradle`:
 ```groovy
 compileOnly "com.google.auto.service:auto-service-annotations:1.0-rc5"
-annotationProcessor "com.google.auto.service:auto-service-annotations:1.0-rc5"
+annotationProcessor "com.google.auto.service:auto-service:1.0-rc5"
 ```
 Then annotate your extension with the following:
 ```java
