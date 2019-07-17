@@ -1,25 +1,10 @@
-## No more Google Forms
-
-Using Google Forms as an ACRA backend has been a nice free solution when starting android development.
-Though, Google asked us to stop using this solution and it won't be supported in future releases.
-
-[You can read more details on this topic here.](Notice-on-Google-Form-Spreadsheet-usage)
-
-Selecting your backend for collecting ACRA reports may be the most difficult task.
-[Here is a review of various solutions](http://blog.antoche.com/2013/03/05/crash-reports-and-logs-aggregation-for-android/)
-by [Antoine Bouthors](https://plus.google.com/118220830246810519317)
 
 ## Official backend
 
-[Acralyzer](http://github.com/ACRA/acralyzer) is the new **open source** backend created by the author of ACRA.
+[Acralyzer](http://github.com/ACRA/acralyzer) is an open source backend created by the original author of ACRA.
+It is currently unmaintained. It can be used as is, and is quite stable. But no support will be provided at the moment.
 
-Its main advantages:
-* Can be hosted for free on [Cloudant](http://www.cloudant.com), [IrisCouch](http://www.iriscouch.com) or [Couchappy](https://www.couchappy.com)  (reasonable
-  pricing plan based on your usage of both services, you'll most likely stay in the free zone)  
-**Note:** if the backend is hosted on cloudant and facing **Host returned error code 400** issue while posting report. Refer to the solution in the following link. [Host returned error code 400](https://github.com/ACRA/acra/issues/376)
-* Based on a full open source stack, it can also be hosted on **your own servers** with the only requirement of installing
-  CouchDB. **Your data is yours**.
-* Guarantees to display ALL possible data collected by ACRA.
+[Acrarium](https://github.com/F43nd1r/Acrarium) is an open source backend created by the current maintainer of ACRA. It has not reached stable status yet. 
 
 ## Alternative backends
 
@@ -73,9 +58,6 @@ We did not test any of the following backends. Some are in early development sta
 #### Node.js Hosting:
 * [node acra reporter](https://github.com/halkeye/node-acra-reporter) provided by [Gavin Mogan](https://plus.google.com/107775609316541886610) who is also contributing to Acralyzer.
 * [acra node server](https://github.com/warsclon/acra-node-server)
-
-### JVM Hosting:
-* [Acrarium](https://github.com/F43nd1r/Acrarium)
 
 #### Standalone:
 * [acra-go](https://github.com/gen2brain/acra-go) Backend written in Go language, comes with dashboard, no external dependencies.
