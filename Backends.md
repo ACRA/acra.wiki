@@ -12,40 +12,35 @@ Being an open source project, ACRA welcomes all initiatives to integrate its rep
 
 Here is a list of solutions we are aware of.
 
-### Commercial solutions
-
-Their UI is often more polished than Acralyzer and they can provide some more handy features or integration with other
-bug tracking / project management tools.
-
-* [Sentry](https://getsentry.com/welcome/) also released an [ACRA Sender](https://github.com/dz0ny/acra)
-* [Hockeyapp](http://support.hockeyapp.net/kb/client-integration-android/how-to-use-acra-with-hockeyapp) OSX, iOS and Android beta distribution platform and crash reports collection. There is a [more complete sender](https://gist.github.com/antoche/5123357) contributed by [Antoine Bouthors](https://plus.google.com/118220830246810519317)
-* [Bugify](http://www.bugify.com) - commercial PHP bug and issue tracker [published an ACRA sender](https://gist.github.com/mateberlin/5540392)
-* [LogEntries](http://www.vaudaux-ruth.com/android-log-collecting-with-acra-and-logentries), log management service you can eventually use to collect crash reports.
-* [Tracepot](http://www.tracepot.com) - backend made directly for ACRA 
-
 ### Open source solutions
 
-We did not test any of the following backends. Some are in early development stage. Support is provided by their respective developers.
+* [Acrarium](https://github.com/F43nd1r/Acrarium) (as noted above) is currently the only known open source ACRA backend in active development.
+
+### Closed source solutions
+
+* [Tracepot](http://www.tracepot.com) - backend made directly for ACRA, previously commercial, now free. 
+
+## ACRA 4 
+Most of these Backends should work with ACRA 5, but their documentation hasn't been updated, most are not in active development. 
+
+Is your backend in this section? Update your documentation and move it up!
+
+### Commercial solutions
+* [Hockeyapp](http://support.hockeyapp.net/kb/client-integration-android/how-to-use-acra-with-hockeyapp) OSX, iOS and Android beta distribution platform and crash reports collection.
+
+### Open source solutions
 
 #### Google AppEngine hosting:
 * [acra-reporter](https://code.google.com/p/acra-reporter/) - java AppEngine backend by [Matthew Winters](https://plus.google.com/107003339094747431332).
 * [sdimmick's android crash reports](https://github.com/sdimmick/android_crash_reports) - python AppEngine backend
 
 #### PHP Hosting:
-* [BrokenOpenApp](http://www.brokenopenapp.org/2015/05/24/first-post.html), a multi-project and user Symfony2 app with ProGuard support seeks testers
-* The [Simplest PHP ACRA backend](https://gist.github.com/KevinGaudin/5560305) - 10 lines of code to just write each received report to a
-  single file.
 * [ACRAViz](https://github.com/vaibhavpandeyvpz/acraviz) Open-source, Silex/Doctrine powered backend for visualizing crash reports from ACRA library for Android.
-* [Medialoha](http://www.medialoha.net/) are developing their own opensource backend[MAB-LAB](http://medialoha.net/index.php/fr/menu-mablab-fr). Source will be [available on GitHub](https://github.com/Medialoha/MAB-LAB) soon.
-* [Marvinlabs](http://www.marvinlabs.com/) are developing their own opensource backend, [acra-server](https://github.com/marvinlabs/acra-server) [a demo server is available](http://acra-server-demo.marvinlabs.com/dashboard) to let you discover its features. 
-* [CrashReportsViewer](https://github.com/BenoitDuffez/crashreportsviewer) opensource PHP backend by [Benoit Duffez](https://plus.google.com/108948613775343769413)
+* [CrashReportsViewer](https://github.com/BenoitDuffez/crashreportsviewer) opensource PHP backend
 * [Crash Report Dashboard](https://github.com/thamilvanan/CrashReportDashboard) FORK open source PHP backend for ACRA, originally by [Arvid Gerstmann](https://plus.google.com/107977664598327468897).
-* [X2ON's Android ACRA Server](https://github.com/x2on/android-acra-server) + [sender](https://github.com/x2on/android-acra-json-sender) by [Felix Schulze](https://www.felixschulze.de/) / [X2ON](http://www.x2on.de/)
 * [ACRA Mailer](https://github.com/d-a-n/acra-mailer) forwards reports to an email address in a nicely formatted email. Allows to receive reports by mail without going through an intent (and user action to send the mail)
 * [TBSFactory ACRA Server](https://github.com/tbsfivangarcia/TBSFACTORY-ACRA-SERVER)
 * [ACRA PHP Mailer](https://github.com/fassor/acra-php-mailer) simple JSON report receiver which forwards the crash report to an email address
-* [The simplest PHP SQL backend](https://github.com/GamersCave/The-Simplest-ACRA-PHP-SQL-Backend) a simple backend with SQL compability.
-* [Android app with server component to view your errors](https://github.com/GamersCave/ACRA-Android-PHP-backend). A backend as an app, which retrieves error logs from a server component
 
 #### Ruby Hosting:
 * [Acracadabra](http://livefront.github.com/acracadabra/) forwards reports to an email address. Allows to receive reports by mail without going through an intent (and user action to send the mail)
@@ -56,7 +51,6 @@ We did not test any of the following backends. Some are in early development sta
 * [Django ACRA](https://github.com/Simpsonpt/django-acra) Ready To Go Helper! Django Model, View and Admin Panel for ACRA.
 
 #### Node.js Hosting:
-* [node acra reporter](https://github.com/halkeye/node-acra-reporter) provided by [Gavin Mogan](https://plus.google.com/107775609316541886610) who is also contributing to Acralyzer.
 * [acra node server](https://github.com/warsclon/acra-node-server)
 
 #### Standalone:
