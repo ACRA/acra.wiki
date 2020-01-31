@@ -1,5 +1,5 @@
 0. [Prerequisites](BasicSetup#1-prerequisites)
-1. [Dependenices](BasicSetup#1-dependencies)
+1. [Dependencies](BasicSetup#1-dependencies)
     - [Sender](BasicSetup#choose-sender)
     - [Interaction](BasicSetup#choose-interaction)
     - [Other Plugins](BasicSetup#optional-plugins)
