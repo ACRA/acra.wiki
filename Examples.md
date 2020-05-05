@@ -6,7 +6,7 @@
                 httpMethod = HttpSender.Method.POST,
                 basicAuthLogin = "*****",
                 basicAuthPassword = "*****")
-@AcraScheduler(requiresNetworkType = JobRequest.NetworkType.UNMETERED,
+@AcraScheduler(requiresNetworkType = JobInfo.NETWORK_TYPE_UNMETERED,
                requiresBatteryNotLow = true)
 @AcraLimiter
 public class MyApplication extends Application {
@@ -36,7 +36,7 @@ public class MyApplication extends Application {
                 .setBasicAuthPassword("*****")
                 .setEnabled(true);
         builder.getPluginConfigurationBuilder(SchedulerConfigurationBuilder.class)
-                .setRequiresNetworkType(JobRequest.NetworkType.UNMETERED)
+                .setRequiresNetworkType(JobInfo.NETWORK_TYPE_UNMETERED)
                 .setRequiresBatteryNotLow(true)
                 .setEnabled(true);
         builder.getPluginConfigurationBuilder(LimiterConfigurationBuilder.class)
