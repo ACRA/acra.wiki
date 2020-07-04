@@ -30,7 +30,7 @@ dependencies {
 ### Define ACRA Version
 Add the following snippet (with the latest version)
 ```groovy
-def acraVersion = '5.1.3'
+def acraVersion = '5.6.1'
 ```
 ### Choose sender
 * **Http:**
