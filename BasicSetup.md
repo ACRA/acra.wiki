@@ -8,7 +8,7 @@
     - [Configuring ACRA - Runtime (Application start)](BasicSetup#configuring-acra---runtime-application-start)
 
 # 0. Prerequisites
-This guide assumes you are using `com.android.tools.build:gradle:3.0.0` or later.
+This guide assumes you are using `com.android.tools.build:gradle:4.0.0` or later.
 
 Acra requires java 8 (native, not RetroLambda or similar):
 ```groovy
