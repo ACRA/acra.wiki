@@ -4,7 +4,7 @@
 [Acralyzer](http://github.com/ACRA/acralyzer) is an open source backend created by the original author of ACRA.
 It is currently unmaintained. It can be used as is, and is quite stable. But no support will be provided at the moment.
 
-[Acrarium](https://github.com/F43nd1r/Acrarium) is an open source backend created by the current maintainer of ACRA. It has not reached stable status yet. 
+[Acrarium](https://github.com/F43nd1r/Acrarium) is an open source backend created by the current maintainer of ACRA. It has recently reached stable release. 
 
 ## Alternative backends
 
