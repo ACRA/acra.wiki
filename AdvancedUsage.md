@@ -10,6 +10,7 @@ If you have any question or comment regarding ACRA, post a message on the [Discu
 	- [Adding your own custom variables or traces in crash reports ("Breadcrumbs")](AdvancedUsage#adding-your-own-custom-variables-or-traces-in-crash-reports-breadcrumbs)
 	- [Adding logcat, eventlog or radiolog extracts to reports](AdvancedUsage#adding-logcat-eventlog-or-radiolog-extracts-to-reports)
 	- [Adding your own log file extracts to reports](AdvancedUsage#adding-your-own-log-file-extracts-to-reports)
+	- [Adding file attachments to reports](AdvancedUsage#adding-file-attachments-to-reports)
 	- [Adding DropBoxManager events to your reports](AdvancedUsage#adding-dropboxmanager-events-to-your-reports)
 	- [Adding the Device Unique ID to your reports](AdvancedUsage#adding-the-device-unique-id-to-your-reports)
 	- [Choosing which fields to be included in reports](AdvancedUsage#choosing-which-fields-to-be-included-in-reports)
@@ -114,6 +115,20 @@ Include the field `APPLICATION_LOG` in your `customReportContent` and spreadshee
 * `@AcraCore(applicationLogFile = "applog.log")` to define the path/name of the log file
 * `@AcraCore(applicationLogFileDir = Directory.FILES)` to define the base path of the log file
 * `@AcraCore(applicationLogFileLines = 150)` to set the number of latest lines you want to be retrieved (default is 100).
+
+### Adding file attachments to reports
+***Since 4.10.0***
+
+You can attach arbitrary files to acra reports (if your backend supports it).
+
+Set one of the following:
+ * `@AcraCore(attachmentUris = "content://your.app.acra/files/yourcustomfile.txt")` 
+ * `@AcraCore(attachmentUriProvider = YourAttachmentProvider.class)`
+
+See [`AcraCore.attachmentUris`](https://www.acra.ch/javadoc/latest/org/acra/annotation/AcraCore.html#attachmentUris--) for details on how to format your uri strings. Alternatively you can use your own `ContentProvider` with a respective uri.
+
+
+
 
 ### Adding DropBoxManager events to your reports
 
