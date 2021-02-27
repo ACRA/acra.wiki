@@ -18,7 +18,7 @@ Here is a list of solutions we are aware of.
 
 ### Closed source solutions
 
-* [Tracepot](http://www.tracepot.com) - backend made directly for ACRA, previously commercial, now free. 
+* [Tracepot](http://www.tracepot.com) - backend made directly for ACRA, previously commercial, now free. you can no longer signup to use this. the website says: We no longer accept new registrations. We make our best effort to keep the service running for existing users but you may consider this service as abandoned and may shutdown without notice.
 
 ## ACRA 4 
 Most of these Backends should work with ACRA 5, but their documentation hasn't been updated, most are not in active development. 
