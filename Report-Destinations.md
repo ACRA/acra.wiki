@@ -89,7 +89,7 @@ public class YourOwnSenderfactory implements ReportSenderFactory {
     }
 
     @Override
-    public boolean enabled(@Nonnull CoreCOnfiguration coreConfig) {
+    public boolean enabled(@Nonnull CoreConfiguration coreConfig) {
         return true;
     }
 }
