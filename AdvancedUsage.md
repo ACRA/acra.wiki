@@ -1,3 +1,8 @@
+---
+_**Documentation has moved! Visit [acra.ch](https://www.acra.ch/docs/Setup) for versions 5.8 forward**_
+
+---
+
 ## Introduction
 
 This is ACRA's Advanced Usage Guide. You need to [set up your project](BasicSetup) before using all the features described here.
