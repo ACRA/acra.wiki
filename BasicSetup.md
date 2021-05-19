@@ -1,3 +1,8 @@
+---
+_**Documentation has moved! Visit [acra.ch](https://www.acra.ch/docs/Setup) for versions 5.8 forward**_
+
+---
+
 0. [Prerequisites](BasicSetup#1-prerequisites)
 1. [Dependencies](BasicSetup#1-dependencies)
     - [Sender](BasicSetup#choose-sender)
