@@ -1,3 +1,8 @@
+---
+_**Documentation has moved! Visit [acra.ch](https://www.acra.ch/docs/Setup) for versions 5.8 forward**_
+
+---
+
 ## Contents
  - [Instant Run](Troubleshooting-guide#instant-run)
  - [Legacy Multidex](Troubleshooting-Guide#legacy-multidex)
