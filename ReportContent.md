@@ -1,3 +1,8 @@
+---
+_**Documentation has moved! Visit [acra.ch](https://www.acra.ch/docs/Setup) for versions 5.8 forward**_
+
+---
+
 See also: [Javadoc](https://www.acra.ch/javadoc/latest/org/acra/ReportField.html)
 
 **Table of Contents**
